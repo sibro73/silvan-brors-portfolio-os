@@ -113,6 +113,14 @@ describe('apps', () => {
     }
   });
 
+  it('shop-outreach shows the example email with its highlighted score', () => {
+    render(<ShopOutreach />);
+    const mail = screen.getByRole('figure', { name: 'Kurze Beobachtung zur Website von [Shop]' });
+    expect(within(mail).getByText('35 / 100')).toBeInTheDocument();
+    expect(within(mail).getByText('Meta-Beschreibung')).toBeInTheDocument();
+    expect(mail).toHaveTextContent('Grüezi');
+  });
+
   it('shop-outreach links to its website', () => {
     render(<ShopOutreach />);
     const info = screen.getByRole('region', { name: 'Über das Projekt' });

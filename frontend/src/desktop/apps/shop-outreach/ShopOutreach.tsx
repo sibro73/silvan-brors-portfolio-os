@@ -1,6 +1,7 @@
 import '../simple-note.css';
 
 import { projects } from '../../../data';
+import { OutreachEmail } from '../../../shared/OutreachEmail';
 import { ProjectInfo } from '../ProjectInfo';
 
 export function ShopOutreach() {
@@ -11,6 +12,9 @@ export function ShopOutreach() {
         <b className="mono">{s.title}</b>
         <br />
         {s.description}
+      </div>
+      <div className="note__email">
+        <OutreachEmail email={s.email} />
       </div>
       <ProjectInfo id="shop" />
     </div>

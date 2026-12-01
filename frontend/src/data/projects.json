@@ -42,7 +42,45 @@
   "shop": {
     "title": "shop-outreach",
     "description": "Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht.",
-    "tags": ["Python", "Google Places", "PageSpeed"]
+    "tags": ["Python", "Google Places", "PageSpeed"],
+    "email": {
+      "caption": "Echte E-Mail aus der Vorlage des Tools, mit Messwerten eines echten Shops (WordPress, Naturkosmetik, Zürich). Name, Website und Telefonnummer sind ersetzt.",
+      "from": "Silvan Brors",
+      "replyTo": "kontakt@brorsdigital.ch",
+      "to": "[Shop]",
+      "subject": "Kurze Beobachtung zur Website von [Shop]",
+      "greeting": "Grüezi",
+      "intro": "Ich bin auf [Shop] gestossen und habe mir die Website kurz angeschaut. Dabei ist mir vor allem eines aufgefallen:",
+      "highlight": {
+        "label": "PageSpeed mobil",
+        "value": "35 / 100",
+        "text": "So bewertet Google die Geschwindigkeit von [Website] auf dem Handy."
+      },
+      "findingsIntro": "Und noch ein paar weitere Punkte:",
+      "findings": [
+        {
+          "label": "robots.txt",
+          "value": "sperrt Google aus"
+        },
+        {
+          "label": "Meta-Beschreibung",
+          "value": "fehlt"
+        },
+        {
+          "label": "Hauptüberschrift (H1)",
+          "value": "fehlt"
+        }
+      ],
+      "analysisText": "Wie Ihr Shop heute lädt, wie er bei Google abschneidet und was nach der Optimierung drin liegt, sehen Sie hier:",
+      "analysisUrl": "https://brorsdigital.ch/analyse/[Website]",
+      "paragraphs": [
+        "Das merken Kundinnen und Kunden direkt, vor allem auf dem Handy, und auch bei Google wird der Shop dadurch schlechter gefunden. Meistens lässt es sich beheben, ohne dass die Website neu gestaltet werden muss. Ich würde das für ca. CHF 290 übernehmen.",
+        "Darf ich Ihnen eine kurze, unverbindliche Vorschau schicken, was ich konkret ändern würde?"
+      ],
+      "closing": "Freundliche Grüsse",
+      "signature": ["Silvan Brors", "Webentwicklung · Zürich", "https://brorsdigital.ch"],
+      "footer": "Falls Sie keine weiteren Nachrichten von mir möchten, genügt eine kurze Antwort."
+    }
   },
   "cards": [
     {
@@ -167,7 +205,9 @@
         "Erkennt über 40 Shop-Systeme, Baukästen und CMS, dazu Agentur-Hinweise im Footer",
         "Prüft Title, Meta-Description, H1, Alt-Texte, robots.txt, Sitemap und strukturierte Daten",
         "Ketten-Filter und Opportunity-Score für die Reihenfolge, Ergebnisse als CSV",
-        "E-Mails verschickt es nur auf ausdrücklichen Befehl"
+        "Jede E-Mail entsteht aus der Prüfung des einzelnen Shops, mit einer persönlichen Analyse-Seite auf brorsdigital.ch",
+        "Kurz vor dem Versand misst es die Website nochmals. Gibt es keinen Befund mehr, geht keine E-Mail raus",
+        "Versand an Werktagen über GitHub Actions, höchstens 15 pro Tag. Jede Adresse wird nur einmal angeschrieben, Antworten kommen per Telegram"
       ],
       "tech": ["Python", "Google Places API", "PageSpeed Insights API"],
       "website": {

@@ -76,11 +76,32 @@ export interface Projects {
     subtitle: string;
     temperature: string;
   };
-  shop: { title: string; description: string; tags: string[] };
+  shop: { title: string; description: string; tags: string[]; email: OutreachEmail };
   /** Projektkarten im Willkommensfenster. `app` = AppId aus apps.registry.ts. */
   cards: { app: string; title: string; text: string }[];
   /** «Über das Projekt» in jedem Projekt-Fenster, Desktop und Handy. */
   details: Record<ProjectId, ProjectDetails>;
+}
+
+/** Beispiel-E-Mail von shop-outreach: echte Vorlage, echte Messwerte, anonymisiert. */
+export interface OutreachEmail {
+  caption: string;
+  from: string;
+  replyTo: string;
+  to: string;
+  subject: string;
+  greeting: string;
+  intro: string;
+  /** Hauptbefund, in der HTML-Mail rot hervorgehoben. */
+  highlight: { label: string; value: string; text: string };
+  findingsIntro: string;
+  findings: { label: string; value: string }[];
+  analysisText: string;
+  analysisUrl: string;
+  paragraphs: string[];
+  closing: string;
+  signature: string[];
+  footer: string;
 }
 
 export type ProjectId = 'rtr' | 'clipper' | 'ipa' | 'agents' | 'wetter' | 'shop';

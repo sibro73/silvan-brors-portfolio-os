@@ -1,4 +1,5 @@
 import { projects } from '../../shared/content';
+import { OutreachEmail } from '../../shared/OutreachEmail';
 import { ProjectInfo } from '../ProjectInfo';
 
 export function Shop() {
@@ -18,6 +19,7 @@ export function Shop() {
           </span>
         ))}
       </div>
+      <OutreachEmail email={s.email} />
       <ProjectInfo id="shop" link="#B02A6B" />
     </div>
   );
