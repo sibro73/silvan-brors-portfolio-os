@@ -5,6 +5,9 @@
   line-height: 1.6;
   color: var(--ink);
 }
+.note__email {
+  padding: 0 24px 8px;
+}
 .note__muted {
   color: var(--muted);
 }

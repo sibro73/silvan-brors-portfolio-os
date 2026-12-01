@@ -1,0 +1,105 @@
+/* Beispiel-E-Mail von shop-outreach. Das Blatt bleibt hell, auch in dunklen Fenstern. */
+.omail {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.omail__sheet {
+  background: #ffffff;
+  color: #1d1d1f;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+.omail__head {
+  margin: 0;
+  background: #f5f5f7;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.omail__head > div {
+  display: flex;
+  gap: 10px;
+  padding: 7px 16px;
+}
+.omail__head > div + div {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+.omail__head dt {
+  color: #6e6e73;
+  width: 84px;
+  flex-shrink: 0;
+}
+.omail__head dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.omail__subject {
+  font-weight: 600;
+}
+.omail__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.omail__body p {
+  margin: 0;
+}
+.omail__highlight {
+  padding: 10px 12px;
+  border-left: 3px solid #d70015;
+  background: #fff1f2;
+  border-radius: 4px;
+}
+.omail__hl-label {
+  font-weight: 600;
+}
+.omail__hl-value {
+  color: #d70015;
+  font-size: 18px;
+}
+.omail__hl-text {
+  display: block;
+  font-size: 13px;
+  color: #6e6e73;
+}
+.omail__findings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.omail__findings li {
+  display: grid;
+  grid-template-columns: minmax(0, 170px) 1fr;
+  gap: 8px;
+}
+.omail__findings li span:first-child::before {
+  content: '– ';
+}
+.omail__url {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  color: #0a5ec2;
+  overflow-wrap: anywhere;
+}
+.omail__sig {
+  color: #3a3a3c;
+}
+.omail__footer {
+  font-size: 12px;
+  color: #6e6e73;
+}
+.omail__caption {
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.72;
+}
