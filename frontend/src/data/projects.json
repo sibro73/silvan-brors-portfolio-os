@@ -170,6 +170,10 @@
         "E-Mails verschickt es nur auf ausdrücklichen Befehl"
       ],
       "tech": ["Python", "Google Places API", "PageSpeed Insights API"],
+      "website": {
+        "label": "brorsdigital.ch",
+        "href": "https://brorsdigital.ch"
+      },
       "repo": {
         "label": "sibro73/shop-outreach",
         "href": "https://github.com/sibro73/shop-outreach"

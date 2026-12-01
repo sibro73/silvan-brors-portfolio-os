@@ -48,6 +48,24 @@ export function ProjectInfo({ id, tone = 'plain' }: ProjectInfoProps) {
           </ul>
         </>
       )}
+      {d.website && (
+        <a className="pinfo__repo" href={d.website.href} target="_blank" rel="noopener noreferrer">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
+          </svg>
+          Website: {d.website.label} ↗
+        </a>
+      )}
       {d.repo ? (
         <a className="pinfo__repo" href={d.repo.href} target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">

@@ -141,6 +141,10 @@
       "color": "#A3286A",
       "text": "Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht.",
       "tags": ["Python", "Google Places", "PageSpeed"],
+      "website": {
+        "label": "brorsdigital.ch",
+        "href": "https://brorsdigital.ch"
+      },
       "repo": {
         "label": "GitHub",
         "href": "https://github.com/sibro73/shop-outreach"

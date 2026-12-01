@@ -113,6 +113,15 @@ describe('apps', () => {
     }
   });
 
+  it('shop-outreach links to its website', () => {
+    render(<ShopOutreach />);
+    const info = screen.getByRole('region', { name: 'Über das Projekt' });
+    expect(within(info).getByRole('link', { name: /Website/ })).toHaveAttribute(
+      'href',
+      'https://brorsdigital.ch',
+    );
+  });
+
   it('Lebenslauf opens a zoomable large view and closes with Escape', async () => {
     render(<Lebenslauf />);
     await userEvent.click(screen.getByRole('button', { name: 'Lebenslauf vergrössern' }));
