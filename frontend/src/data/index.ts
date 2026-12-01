@@ -93,6 +93,8 @@ export interface ProjectDetails {
   tech: string[];
   /** Echtes Bild des Projekts (16:9), in allen Ansichten. */
   image?: { src: string; alt: string };
+  /** Live-Website zum Projekt. */
+  website?: Link;
   /** Öffentliches Repo. Fehlt es, steht `codeNote` da. */
   repo?: Link;
   codeNote?: string;
@@ -173,6 +175,7 @@ export interface ClassicData {
     status?: string;
     text: string;
     tags: string[];
+    website?: Link;
     repo?: Link;
   }[];
   timeline: { when: string; title: string; text: string }[];

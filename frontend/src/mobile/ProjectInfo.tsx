@@ -101,6 +101,23 @@ export function ProjectInfo({ id, link = '#2F6FE4' }: { id: ProjectId; link?: st
           </ul>
         </>
       )}
+      {d.website && (
+        <a
+          href={d.website.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            minHeight: 44,
+            display: 'inline-flex',
+            alignItems: 'center',
+            fontWeight: 600,
+            color: link,
+            textDecoration: 'none',
+          }}
+        >
+          Website: {d.website.label} ↗
+        </a>
+      )}
       {d.repo ? (
         <a
           href={d.repo.href}

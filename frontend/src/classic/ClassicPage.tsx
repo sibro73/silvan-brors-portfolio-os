@@ -229,6 +229,17 @@ export default function ClassicPage() {
                           <li key={t}>{t}</li>
                         ))}
                       </ul>
+                      {p.website && (
+                        <a
+                          className="c-card__repo"
+                          href={p.website.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Website von ${p.name}: ${p.website.label}`}
+                        >
+                          {p.website.label} ↗
+                        </a>
+                      )}
                       {p.repo && (
                         <a
                           className="c-card__repo"
