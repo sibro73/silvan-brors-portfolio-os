@@ -5,12 +5,11 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { APPS } from '../apps.registry';
 import { About } from './about/About';
-import { Wochenbericht } from './agents/Wochenbericht';
-import { Clipper } from './clipper/Clipper';
 import { Finder } from './finder/Finder';
 import { IpaAssistent } from './ipa-assistent/IpaAssistent';
 import { Lebenslauf } from './lebenslauf/Lebenslauf';
 import { Mail } from './mail/Mail';
+import { Outski } from './outski/Outski';
 import { RiggedToRiches } from './rigged-to-riches/RiggedToRiches';
 import { ShopOutreach } from './shop-outreach/ShopOutreach';
 import { Wetter } from './wetter/Wetter';
@@ -34,14 +33,13 @@ describe('apps', () => {
     const labels = screen.getAllByRole('button').map((b) => b.textContent);
     expect(labels).toEqual([
       'Rigged to Riches',
-      'Clipper',
+      'Outski',
       'IPA-Assistent',
-      'Marketing-Agents',
-      'Wetterstation (BMA)',
       'shop-outreach',
+      'Wetterstation (BMA)',
     ]);
-    await userEvent.click(screen.getByRole('button', { name: 'Marketing-Agents' }));
-    expect(openApp).toHaveBeenCalledWith('agents');
+    await userEvent.click(screen.getByRole('button', { name: 'Outski' }));
+    expect(openApp).toHaveBeenCalledWith('outski');
   });
 
   it('Rigged to Riches keeps the live placeholder', () => {
@@ -50,10 +48,16 @@ describe('apps', () => {
     expect(screen.getByRole('link', { name: 'Auf die Wunschliste' })).toBeInTheDocument();
   });
 
-  it('Clipper keeps its placeholders', () => {
-    render(<Clipper />);
-    expect(screen.getByText('[Streamer A]')).toBeInTheDocument();
-    expect(screen.getByText('Fertig in [Sek.] s, bereit zum Posten')).toBeInTheDocument();
+  it('Outski loads the game only after clicking play', async () => {
+    render(<Outski />);
+    expect(screen.queryByTitle('Outski, das Spiel')).toBeNull();
+    expect(screen.getByRole('link', { name: /In neuem Tab öffnen/ })).toHaveAttribute(
+      'href',
+      'https://outski.ch',
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Hier spielen' }));
+    expect(screen.getByTitle('Outski, das Spiel')).toHaveAttribute('src', 'https://outski.ch');
+    expect(screen.getByRole('button', { name: 'Vollbild' })).toBeInTheDocument();
   });
 
   it('IPA-Assistent answers an example question with its source', async () => {
@@ -66,14 +70,6 @@ describe('apps', () => {
       'aria-pressed',
       'true',
     );
-  });
-
-  it('Wochenbericht shows all channels', () => {
-    render(<Wochenbericht />);
-    expect(
-      within(screen.getByRole('list', { name: 'Views pro Kanal' })).getAllByRole('listitem'),
-    ).toHaveLength(4);
-    expect(screen.getByText('[KW]')).toBeInTheDocument();
   });
 
   it('Mail sends to the real address', () => {
@@ -98,9 +94,8 @@ describe('apps', () => {
   it('every project window explains the project and links public code', () => {
     const cases: [ComponentType, string, string | null][] = [
       [RiggedToRiches, 'Der Code des Spiels ist privat.', null],
-      [Clipper, '', 'https://github.com/sibro73/stream-clipper-script'],
+      [Outski, 'Der Code ist privat.', null],
       [ShopOutreach, '', 'https://github.com/sibro73/shop-outreach'],
-      [Wochenbericht, 'Der Code ist privat.', null],
       [Wetter, 'Fotos folgen.', null],
     ];
     for (const [App, note, repo] of cases) {
@@ -126,7 +121,7 @@ describe('apps', () => {
     const info = screen.getByRole('region', { name: 'Über das Projekt' });
     expect(within(info).getByRole('link', { name: /Website/ })).toHaveAttribute(
       'href',
-      'https://brorsdigital.ch',
+      'https://brorsdigital.com',
     );
   });
 
@@ -151,11 +146,11 @@ describe('apps', () => {
   });
 
   it('project windows show the real project image', () => {
-    render(<Clipper />);
+    render(<ShopOutreach />);
     const info = screen.getByRole('region', { name: 'Über das Projekt' });
-    expect(within(info).getByRole('img', { name: /README des Clippers/ })).toHaveAttribute(
+    expect(within(info).getByRole('img', { name: /README von shop-outreach/ })).toHaveAttribute(
       'src',
-      '/media/projects/clipper.webp',
+      '/media/projects/shop-outreach.webp',
     );
   });
 });

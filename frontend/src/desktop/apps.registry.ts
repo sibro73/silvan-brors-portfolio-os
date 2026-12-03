@@ -6,19 +6,17 @@ import { Shortcuts } from './apps/shortcuts/Shortcuts';
 import { Welcome } from './apps/welcome/Welcome';
 import { Finder } from './apps/finder/Finder';
 import { RiggedToRiches } from './apps/rigged-to-riches/RiggedToRiches';
-import { Clipper } from './apps/clipper/Clipper';
+import { Outski } from './apps/outski/Outski';
 import { IpaAssistent } from './apps/ipa-assistent/IpaAssistent';
-import { Wochenbericht } from './apps/agents/Wochenbericht';
 import { Mail } from './apps/mail/Mail';
 import { Lebenslauf } from './apps/lebenslauf/Lebenslauf';
 import { Terminal } from './apps/terminal/Terminal';
 import { Wetter } from './apps/wetter/Wetter';
 import { ShopOutreach } from './apps/shop-outreach/ShopOutreach';
-import { Glyph as AgentsGlyph } from './apps/agents/Glyph';
-import { Glyph as ClipperGlyph } from './apps/clipper/Glyph';
 import { Glyph as FinderGlyph } from './apps/finder/Glyph';
 import { Glyph as IpaGlyph } from './apps/ipa-assistent/Glyph';
 import { Glyph as MailGlyph } from './apps/mail/Glyph';
+import { Glyph as OutskiGlyph } from './apps/outski/Glyph';
 import { Glyph as RtrGlyph } from './apps/rigged-to-riches/Glyph';
 import { Glyph as ShopGlyph } from './apps/shop-outreach/Glyph';
 import { Glyph as TerminalGlyph } from './apps/terminal/Glyph';
@@ -33,9 +31,8 @@ export type AppId =
   | 'finder'
   | 'terminal'
   | 'rtr'
-  | 'clipper'
+  | 'outski'
   | 'ipa'
-  | 'agents'
   | 'kontakt'
   | 'cv'
   | 'wetter'
@@ -146,17 +143,18 @@ export const APPS: AppDefinition[] = [
     finder: 'Rigged to Riches',
   },
   {
-    id: 'clipper',
-    component: Clipper,
-    title: 'Telegram — Clipper Bot',
-    menuName: 'Telegram',
-    x: 880,
-    y: 30,
-    width: 380,
-    height: 580,
-    icon: { background: '#4B2FB8', Glyph: ClipperGlyph },
-    dock: 'Telegram',
-    finder: 'Clipper',
+    id: 'outski',
+    themable: true,
+    component: Outski,
+    title: 'Outski',
+    menuName: 'Outski',
+    x: 200,
+    y: 40,
+    width: 680,
+    height: 'auto',
+    icon: { background: '#1C6FB8', Glyph: OutskiGlyph },
+    dock: 'Outski',
+    finder: 'Outski',
   },
   {
     id: 'ipa',
@@ -170,19 +168,6 @@ export const APPS: AppDefinition[] = [
     icon: { background: '#2F6FE4', Glyph: IpaGlyph },
     dock: 'IPA-Assistent',
     finder: 'IPA-Assistent',
-  },
-  {
-    id: 'agents',
-    component: Wochenbericht,
-    title: 'Wochenbericht.pdf',
-    menuName: 'Vorschau',
-    x: 520,
-    y: 40,
-    width: 560,
-    height: 600,
-    icon: { background: '#FF7A1A', Glyph: AgentsGlyph },
-    dock: 'Wochenbericht',
-    finder: 'Marketing-Agents',
   },
   {
     id: 'kontakt',
@@ -273,14 +258,13 @@ export const DOCK_ORDER: AppId[] = [
   'finder',
   'terminal',
   'rtr',
-  'clipper',
+  'outski',
   'ipa',
-  'agents',
   'kontakt',
 ];
 
 /** Reihenfolge im Ordner «Projekte». */
-export const FINDER_ORDER: AppId[] = ['rtr', 'clipper', 'ipa', 'agents', 'wetter', 'shop'];
+export const FINDER_ORDER: AppId[] = ['rtr', 'outski', 'ipa', 'shop', 'wetter'];
 
 /** Höhe der Spalte mit den Schreibtisch-Icons (4 Icons). Darunter ist der rechte Rand frei. */
 export const ICON_COLUMN_HEIGHT = 400;

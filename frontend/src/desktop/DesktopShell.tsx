@@ -3,7 +3,6 @@ import './Desktop.css';
 import { useCallback, useMemo, useState } from 'react';
 
 import { APP_BY_ID, APPS, type AppId, defaultPosition } from './apps.registry';
-import { projects } from '../data';
 import { createActions } from './actions';
 import type { TerminalRequest } from './appTypes';
 import { Desktop } from './Desktop';
@@ -11,19 +10,13 @@ import { Dock } from './Dock';
 import { layoutInitialWindows, MENU_BAR_HEIGHT } from './initialWindows';
 import type { MenuContext } from './menu.config';
 import { MenuBar } from './MenuBar';
-import { Notification } from './Notification';
 import type { Preferences } from './preferences';
 import { useShortcuts } from './shortcuts';
 import { Toast } from './Toast';
 import { useFullscreen } from './useFullscreen';
-import { useTimedNotification } from './useTimedNotification';
 import { Window } from './Window';
 import { activeWindow, type Area, createInitialState, useWindowStore } from './windowStore';
 import { CLASSIC_PATH, navigate } from '../shared/route';
-
-/** Benachrichtigung vom Clipper Bot: nach 4 s einblenden, nach 14 s wieder weg. */
-export const NOTIFICATION_SHOW_MS = 4000;
-export const NOTIFICATION_HIDE_MS = 14000;
 
 const showClassic = () => navigate(CLASSIC_PATH);
 
@@ -51,7 +44,7 @@ interface TerminalChannel {
   handled: number;
 }
 
-/** Der ganze «Mac»: Menüleiste, Schreibtisch, Fenster, Benachrichtigung, Dock. */
+/** Der ganze «Mac»: Menüleiste, Schreibtisch, Fenster, Dock. */
 export function DesktopShell({ preferences, setPreferences, onRestart }: DesktopShellProps) {
   const [state, windows] = useWindowStore(initState);
   const active = activeWindow(state);
@@ -64,12 +57,6 @@ export function DesktopShell({ preferences, setPreferences, onRestart }: Desktop
   const [terminal, setTerminal] = useState<TerminalChannel>({ session: 0, nonce: 0, handled: 0 });
   const fullscreen = useFullscreen();
 
-  const [notificationVisible, dismissNotification] = useTimedNotification(
-    NOTIFICATION_SHOW_MS,
-    NOTIFICATION_HIDE_MS,
-    Boolean(state.windows.clipper),
-  );
-
   const getDesktopArea = useCallback((): Area => {
     const r = deskEl?.getBoundingClientRect();
     return r && r.width > 0
@@ -81,9 +68,8 @@ export function DesktopShell({ preferences, setPreferences, onRestart }: Desktop
     (id: AppId) => {
       const { x, y } = defaultPosition(id, getDesktopArea());
       windows.open(id, x, y);
-      if (id === 'clipper') dismissNotification();
     },
-    [windows, dismissNotification, getDesktopArea],
+    [windows, getDesktopArea],
   );
 
   const runInTerminal = useCallback(
@@ -187,15 +173,6 @@ export function DesktopShell({ preferences, setPreferences, onRestart }: Desktop
           );
         })}
       >
-        {notificationVisible && APP_BY_ID.clipper.icon && (
-          <Notification
-            title={projects.clipper.botName}
-            text={projects.clipper.notification}
-            icon={APP_BY_ID.clipper.icon}
-            onOpen={() => openApp('clipper')}
-            onClose={dismissNotification}
-          />
-        )}
         <Dock running={running} onOpen={openApp} />
       </Desktop>
       {toast && <Toast message={toast} onDone={clearToast} />}

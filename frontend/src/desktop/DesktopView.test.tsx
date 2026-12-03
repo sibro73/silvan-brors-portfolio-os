@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import DesktopView from './DesktopView';
-import { NOTIFICATION_HIDE_MS, NOTIFICATION_SHOW_MS } from './DesktopShell';
 
 const advance = (ms: number) =>
   act(() => {
@@ -82,34 +81,11 @@ describe('desktop view', () => {
     expect(screen.getByTestId('active-app')).toHaveTextContent('Vorschau');
   });
 
-  it('shows the clipper notification after 4 s and hides it after 14 s', () => {
+  it('the dock opens Outski with the playable preview', async () => {
     render(<DesktopView />);
-    expect(screen.queryByText('Neuer Clip ist fertig. Klick zum Ansehen.')).toBeNull();
-    advance(NOTIFICATION_SHOW_MS);
-    expect(screen.getByText('Neuer Clip ist fertig. Klick zum Ansehen.')).toBeInTheDocument();
-    advance(NOTIFICATION_HIDE_MS - NOTIFICATION_SHOW_MS);
-    expect(screen.queryByText('Neuer Clip ist fertig. Klick zum Ansehen.')).toBeNull();
-  });
-
-  it('clicking the notification opens the clipper chat', async () => {
-    render(<DesktopView />);
-    advance(NOTIFICATION_SHOW_MS);
-    await user().click(screen.getByRole('button', { name: /Clipper Bot/ }));
-    expect(screen.getByRole('region', { name: 'Telegram — Clipper Bot' })).toBeInTheDocument();
-    expect(screen.queryByRole('status')).toBeNull();
-  });
-
-  it('the notification can be dismissed', async () => {
-    render(<DesktopView />);
-    advance(NOTIFICATION_SHOW_MS);
-    await user().click(screen.getByRole('button', { name: 'Benachrichtigung schliessen' }));
-    expect(screen.queryByRole('status')).toBeNull();
-  });
-
-  it('no notification if the clipper chat is already open', async () => {
-    render(<DesktopView />);
-    await user().click(screen.getByRole('button', { name: 'Telegram öffnen' }));
-    advance(NOTIFICATION_SHOW_MS);
-    expect(screen.queryByRole('status')).toBeNull();
+    const dock = screen.getByRole('navigation', { name: 'Dock' });
+    await user().click(within(dock).getByRole('button', { name: 'Outski öffnen' }));
+    const win = screen.getByRole('region', { name: 'Outski' });
+    expect(within(win).getByRole('button', { name: 'Hier spielen' })).toBeInTheDocument();
   });
 });

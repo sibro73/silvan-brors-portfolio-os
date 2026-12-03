@@ -1,9 +1,8 @@
 /** Apps der Handy-Ansicht: Titel und Farben der geöffneten App aus design/mobile.dc.html. */
 export type MobileAppId =
   | 'rtr'
-  | 'clipper'
+  | 'outski'
   | 'ipa'
-  | 'agents'
   | 'wetter'
   | 'shop'
   | 'cv'
@@ -28,9 +27,8 @@ export const MOBILE_APPS: Record<MobileAppId, MobileAppStyle> = {
     fg: '#FFFFFF',
     tint: '#F2C14E',
   },
-  clipper: { title: 'Telegram', bg: '#D4E7F5', fg: '#1D1D1F', tint: '#1A73B5' },
+  outski: { title: 'Outski', bg: '#F2F7FC', fg: '#1D1D1F', tint: '#0B5FA5' },
   ipa: { title: 'IPA-Assistent', bg: '#FFFFFF', fg: '#1D1D1F', tint: '#5B3CC4' },
-  agents: { title: 'Wochenbericht', bg: '#F2F2F7', fg: '#1D1D1F', tint: '#C2570C' },
   wetter: {
     title: 'Wetter',
     bg: 'linear-gradient(180deg, #3F72E6 0%, #5B3CC4 100%)',
@@ -51,15 +49,15 @@ export const MOBILE_APPS: Record<MobileAppId, MobileAppStyle> = {
 export const MOBILE_OPEN_ALIASES: Record<string, MobileAppId> = {
   rtr: 'rtr',
   'rigged-to-riches': 'rtr',
-  clipper: 'clipper',
+  outski: 'outski',
   ipa: 'ipa',
-  agents: 'agents',
   kontakt: 'kontakt',
   mail: 'kontakt',
   lebenslauf: 'cv',
   cv: 'cv',
   wetter: 'wetter',
   shop: 'shop',
+  'shop-outreach': 'shop',
   kalender: 'kalender',
   willkommen: 'welcome',
   start: 'welcome',

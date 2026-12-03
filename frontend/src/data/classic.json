@@ -77,16 +77,17 @@
       "tags": ["Unity", "C#", "Steam"]
     },
     {
-      "detailsId": "clipper",
-      "name": "Clipper",
-      "kind": "Automatisierung",
-      "filters": ["auto"],
-      "color": "#1A73B5",
-      "text": "Echtzeit-Bot, der Livestreams mitschaut, Highlights erkennt, den Clip schneidet und sofort per Telegram schickt.",
-      "tags": ["Python", "FFmpeg", "Whisper", "Telegram Bot API"],
-      "repo": {
-        "label": "GitHub",
-        "href": "https://github.com/sibro73/stream-clipper-script"
+      "detailsId": "outski",
+      "name": "Outski",
+      "kind": "Spiel, Browser",
+      "filters": ["spiel", "web"],
+      "color": "#1C6FB8",
+      "status": "Bald online",
+      "text": "Skispiel für den Browser: jeden Tag ein neuer Berg, für alle gleich. Tagesabfahrt mit Rangliste und Endlos-Modus.",
+      "tags": ["Three.js", "JavaScript", "Spring Boot"],
+      "website": {
+        "label": "outski.ch",
+        "href": "https://outski.ch"
       }
     },
     {
@@ -97,16 +98,6 @@
       "color": "#5B3CC4",
       "text": "RAG über meine IPA-Lernnotizen. Man stellt eine Frage und bekommt eine Antwort mit Quelle aus den Notizen.",
       "tags": ["Spring Boot", "Spring AI", "Ollama", "pgvector"]
-    },
-    {
-      "detailsId": "agents",
-      "name": "Marketing-Agents",
-      "kind": "AI, Automatisierung",
-      "filters": ["ai", "auto"],
-      "color": "#B44A12",
-      "status": "In Arbeit",
-      "text": "Mehrere Agents posten Clips von Rigged to Riches, ein Analyse-Agent schreibt jede Woche einen Bericht, was funktioniert hat.",
-      "tags": ["Agents", "Claude Code", "Python"]
     },
     {
       "name": "Silvan OS",
@@ -142,8 +133,8 @@
       "text": "Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht.",
       "tags": ["Python", "Google Places", "PageSpeed"],
       "website": {
-        "label": "brorsdigital.ch",
-        "href": "https://brorsdigital.ch"
+        "label": "brorsdigital.com",
+        "href": "https://brorsdigital.com"
       },
       "repo": {
         "label": "GitHub",

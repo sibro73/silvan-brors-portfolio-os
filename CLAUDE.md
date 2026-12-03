@@ -38,7 +38,6 @@ src/
 │   ├── Desktop.tsx          Hintergrund, Schreibtisch-Icons, Fensterfläche
 │   ├── Window.tsx           Titelleiste, Ampel-Buttons, Drag per Pointer-Events
 │   ├── Dock.tsx             App-Icons, Hover-Vergrösserung, Punkt für offene Apps
-│   ├── Notification.tsx     Benachrichtigung oben rechts
 │   ├── windowStore.ts       Zustand: offen/minimiert/maximiert, x/y, z-Reihenfolge
 │   ├── initialWindows.ts    Startanordnung (Willkommen + Terminal), relativ zur Bildschirmgrösse
 │   ├── apps.registry.ts     Liste aller Desktop-Apps: id, Titel, Icon, Standardgrösse/-position
@@ -48,9 +47,8 @@ src/
 │       ├── finder/              Ordner "Projekte"
 │       ├── terminal/            Terminal (Befehle aus shared/terminal.ts)
 │       ├── rigged-to-riches/    Steam-Ansicht
-│       ├── clipper/             Telegram-Chat
+│       ├── outski/              Browser-Spiel, im Fenster spielbar (shared/GamePreview.tsx)
 │       ├── ipa-assistent/       Chat mit RAG-Backend
-│       ├── agents/              Wochenbericht (PDF-Vorschau)
 │       ├── mail/                Kontakt
 │       ├── lebenslauf/          PDF-Vorschau
 │       ├── wetter/, shop-outreach/   kleine Projekte aus dem Ordner «Projekte»
@@ -59,7 +57,7 @@ src/
 │   ├── MobileOS.tsx         Home-Bildschirm, Dock, App öffnen/schliessen, Browser-Zurück
 │   ├── HomeScreen.tsx, Dock.tsx, AppSheet.tsx, icons.tsx, mobile.css
 │   ├── mobileApps.ts        Titel und Farben der Apps, Namen für `open`
-│   └── apps/                ein Inhalt pro App (Rtr, Clipper, Ipa, Terminal, …)
+│   └── apps/                ein Inhalt pro App (Rtr, Outski, Ipa, Terminal, …)
 ├── shared/                  von beiden Ansichten genutzt
 │   ├── content.ts           gemeinsame Inhalte (aus data/), Stack, Terminal-Chips
 │   ├── terminal.ts          Terminal-Befehle als reine Funktion

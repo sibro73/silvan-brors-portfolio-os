@@ -5,14 +5,7 @@ import { WALLPAPER_KEY } from '../shared/wallpaper';
 import { EXAMPLE_TYPING_MS } from './apps/Ipa';
 import { OPEN_DELAY_MS } from './apps/Terminal';
 import { MOBILE_APPS } from './mobileApps';
-import MobileOS, {
-  CLOSE_MS,
-  LONG_PRESS_MS,
-  NOTIFICATION_HIDE_MS,
-  NOTIFICATION_SHOW_MS,
-  START_APP,
-  TOAST_MS,
-} from './MobileOS';
+import MobileOS, { CLOSE_MS, LONG_PRESS_MS, START_APP, TOAST_MS } from './MobileOS';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -41,9 +34,8 @@ async function goHome() {
 /** Wie man jede App vom Home-Bildschirm oder Dock aus öffnet. */
 const LAUNCHERS: Record<keyof typeof MOBILE_APPS, () => HTMLElement> = {
   rtr: () => screen.getByRole('button', { name: 'Rigged' }),
-  clipper: () => screen.getByRole('button', { name: /^Clipper/ }),
+  outski: () => screen.getByRole('button', { name: 'Outski' }),
   ipa: () => screen.getByRole('button', { name: 'IPA' }),
-  agents: () => screen.getByRole('button', { name: 'Agents' }),
   wetter: () => screen.getByRole('button', { name: /Wetterstation/ }),
   shop: () => screen.getByRole('button', { name: 'Shops' }),
   cv: () => screen.getByRole('button', { name: 'Lebenslauf' }),
@@ -146,25 +138,6 @@ describe('MobileOS', () => {
     expect(home()).not.toHaveClass('m-home--jiggle');
   });
 
-  it('shows the clipper notification after 6 s, hides it after 14 s', () => {
-    render(<MobileOS startApp={null} />);
-    expect(screen.getByRole('button', { name: 'Clipper, 1 neue Mitteilung' })).toBeInTheDocument();
-    advance(NOTIFICATION_SHOW_MS);
-    expect(screen.getByText('Neuer Clip ist fertig. Tippe zum Ansehen.')).toBeInTheDocument();
-    advance(NOTIFICATION_HIDE_MS - NOTIFICATION_SHOW_MS);
-    expect(screen.queryByText('Neuer Clip ist fertig. Tippe zum Ansehen.')).toBeNull();
-  });
-
-  it('tapping the notification opens Telegram and clears the badge', () => {
-    render(<MobileOS startApp={null} />);
-    advance(NOTIFICATION_SHOW_MS);
-    tap(screen.getByRole('button', { name: /Clipper Bot/ }));
-    expect(sheet('Telegram')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Clipper, 1 neue Mitteilung' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Clipper' })).toBeInTheDocument();
-    expect(screen.queryByText('Neuer Clip ist fertig. Tippe zum Ansehen.')).toBeNull();
-  });
-
   it('buttons without a target show a short toast', () => {
     render(<MobileOS startApp={null} />);
     tap(screen.getByRole('button', { name: 'Rigged' }));
@@ -196,10 +169,10 @@ describe('MobileOS', () => {
     expect(screen.getByText('~ % whoami')).toBeInTheDocument();
     expect(screen.getByText('silvan brors')).toBeInTheDocument();
 
-    tap(screen.getByRole('button', { name: 'open rtr' }));
-    expect(screen.getByText('öffne rtr …')).toBeInTheDocument();
+    tap(screen.getByRole('button', { name: 'open outski' }));
+    expect(screen.getByText('öffne outski …')).toBeInTheDocument();
     advance(OPEN_DELAY_MS);
-    expect(sheet('Rigged to Riches')).toBeInTheDocument();
+    expect(sheet('Outski')).toBeInTheDocument();
     expect(sheet('Terminal')).toBeNull();
   });
 
@@ -235,14 +208,14 @@ describe('MobileOS', () => {
     );
   });
 
-  it('has a second home page with live numbers, next event and report', () => {
+  it('has a second home page with live numbers, next event and Outski', () => {
     render(<MobileOS startApp={null} />);
     const page2 = screen.getByRole('group', { name: 'Seite 2 von 2' });
     expect(
       within(page2).getByRole('button', { name: /Live-Zahlen: Wishlists \[live\]/ }),
     ).toBeInTheDocument();
     expect(within(page2).getByText('Steam Next Fest')).toBeInTheDocument();
-    expect(within(page2).getByText('Wochenbericht')).toBeInTheDocument();
+    expect(within(page2).getByText('Berg des Tages')).toBeInTheDocument();
     expect(within(page2).getByRole('link', { name: 'Klassische Ansicht' })).toHaveAttribute(
       'href',
       '/klassisch',
@@ -257,8 +230,8 @@ describe('MobileOS', () => {
     expect(dot1).toHaveAttribute('aria-current', 'false');
 
     // Widgets öffnen ihre App
-    tap(within(page2).getByRole('button', { name: /Wochenbericht/ }));
-    expect(sheet('Wochenbericht')).toBeInTheDocument();
+    tap(within(page2).getByRole('button', { name: /Berg des Tages/ }));
+    expect(sheet('Outski')).toBeInTheDocument();
   });
 
   it('CV shows the preview and downloads the PDF', () => {
@@ -301,9 +274,9 @@ describe('MobileOS', () => {
     tap(screen.getByRole('button', { name: 'Willkommen' }));
     const start = sheet('Willkommen')!;
     expect(within(start).getByText('Portfolio von Silvan Brors')).toBeInTheDocument();
-    expect(within(start).getByText(/Python · FFmpeg · streamlink/)).toBeInTheDocument();
-    tap(within(start).getByRole('button', { name: /Clipper/ }));
-    expect(sheet('Telegram')).toBeInTheDocument();
+    expect(within(start).getByText(/Three.js · JavaScript · Spring Boot/)).toBeInTheDocument();
+    tap(within(start).getByRole('button', { name: /Outski/ }));
+    expect(sheet('Outski')).toBeInTheDocument();
     expect(sheet('Willkommen')).toBeNull();
   });
 

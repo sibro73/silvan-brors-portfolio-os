@@ -3,7 +3,6 @@
  * zeigt die Seite diese Inhalte. Werte in eckigen Klammern sind Platzhalter
  * und bleiben stehen, bis echte Daten da sind.
  */
-import agentsReportJson from './agents-report.json';
 import classicJson from './classic.json';
 import eventsJson from './events.json';
 import ipaJson from './ipa.json';
@@ -55,17 +54,14 @@ export interface Projects {
     tags: string[];
     cta: Link;
   };
-  clipper: {
-    botName: string;
-    botInitials: string;
-    botTag: string;
-    highlight: { before: string; streamer: string; after: string; time: string };
-    clip: { label: string; caption: string };
-    reply: { text: string; time: string };
-    footer: string;
-    notification: string;
-    /** Mitteilung in der Handy-Ansicht («Tippe» statt «Klick»). */
-    notificationTouch: string;
+  outski: {
+    title: string;
+    /** Live-Adresse des Spiels, wird im Fenster eingebettet. */
+    url: string;
+    description: string;
+    status: string;
+    tags: string[];
+    play: { label: string; hint: string; frameTitle: string; fullscreen: string; newTab: string };
   };
   wetter: {
     title: string;
@@ -104,7 +100,7 @@ export interface OutreachEmail {
   footer: string;
 }
 
-export type ProjectId = 'rtr' | 'clipper' | 'ipa' | 'agents' | 'wetter' | 'shop';
+export type ProjectId = 'rtr' | 'outski' | 'ipa' | 'wetter' | 'shop';
 
 export interface ProjectDetails {
   /** Absätze: was das Projekt ist und warum. */
@@ -119,16 +115,6 @@ export interface ProjectDetails {
   /** Öffentliches Repo. Fehlt es, steht `codeNote` da. */
   repo?: Link;
   codeNote?: string;
-}
-
-export interface AgentsReport {
-  meta: string;
-  week: string;
-  title: string;
-  intro: string;
-  channels: { name: string; barWidth: number; highlight?: boolean; views: string }[];
-  recommendation: string;
-  note?: string;
 }
 
 export interface IpaData {
@@ -167,7 +153,6 @@ export interface CalendarEvent {
 
 export const profile: Profile = profileJson;
 export const projects: Projects = projectsJson;
-export const agentsReport: AgentsReport = agentsReportJson;
 export const ipa: IpaData = ipaJson;
 export const status: Status = statusJson;
 export const events: CalendarEvent[] = eventsJson;

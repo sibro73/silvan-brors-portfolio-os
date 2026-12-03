@@ -33,11 +33,10 @@ export const RtrGlyph = () => (
   </Svg>
 );
 
-export const ClipperGlyph = ({ width = 1.8 }: { width?: number }) => (
-  <Svg width={width}>
-    <circle cx="6" cy="7" r="2.5" />
-    <circle cx="6" cy="17" r="2.5" />
-    <path d="M8.2 8.4L20 18M8.2 15.6L20 6" />
+export const OutskiGlyph = () => (
+  <Svg width={2}>
+    <path d="M3 19l6-9 3 4 3-5 6 10z" />
+    <path d="M4 22l16-4" />
   </Svg>
 );
 
@@ -45,13 +44,6 @@ export const IpaGlyph = () => (
   <Svg>
     <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" />
     <path d="M5 17a3 3 0 0 1 3-3h11" />
-  </Svg>
-);
-
-export const AgentsGlyph = () => (
-  <Svg width={2}>
-    <path d="M4 20h16" />
-    <path d="M7 16v-4M12 16V7M17 16v-7" />
   </Svg>
 );
 

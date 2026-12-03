@@ -33,7 +33,7 @@ describe('runCommand', () => {
   it('help lists the commands', () => {
     const out = texts('help');
     expect(out[0]).toBe('Befehle:');
-    expect(out).toContain('  open <name>     App öffnen, z. B. open clipper');
+    expect(out).toContain('  open <name>     App öffnen, z. B. open outski');
     expect(out).toContain('  curl /api/status  Live-Daten aus meinem Spring-Backend');
     expect(runCommand('help').lines[0].tone).toBe('green');
   });
@@ -66,20 +66,20 @@ describe('runCommand', () => {
   });
 
   it('projekte and ls projekte list the projects', () => {
-    expect(texts('projekte')).toHaveLength(5);
+    expect(texts('projekte')).toHaveLength(6);
     expect(texts('ls projekte')).toEqual(texts('projekte'));
     expect(texts('ls Projekte/')).toEqual(texts('projekte'));
   });
 
   it('open resolves aliases and returns an open effect', () => {
-    expect(runCommand('open clipper')).toEqual({
-      lines: [{ text: 'öffne clipper …', tone: 'muted' }],
-      effect: { type: 'open', id: 'clipper' },
+    expect(runCommand('open outski')).toEqual({
+      lines: [{ text: 'öffne outski …', tone: 'muted' }],
+      effect: { type: 'open', id: 'outski' },
     });
     expect(runCommand('open Mail').effect).toEqual({ type: 'open', id: 'kontakt' });
     expect(runCommand('open cv').effect).toEqual({ type: 'open', id: 'cv' });
     expect(runCommand('open rigged-to-riches').effect).toEqual({ type: 'open', id: 'rtr' });
-    expect(Object.keys(OPEN_ALIASES)).toHaveLength(12);
+    expect(Object.keys(OPEN_ALIASES)).toHaveLength(14);
     expect(runCommand('open willkommen').effect).toEqual({ type: 'open', id: 'welcome' });
   });
 
