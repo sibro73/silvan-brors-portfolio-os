@@ -86,24 +86,32 @@ export interface Projects {
   details: Record<ProjectId, ProjectDetails>;
 }
 
-/** Beispiel-E-Mail von shop-outreach: echte Vorlage, echte Messwerte, anonymisiert. */
+/** Vorschau-Mail von shop-outreach: echte Vorlage (preview_mail.html), echter Messwert, anonymisiert. */
 export interface OutreachEmail {
   caption: string;
   from: string;
-  replyTo: string;
+  /** Avatar im Mail-Kopf (iOS Mail). */
+  fromInitials: string;
   to: string;
   subject: string;
   greeting: string;
   intro: string;
-  /** Hauptbefund, in der HTML-Mail rot hervorgehoben. */
-  highlight: { label: string; value: string; text: string };
-  findingsIntro: string;
-  findings: { label: string; value: string }[];
-  analysisText: string;
-  analysisUrl: string;
-  paragraphs: string[];
+  /** Hauptbutton (dunkel) zur neuen Website. */
+  previewButton: string;
+  previewNote: string;
+  price: string;
+  /** Kleiner Nachsatz zum Befund der heutigen Website. */
+  finding: string;
+  /** Umrandeter Button zur Auswertung. */
+  analysisButton: string;
+  question: string;
   closing: string;
-  signature: string[];
+  signature: {
+    name: string;
+    role: string[];
+    website: Link;
+    logo: { src: string; alt: string };
+  };
   footer: string;
 }
 

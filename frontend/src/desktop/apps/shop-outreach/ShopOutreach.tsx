@@ -14,7 +14,7 @@ export function ShopOutreach() {
         {s.description}
       </div>
       <div className="note__email">
-        <OutreachEmail email={s.email} />
+        <OutreachEmail email={s.email} framed />
       </div>
       <ProjectInfo id="shop" />
     </div>

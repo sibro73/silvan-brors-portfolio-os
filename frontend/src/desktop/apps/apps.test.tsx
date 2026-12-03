@@ -109,12 +109,16 @@ describe('apps', () => {
     }
   });
 
-  it('shop-outreach shows the example email with its highlighted score', () => {
-    render(<ShopOutreach />);
-    const mail = screen.getByRole('figure', { name: 'Kurze Beobachtung zur Website von [Shop]' });
-    expect(within(mail).getByText('35 / 100')).toBeInTheDocument();
-    expect(within(mail).getByText('Meta-Beschreibung')).toBeInTheDocument();
-    expect(mail).toHaveTextContent('Grüezi');
+  it('shop-outreach shows the current preview email in an iPhone frame', () => {
+    const { container } = render(<ShopOutreach />);
+    const mail = screen.getByRole('figure', { name: 'Eine Website-Vorschau für [Shop]' });
+    expect(container.querySelector('.omail__phone')).not.toBeNull();
+    expect(mail).toHaveTextContent('Vorschau: neue Website ansehen →');
+    expect(mail).toHaveTextContent('ab CHF 890');
+    expect(mail).toHaveTextContent('«PageSpeed mobil: 35 / 100»');
+    expect(mail).toHaveTextContent('Auswertung: heutige Website ansehen →');
+    expect(within(mail).getByRole('img', { name: 'bd.' })).toBeInTheDocument();
+    expect(mail).toHaveTextContent('brorsdigital.ch');
   });
 
   it('shop-outreach links to its website', () => {
@@ -122,7 +126,7 @@ describe('apps', () => {
     const info = screen.getByRole('region', { name: 'Über das Projekt' });
     expect(within(info).getByRole('link', { name: /Website/ })).toHaveAttribute(
       'href',
-      'https://brorsdigital.com',
+      'https://brorsdigital.ch',
     );
   });
 

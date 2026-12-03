@@ -3,71 +3,69 @@ import './outreach-email.css';
 import type { OutreachEmail as Email } from '../data';
 
 /**
- * Beispiel-E-Mail von shop-outreach als Mail-Vorschau (Desktop und Handy). Immer hell wie
- * ein Blatt Papier, damit es auch in dunklen Fenstern wie eine echte Mail aussieht.
+ * Vorschau-Mail von shop-outreach, so wie sie in iOS Mail ankommt. `framed`: im iPhone-Rahmen
+ * (Desktop). Ohne Rahmen direkt als iOS-Ansicht (Handy). Immer hell wie eine echte Mail.
+ * Die Buttons sind nur Abbild der Mail und führen nirgends hin.
  */
-export function OutreachEmail({ email: e }: { email: Email }) {
-  return (
-    <figure className="omail" aria-labelledby="omail-subject">
-      <div className="omail__sheet">
-        <dl className="omail__head">
-          <div>
-            <dt>Von:</dt>
-            <dd>{e.from}</dd>
-          </div>
-          <div>
-            <dt>Antwort an:</dt>
-            <dd>{e.replyTo}</dd>
-          </div>
-          <div>
-            <dt>An:</dt>
-            <dd>{e.to}</dd>
-          </div>
-          <div>
-            <dt>Betreff:</dt>
-            <dd id="omail-subject" className="omail__subject">
-              {e.subject}
-            </dd>
-          </div>
-        </dl>
-        <div className="omail__body">
-          <p>{e.greeting}</p>
-          <p>{e.intro}</p>
-          <div className="omail__highlight">
-            <span className="omail__hl-label">{e.highlight.label}:</span>{' '}
-            <strong className="omail__hl-value">{e.highlight.value}</strong>
-            <span className="omail__hl-text">{e.highlight.text}</span>
-          </div>
-          <p>{e.findingsIntro}</p>
-          <ul className="omail__findings">
-            {e.findings.map((f) => (
-              <li key={f.label}>
-                <span>{f.label}</span>
-                <span>{f.value}</span>
-              </li>
-            ))}
-          </ul>
-          <p>
-            {e.analysisText}
-            <br />
-            <span className="omail__url">{e.analysisUrl}</span>
-          </p>
-          {e.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          <p>{e.closing}</p>
-          <p className="omail__sig">
-            --
-            {e.signature.map((line) => (
-              <span key={line}>
-                <br />
-                {line}
-              </span>
-            ))}
-          </p>
-          <p className="omail__footer">{e.footer}</p>
+export function OutreachEmail({ email: e, framed = false }: { email: Email; framed?: boolean }) {
+  const mail = (
+    <div className="omail__screen">
+      <div className="omail__nav" aria-hidden="true">
+        <span>‹ Posteingang</span>
+      </div>
+      <div className="omail__head">
+        <span className="omail__avatar" aria-hidden="true">
+          {e.fromInitials}
+        </span>
+        <div className="omail__who">
+          <span className="omail__from">{e.from}</span>
+          <span className="omail__to">An: {e.to}</span>
         </div>
       </div>
+      <h4 id="omail-subject" className="omail__subject">
+        {e.subject}
+      </h4>
+      <div className="omail__body">
+        <p>{e.greeting}</p>
+        <p>{e.intro}</p>
+        <span className="omail__btn">{e.previewButton} →</span>
+        <p className="omail__small">{e.previewNote}</p>
+        <p>{e.price}</p>
+        <p className="omail__finding">{e.finding}</p>
+        <span className="omail__btn omail__btn--outline">{e.analysisButton} →</span>
+        <p>{e.question}</p>
+        <p>{e.closing}</p>
+        <div className="omail__sig">
+          <div className="omail__sig-name">
+            <img src={e.signature.logo.src} alt={e.signature.logo.alt} width={51} height={28} />
+            {e.signature.name}
+          </div>
+          <div className="omail__sig-role">
+            {e.signature.role.map((r) => (
+              <span key={r}>{r}</span>
+            ))}
+          </div>
+          <div className="omail__sig-link">{e.signature.website.label}</div>
+        </div>
+        <p className="omail__footer">{e.footer}</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <figure className="omail" aria-labelledby="omail-subject">
+      {framed ? (
+        <div className="omail__phone">
+          <div className="omail__status" aria-hidden="true">
+            <span>9:41</span>
+            <span className="omail__island" />
+            <span>●●●</span>
+          </div>
+          {mail}
+        </div>
+      ) : (
+        <div className="omail__plain">{mail}</div>
+      )}
       <figcaption className="omail__caption">{e.caption}</figcaption>
     </figure>
   );
