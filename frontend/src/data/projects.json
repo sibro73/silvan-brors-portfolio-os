@@ -13,11 +13,11 @@
     "title": "Outski",
     "url": "https://outski.ch",
     "description": "Skispiel für den Browser: jeden Tag ein neuer Berg, für alle gleich. Wer ist am schnellsten im Ziel?",
-    "status": "Bald online auf outski.ch",
     "tags": ["Browser-Spiel", "Ski", "Tagesabfahrt"],
     "play": {
-      "label": "Hier spielen",
-      "hint": "Läuft direkt im Fenster. Steuerung mit der Tastatur, am Handy per Touch.",
+      "label": "Jetzt spielen",
+      "loading": "Outski lädt …",
+      "hint": "Steuerung mit der Tastatur, am Handy per Touch.",
       "frameTitle": "Outski, das Spiel",
       "fullscreen": "Vollbild",
       "newTab": "In neuem Tab öffnen"
@@ -118,7 +118,7 @@
     "outski": {
       "summary": [
         "Outski ist mein Browser-Spiel. Man fährt auf Ski einen Berg hinunter, springt über Rampen, weicht Felsen und Autos aus und sammelt Münzen.",
-        "Jeden Tag entsteht aus einem Seed ein neuer Berg, für alle gleich. Das Spiel läuft direkt im Browser, am Computer und am Handy, ohne Installation. Bald online auf outski.ch."
+        "Jeden Tag entsteht aus einem Seed ein neuer Berg, für alle gleich. Das Spiel läuft direkt im Browser, am Computer und am Handy, ohne Installation."
       ],
       "points": [
         "Tagesabfahrt: 950 m auf dem Berg des Tages, die schnellste Zeit kommt in die Tagesrangliste",
