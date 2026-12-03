@@ -14,6 +14,7 @@ eigenen Spring-Boot-Backend. Auf dem Handy wird daraus ein Home-Bildschirm mit W
 online, die Live-Zahlen zeigen deshalb Platzhalter.</sub>
 
 ## Stack
+
 - **Frontend:** React 19, TypeScript, Vite, Vitest. Fenster, Drag, Dock und Menüleiste sind selbst gebaut, ohne UI-Framework.
 - **Backend:** Spring Boot 4, Java 21, Postgres mit Flyway, Bucket4j fürs Rate-Limit.
 - **Live auf Cloudflare (gratis):** Pages (Seite), Pages Functions mit D1 (API, gleiches Verhalten
@@ -55,6 +56,7 @@ flowchart LR
 API: [`docs/api.md`](docs/api.md)
 
 ## Lokal starten
+
 ```bash
 cp .env.example .env       # POSTGRES_PASSWORD setzen
 docker compose up --build  # backend (localhost:8080) + postgres (localhost:5433)
@@ -69,18 +71,21 @@ Tests: `npm run lint && npm run test` in `frontend/`, `./mvnw verify` in `backen
 Die Backend-Tests brauchen Docker (Testcontainers).
 
 ## Deployment
+
 Alles auf Cloudflare: Seite (Pages), API (Pages Functions + D1) und IPA-Assistent (Workers AI +
 Vectorize) unter silvanbrors.ch. Nach jedem Merge auf `main` wird automatisch deployt.
 Einrichtung und Rollback: [`docs/deploy.md`](docs/deploy.md).
 
 ## Projekte, die man im Desktop findet
+
 - **Rigged to Riches**: Koop-Heist-Spiel (Unity), bald auf Steam
-- **Outski**: Skispiel im Browser, jeden Tag ein neuer Berg (bald auf outski.ch), direkt im Fenster spielbar
+- **Outski**: Skispiel im Browser, jeden Tag ein neuer Berg ([outski.ch](https://outski.ch)), direkt im Fenster spielbar
 - **IPA-Lernassistent**: RAG über meine IPA-Lernnotizen
 - **shop-outreach**: findet lokale Shops mit veralteter Website ([brorsdigital.com](https://brorsdigital.com))
 - **Wetterstation**: BMA-Gruppenprojekt, von den Sensoren bis ins Dashboard
 
 ## Doku
+
 - Plan und Stand: [`docs/plan.md`](docs/plan.md)
 - Fehlende Inhalte (Fotos, Trailer, Lebenslauf): [`docs/inhalte.md`](docs/inhalte.md)
 - Lighthouse-Messung: [`docs/lighthouse.md`](docs/lighthouse.md)

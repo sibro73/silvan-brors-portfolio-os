@@ -47,7 +47,7 @@ src/
 │       ├── finder/              Ordner "Projekte"
 │       ├── terminal/            Terminal (Befehle aus shared/terminal.ts)
 │       ├── rigged-to-riches/    Steam-Ansicht
-│       ├── outski/              Browser-Spiel, im Fenster spielbar (shared/GamePreview.tsx)
+│       ├── outski/              Browser-Spiel outski.ch, lädt beim Öffnen direkt im Fenster (shared/GamePreview.tsx)
 │       ├── ipa-assistent/       Chat mit RAG-Backend
 │       ├── mail/                Kontakt
 │       ├── lebenslauf/          PDF-Vorschau

@@ -86,6 +86,6 @@ describe('desktop view', () => {
     const dock = screen.getByRole('navigation', { name: 'Dock' });
     await user().click(within(dock).getByRole('button', { name: 'Outski öffnen' }));
     const win = screen.getByRole('region', { name: 'Outski' });
-    expect(within(win).getByRole('button', { name: 'Hier spielen' })).toBeInTheDocument();
+    expect(within(win).getByTitle('Outski, das Spiel')).toHaveAttribute('src', 'https://outski.ch');
   });
 });

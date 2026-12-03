@@ -48,16 +48,17 @@ describe('apps', () => {
     expect(screen.getByRole('link', { name: 'Auf die Wunschliste' })).toBeInTheDocument();
   });
 
-  it('Outski loads the game only after clicking play', async () => {
-    render(<Outski />);
-    expect(screen.queryByTitle('Outski, das Spiel')).toBeNull();
+  it('Outski loads the game right away, at the top of the window', () => {
+    const { container } = render(<Outski />);
+    const frame = screen.getByTitle('Outski, das Spiel');
+    expect(frame).toHaveAttribute('src', 'https://outski.ch');
+    expect(container.querySelector('iframe')).toBe(frame);
+    expect(screen.getByRole('status')).toHaveTextContent('Outski lädt …');
+    expect(screen.getByRole('button', { name: 'Vollbild' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /In neuem Tab öffnen/ })).toHaveAttribute(
       'href',
       'https://outski.ch',
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Hier spielen' }));
-    expect(screen.getByTitle('Outski, das Spiel')).toHaveAttribute('src', 'https://outski.ch');
-    expect(screen.getByRole('button', { name: 'Vollbild' })).toBeInTheDocument();
   });
 
   it('IPA-Assistent answers an example question with its source', async () => {

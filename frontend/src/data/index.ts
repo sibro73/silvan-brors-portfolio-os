@@ -59,9 +59,16 @@ export interface Projects {
     /** Live-Adresse des Spiels, wird im Fenster eingebettet. */
     url: string;
     description: string;
-    status: string;
     tags: string[];
-    play: { label: string; hint: string; frameTitle: string; fullscreen: string; newTab: string };
+    play: {
+      /** Widget am Handy. */
+      label: string;
+      loading: string;
+      hint: string;
+      frameTitle: string;
+      fullscreen: string;
+      newTab: string;
+    };
   };
   wetter: {
     title: string;
