@@ -1,105 +1,201 @@
-/* Beispiel-E-Mail von shop-outreach. Das Blatt bleibt hell, auch in dunklen Fenstern. */
+/* Vorschau-Mail von shop-outreach im Stil von iOS Mail. Bleibt hell, auch in dunklen Fenstern. */
 .omail {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
 }
-.omail__sheet {
+
+/* iPhone-Rahmen (Desktop) */
+.omail__phone {
+  width: 340px;
+  max-width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 48px;
+  background: #1d1d1f;
+  box-shadow:
+    0 0 0 2px #3a3a3c,
+    0 18px 40px rgba(0, 0, 0, 0.25);
+}
+.omail__phone .omail__screen {
+  border-radius: 0 0 38px 38px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+.omail__status {
+  height: 40px;
+  padding: 0 26px;
+  border-radius: 38px 38px 0 0;
   background: #ffffff;
   color: #1d1d1f;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  font-size: 14px;
-  line-height: 1.5;
-  text-align: left;
-}
-.omail__head {
-  margin: 0;
-  background: #f5f5f7;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-.omail__head > div {
   display: flex;
-  gap: 10px;
-  padding: 7px 16px;
-}
-.omail__head > div + div {
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-}
-.omail__head dt {
-  color: #6e6e73;
-  width: 84px;
-  flex-shrink: 0;
-}
-.omail__head dd {
-  margin: 0;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.omail__subject {
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
   font-weight: 600;
 }
-.omail__body {
-  padding: 16px;
+.omail__status span:last-child {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.omail__island {
+  width: 90px;
+  height: 26px;
+  border-radius: 13px;
+  background: #1d1d1f;
+}
+
+/* Ohne Rahmen (Handy): direkt die iOS-Ansicht */
+.omail__plain {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.omail__screen {
+  background: #ffffff;
+  color: #222222;
+  text-align: left;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+.omail__nav {
+  padding: 6px 14px;
+  font-size: 15px;
+  color: #0a84ff;
+}
+.omail__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 10px;
+  border-bottom: 1px solid #e5e5ea;
+}
+.omail__avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #a5a9b4, #868a96);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.omail__who {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  min-width: 0;
+}
+.omail__from {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+.omail__to {
+  font-size: 13px;
+  color: #8e8e93;
+}
+.omail__subject {
+  margin: 0;
+  padding: 12px 14px 0;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+.omail__body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.55;
 }
 .omail__body p {
   margin: 0;
 }
-.omail__highlight {
-  padding: 10px 12px;
-  border-left: 3px solid #d70015;
-  background: #fff1f2;
-  border-radius: 4px;
+.omail__btn {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: #2f3b4c;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
 }
-.omail__hl-label {
-  font-weight: 600;
+.omail__btn--outline {
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 2px solid #2f3b4c;
+  color: #2f3b4c;
+  font-size: 14px;
 }
-.omail__hl-value {
-  color: #d70015;
-  font-size: 18px;
-}
-.omail__hl-text {
-  display: block;
+.omail__small {
   font-size: 13px;
-  color: #6e6e73;
+  line-height: 1.5;
+  color: #666666;
 }
-.omail__findings {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.omail__findings li {
-  display: grid;
-  grid-template-columns: minmax(0, 170px) 1fr;
-  gap: 8px;
-}
-.omail__findings li span:first-child::before {
-  content: '– ';
-}
-.omail__url {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 13px;
-  color: #0a5ec2;
-  overflow-wrap: anywhere;
+.omail__finding {
+  align-self: stretch;
+  padding-top: 14px;
+  border-top: 1px solid #e5e5e5;
+  font-size: 14px;
+  color: #555555;
 }
 .omail__sig {
-  color: #3a3a3c;
+  align-self: stretch;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px solid #111111;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.omail__sig-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111111;
+}
+.omail__sig-name img {
+  display: block;
+  width: 51px;
+  height: 28px;
+  margin: 0 0 8px;
+}
+.omail__sig-role {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #666666;
+}
+.omail__sig-link {
+  font-size: 13px;
+  color: #111111;
+  text-decoration: underline;
 }
 .omail__footer {
-  font-size: 12px;
-  color: #6e6e73;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #999999;
 }
 .omail__caption {
+  max-width: 60ch;
   font-size: 12px;
   line-height: 1.45;
   opacity: 0.72;
+  text-align: center;
+}
+.omail__phone .omail__btn {
+  font-size: 14px;
+}
+.omail__phone .omail__btn--outline {
+  font-size: 13px;
 }

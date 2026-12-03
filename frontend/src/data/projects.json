@@ -36,41 +36,32 @@
     "description": "Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht.",
     "tags": ["Python", "Google Places", "PageSpeed"],
     "email": {
-      "caption": "Echte E-Mail aus der Vorlage des Tools, mit Messwerten eines echten Shops (WordPress, Naturkosmetik, Zürich). Name, Website und Telefonnummer sind ersetzt.",
+      "caption": "Echte Vorschau-Mail aus der Vorlage des Tools, so wie sie auf dem iPhone ankommt. Der Messwert stammt von einem echten Shop (WordPress, Naturkosmetik, Zürich), Name und Links sind ersetzt. Gibt es ein Bild der neuen Website, steht es über dem ersten Button.",
       "from": "Silvan Brors",
-      "replyTo": "kontakt@brorsdigital.com",
+      "fromInitials": "SB",
       "to": "[Shop]",
-      "subject": "Kurze Beobachtung zur Website von [Shop]",
+      "subject": "Eine Website-Vorschau für [Shop]",
       "greeting": "Grüezi",
-      "intro": "Ich bin auf [Shop] gestossen und habe mir die Website kurz angeschaut. Dabei ist mir vor allem eines aufgefallen:",
-      "highlight": {
-        "label": "PageSpeed mobil",
-        "value": "35 / 100",
-        "text": "So bewertet Google die Geschwindigkeit von [Website] auf dem Handy."
-      },
-      "findingsIntro": "Und noch ein paar weitere Punkte:",
-      "findings": [
-        {
-          "label": "robots.txt",
-          "value": "sperrt Google aus"
-        },
-        {
-          "label": "Meta-Beschreibung",
-          "value": "fehlt"
-        },
-        {
-          "label": "Hauptüberschrift (H1)",
-          "value": "fehlt"
-        }
-      ],
-      "analysisText": "Wie Ihr Shop heute lädt, wie er bei Google abschneidet und was nach der Optimierung drin liegt, sehen Sie hier:",
-      "analysisUrl": "https://brorsdigital.com/analyse/[Website]",
-      "paragraphs": [
-        "Das merken Kundinnen und Kunden direkt, vor allem auf dem Handy, und auch bei Google wird der Shop dadurch schlechter gefunden. Meistens lässt es sich beheben, ohne dass die Website neu gestaltet werden muss. Ich würde das für ca. CHF 290 übernehmen.",
-        "Darf ich Ihnen eine kurze, unverbindliche Vorschau schicken, was ich konkret ändern würde?"
-      ],
+      "intro": "Ich bin auf [Shop] gestossen und habe Ihnen eine neue Website gebaut, als unverbindliche Vorschau: mit Ihren eigenen Texten und Bildern, neu gestaltet, schnell und fürs Handy gemacht.",
+      "previewButton": "Vorschau: neue Website ansehen",
+      "previewNote": "Die Vorschau ist fürs Handy gestaltet und sieht dort am besten aus. Sie ist nicht öffentlich und wird nach 14 Tagen wieder gelöscht.",
+      "price": "Eine neue Website wie diese gibt es bei mir ab CHF 890. Wenn sie Ihnen gefällt, melden Sie sich einfach, ich passe sie gerne an Ihre Wünsche an.",
+      "finding": "Übrigens: Bei Ihrer heutigen Website ist mir «PageSpeed mobil: 35 / 100» aufgefallen. Was das bedeutet, zeigt Ihre persönliche Auswertung:",
+      "analysisButton": "Auswertung: heutige Website ansehen",
+      "question": "Darf ich die Vorschau für Sie weiter ausarbeiten? Eine kurze Antwort auf diese Mail genügt.",
       "closing": "Freundliche Grüsse",
-      "signature": ["Silvan Brors", "Webentwicklung · Zürich", "https://brorsdigital.com"],
+      "signature": {
+        "name": "Silvan Brors",
+        "role": ["Webentwicklung", "Zürich"],
+        "website": {
+          "label": "brorsdigital.ch",
+          "href": "https://brorsdigital.ch"
+        },
+        "logo": {
+          "src": "/media/projects/brorsdigital-logo.png",
+          "alt": "bd."
+        }
+      },
       "footer": "Falls Sie keine weiteren Nachrichten von mir möchten, genügt eine kurze Antwort."
     }
   },
@@ -176,14 +167,15 @@
         "Erkennt über 40 Shop-Systeme, Baukästen und CMS, dazu Agentur-Hinweise im Footer",
         "Prüft Title, Meta-Description, H1, Alt-Texte, robots.txt, Sitemap und strukturierte Daten",
         "Ketten-Filter und Opportunity-Score für die Reihenfolge, Ergebnisse als CSV",
-        "Jede E-Mail entsteht aus der Prüfung des einzelnen Shops, mit einer persönlichen Analyse-Seite auf brorsdigital.com",
+        "Für die Shops mit der schwächsten Website baut es eine neue Website als Vorschau, mit den eigenen Texten und Bildern des Shops. Ich gebe jede per Telegram frei, bevor die Mail rausgeht",
+        "Dazu gibt es pro Shop eine persönliche Auswertung der heutigen Website auf brorsdigital.ch",
         "Kurz vor dem Versand misst es die Website nochmals. Gibt es keinen Befund mehr, geht keine E-Mail raus",
         "Versand an Werktagen über GitHub Actions, höchstens 15 pro Tag. Jede Adresse wird nur einmal angeschrieben, Antworten kommen per Telegram"
       ],
       "tech": ["Python", "Google Places API", "PageSpeed Insights API"],
       "website": {
-        "label": "brorsdigital.com",
-        "href": "https://brorsdigital.com"
+        "label": "brorsdigital.ch",
+        "href": "https://brorsdigital.ch"
       },
       "repo": {
         "label": "sibro73/shop-outreach",
