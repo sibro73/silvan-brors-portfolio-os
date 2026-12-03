@@ -82,7 +82,7 @@
       "kind": "Spiel, Browser",
       "filters": ["spiel", "web"],
       "color": "#1C6FB8",
-      "status": "Bald online",
+      "status": "Online",
       "text": "Skispiel für den Browser: jeden Tag ein neuer Berg, für alle gleich. Tagesabfahrt mit Rangliste und Endlos-Modus.",
       "tags": ["Three.js", "JavaScript", "Spring Boot"],
       "website": {

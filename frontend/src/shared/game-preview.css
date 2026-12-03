@@ -1,8 +1,8 @@
-/* Outski-Vorschau: Spielfläche 16:9, gleich am Desktop und am Handy. */
+/* Outski im Fenster: Spielfläche 16:9 am Desktop, höher am Handy. */
 .game {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 .game__stage {
   position: relative;
@@ -11,72 +11,32 @@
   overflow: hidden;
   background: linear-gradient(180deg, #8fc7f2 0%, #d9eefc 70%, #ffffff 100%);
 }
+.game__stage--tall {
+  aspect-ratio: 3 / 4;
+  max-height: 70vh;
+}
+.game__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b4f8a;
+}
 .game__frame {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
-  background: #000000;
-}
-.game__poster {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 16px;
-  text-align: center;
-}
-.game__mountains {
-  position: absolute;
-  inset: auto 0 0 0;
-  width: 100%;
-  height: 62%;
-  fill: #5b7fa6;
-}
-.game__snow {
-  fill: #ffffff;
-}
-.game__play {
-  position: relative;
-  min-height: 44px;
-  padding: 0 22px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 0;
-  border-radius: 999px;
-  background: #0b5fa5;
-  color: #ffffff;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(11, 95, 165, 0.35);
-}
-.game__play:hover {
-  background: #094f8a;
-}
-.game__play:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 2px;
-}
-.game__hint {
-  position: relative;
-  max-width: 36ch;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: rgba(10, 40, 70, 0.55);
-  font-size: 13px;
-  color: #ffffff;
 }
 .game__bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 14px;
+  gap: 0 14px;
   font-size: 13px;
 }
 .game__status {
