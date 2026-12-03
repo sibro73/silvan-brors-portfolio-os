@@ -55,9 +55,10 @@ export function formatStatus(s: Status): Line[] {
 const projekte = (): CommandResult =>
   print(
     out('rigged-to-riches   spiel, unity, steam'),
-    out('clipper            echtzeit-bot für livestream-clips'),
+    out('outski             skispiel im browser, hier spielbar'),
     out('ipa                rag-lernassistent'),
-    out('agents             multi-agent-marketing (in arbeit)'),
+    out('shop               findet shops mit veralteter website'),
+    out('wetter             bma-wetterstation'),
     out('→ open <name> zum öffnen', 'muted'),
   );
 
@@ -72,7 +73,7 @@ export const COMMANDS: Record<string, Command> = {
         out('  motto           warum ich automatisiere'),
         out('  ls              Dateien auf dem Schreibtisch'),
         out('  projekte        alle Projekte'),
-        out('  open <name>     App öffnen, z. B. open clipper'),
+        out('  open <name>     App öffnen, z. B. open outski'),
         out('  curl /api/status  Live-Daten aus meinem Spring-Backend'),
         out('  clear           Terminal leeren'),
       ),

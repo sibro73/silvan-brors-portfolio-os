@@ -32,16 +32,16 @@ describe('ClassicPage', () => {
 
   it('filters projects with pressed chips', async () => {
     render(<ClassicPage />);
-    expect(projectNames()).toHaveLength(7);
+    expect(projectNames()).toHaveLength(6);
     expect(screen.getByRole('button', { name: 'Alle' })).toHaveAttribute('aria-pressed', 'true');
 
     await userEvent.click(screen.getByRole('button', { name: 'AI' }));
-    expect(projectNames()).toEqual(['IPA-Lernassistent', 'Marketing-Agents']);
+    expect(projectNames()).toEqual(['IPA-Lernassistent']);
     expect(screen.getByRole('button', { name: 'AI' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'Alle' })).toHaveAttribute('aria-pressed', 'false');
 
     await userEvent.click(screen.getByRole('button', { name: 'Automatisierung' }));
-    expect(projectNames()).toEqual(['Clipper', 'Marketing-Agents', 'shop-outreach']);
+    expect(projectNames()).toEqual(['shop-outreach']);
   });
 
   it('shows real data, keeps unknown placeholders', () => {
@@ -51,13 +51,13 @@ describe('ClassicPage', () => {
       '/media/lebenslauf.pdf',
     );
     expect(screen.getByRole('link', { name: 'silvan.brors@icloud.com' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Clipper auf GitHub' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'shop-outreach auf GitHub' })).toHaveAttribute(
       'href',
-      'https://github.com/sibro73/stream-clipper-script',
+      'https://github.com/sibro73/shop-outreach',
     );
     expect(screen.getByText('Danach: [Übernahme / nächster Schritt]')).toBeInTheDocument();
-    // Echte Bilder, wo es welche gibt; nur die Wetterstation hat noch keines
-    expect(screen.getAllByText('[Screenshot]')).toHaveLength(1);
+    // Echte Bilder, wo es welche gibt; Wetterstation und Outski haben noch keines
+    expect(screen.getAllByText('[Screenshot]')).toHaveLength(2);
     expect(screen.getByRole('img', { name: /Casino der Stadt Las Agné/ })).toHaveAttribute(
       'src',
       '/media/projects/rtr.webp',

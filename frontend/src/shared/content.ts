@@ -3,8 +3,6 @@
  * und werden nur dort gepflegt. Hier kommen sie zusammen, dazu was beide Ansichten gleich zeigen.
  */
 export {
-  agentsReport,
-  type AgentsReport,
   classic,
   type ClassicData,
   type CalendarEvent,
@@ -30,4 +28,4 @@ export const OS_STACK: { area: string; items: string }[] = [
 export const OS_HOSTING = 'Cloudflare Pages';
 
 /** Beispielfragen der Terminal-Chips am Handy. */
-export const TERMINAL_CHIPS = ['help', 'whoami', 'skills', 'projekte', 'motto', 'open rtr'];
+export const TERMINAL_CHIPS = ['help', 'whoami', 'skills', 'projekte', 'motto', 'open outski'];

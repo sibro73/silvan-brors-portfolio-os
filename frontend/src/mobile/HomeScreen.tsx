@@ -4,10 +4,9 @@ import { TIME_ZONE } from '../shared/clock';
 import { zurichToday } from '../shared/calendar';
 import { profile, projects } from '../shared/content';
 import {
-  AgentsGlyph,
-  ClipperGlyph,
   CvGlyph,
   IpaGlyph,
+  OutskiGlyph,
   RtrGlyph,
   SettingsGlyph,
   ShopGlyph,
@@ -23,26 +22,15 @@ interface AppIconProps {
   background: string;
   onOpen: (e: MouseEvent<HTMLButtonElement>) => void;
   children: ReactNode;
-  badge?: boolean;
   tileClass?: string;
 }
 
 /** App auf dem Home-Bildschirm: Kachel mit Glyphe und Beschriftung. */
-export function AppIcon({ label, background, onOpen, children, badge, tileClass }: AppIconProps) {
+export function AppIcon({ label, background, onOpen, children, tileClass }: AppIconProps) {
   return (
-    <button
-      type="button"
-      className="m-app m-ic"
-      onClick={onOpen}
-      aria-label={badge ? `${label}, 1 neue Mitteilung` : undefined}
-    >
+    <button type="button" className="m-app m-ic" onClick={onOpen}>
       <span className={`m-app__tile ${tileClass ?? ''}`} style={{ background }}>
         {children}
-        {badge && (
-          <span className="m-badge" aria-hidden="true">
-            1
-          </span>
-        )}
       </span>
       <span className="m-lbl">{label}</span>
     </button>
@@ -73,7 +61,6 @@ interface HomeScreenProps {
   /** Eine App ist offen: Home wird kleiner und unscharf. */
   behind: boolean;
   jiggle: boolean;
-  badge: boolean;
   onPressStart: () => void;
   onPressEnd: () => void;
 }
@@ -88,14 +75,7 @@ function reducedMotion(): boolean {
     : false;
 }
 
-export function HomeScreen({
-  onOpen,
-  behind,
-  jiggle,
-  badge,
-  onPressStart,
-  onPressEnd,
-}: HomeScreenProps) {
+export function HomeScreen({ onOpen, behind, jiggle, onPressStart, onPressEnd }: HomeScreenProps) {
   const open = (id: MobileAppId) => (e: MouseEvent<HTMLButtonElement>) =>
     onOpen(id, e.currentTarget);
   const today = zurichToday();
@@ -196,22 +176,14 @@ export function HomeScreen({
             <RtrGlyph />
           </AppIcon>
           <AppIcon
-            label="Clipper"
-            background={gradient('#3FB0F0', '#1667B8')}
-            onOpen={open('clipper')}
-            badge={badge}
+            label="Outski"
+            background={gradient('#3E9BE8', '#0B4F8A')}
+            onOpen={open('outski')}
           >
-            <ClipperGlyph />
+            <OutskiGlyph />
           </AppIcon>
           <AppIcon label="IPA" background={gradient('#8466F0', '#4A2FB0')} onOpen={open('ipa')}>
             <IpaGlyph />
-          </AppIcon>
-          <AppIcon
-            label="Agents"
-            background={gradient('#FFA24D', '#E0601A')}
-            onOpen={open('agents')}
-          >
-            <AgentsGlyph />
           </AppIcon>
           <AppIcon label="Shops" background={gradient('#E25597', '#8E1F57')} onOpen={open('shop')}>
             <ShopGlyph />

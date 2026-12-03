@@ -24,9 +24,11 @@ export const PROMPT = 'silvan@macbook ~ %';
 export const OPEN_ALIASES: Record<string, AppId> = {
   rtr: 'rtr',
   'rigged-to-riches': 'rtr',
-  clipper: 'clipper',
+  outski: 'outski',
   ipa: 'ipa',
-  agents: 'agents',
+  shop: 'shop',
+  'shop-outreach': 'shop',
+  wetter: 'wetter',
   kontakt: 'kontakt',
   mail: 'kontakt',
   lebenslauf: 'cv',

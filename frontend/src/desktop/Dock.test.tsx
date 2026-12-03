@@ -42,9 +42,8 @@ describe('Dock', () => {
       'Finder',
       'Terminal',
       'Rigged to Riches',
-      'Telegram',
+      'Outski',
       'IPA-Assistent',
-      'Wochenbericht',
       'Mail',
     ]);
     // Tooltip ist nur visuell, der Name steckt im aria-label
@@ -61,8 +60,8 @@ describe('Dock', () => {
   it('opens the app on click', async () => {
     const onOpen = vi.fn();
     render(<Dock running={new Set()} onOpen={onOpen} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Telegram öffnen' }));
-    expect(onOpen).toHaveBeenCalledWith('clipper');
+    await userEvent.click(screen.getByRole('button', { name: 'Outski öffnen' }));
+    expect(onOpen).toHaveBeenCalledWith('outski');
   });
 
   it('magnifies icons near the pointer and resets on leave', () => {
@@ -92,6 +91,6 @@ describe('Dock', () => {
     expect(dock).not.toHaveClass('dock--magnify');
     fireEvent.pointerMove(dock, { clientX: 0, pointerType: 'mouse' });
     expect(screen.getByTestId('dock-finder').style.getPropertyValue('--scale')).toBe('');
-    expect(tooltips()).toHaveLength(8);
+    expect(tooltips()).toHaveLength(7);
   });
 });

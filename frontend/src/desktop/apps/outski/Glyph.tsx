@@ -13,8 +13,8 @@ export function Glyph({ size = 26 }: GlyphProps) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M22 2L11 13" />
-      <path d="M22 2l-7 20-4-9-9-4z" />
+      <path d="M3 19l6-9 3 4 3-5 6 10z" />
+      <path d="M4 22l16-4" />
     </svg>
   );
 }

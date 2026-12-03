@@ -32,15 +32,15 @@ describe('Welcome', () => {
     const cards = within(screen.getByRole('group', { name: 'Projekte' })).getAllByRole('listitem');
     expect(cards.map((c) => within(c).getByRole('heading').textContent)).toEqual([
       'Rigged to Riches',
-      'Clipper',
+      'Outski',
       'IPA-Lernassistent',
-      'Marketing-Agents',
+      'shop-outreach',
     ]);
     for (const [label, id] of [
       ['Rigged to Riches öffnen', 'rtr'],
-      ['Clipper öffnen', 'clipper'],
+      ['Outski öffnen', 'outski'],
       ['IPA-Lernassistent öffnen', 'ipa'],
-      ['Marketing-Agents öffnen', 'agents'],
+      ['shop-outreach öffnen', 'shop'],
     ]) {
       await userEvent.click(screen.getByRole('button', { name: label }));
       expect(openApp).toHaveBeenLastCalledWith(id);
@@ -63,7 +63,8 @@ describe('Welcome', () => {
     setup();
     const live = screen.getByRole('group', { name: 'Live-Zahlen' });
     expect(live).toHaveTextContent('Wishlists[live]');
-    expect(live).toHaveTextContent('Letzter Bericht[Datum]');
+    expect(live).toHaveTextContent('IPA-Fragen[live]');
+    expect(live).not.toHaveTextContent('Clips heute');
     expect(live).toHaveTextContent('gespeicherte Daten');
   });
 

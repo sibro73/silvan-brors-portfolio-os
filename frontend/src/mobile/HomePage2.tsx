@@ -1,9 +1,8 @@
 import type { MouseEvent } from 'react';
 
-import { useAgentsReport } from '../api/agentsReport';
 import { useStatus } from '../api/statusContext';
 import { formatWhen, upcomingEvents, zurichToday } from '../shared/calendar';
-import { events, profile } from '../shared/content';
+import { events, profile, projects } from '../shared/content';
 import type { OpenHandler } from './HomeScreen';
 import type { MobileAppId } from './mobileApps';
 import { CLASSIC_PATH } from '../shared/route';
@@ -11,18 +10,15 @@ import { RouteLink } from '../shared/RouteLink';
 
 const linkedin = profile.contact.links.find((l) => l.label === 'LinkedIn');
 
-/** Zweite Seite des Home-Bildschirms: Live-Zahlen, nächster Termin, Wochenbericht, Links. */
+/** Zweite Seite des Home-Bildschirms: Live-Zahlen, nächster Termin, Outski, Links. */
 export function HomePage2({ onOpen }: { onOpen: OpenHandler }) {
   const { status, source } = useStatus();
-  const report = useAgentsReport();
   const next = upcomingEvents(events, zurichToday())[0];
   const open = (id: MobileAppId) => (e: MouseEvent<HTMLButtonElement>) =>
     onOpen(id, e.currentTarget);
   const stats: [string, string | number][] = [
     ['Wishlists', status.wishlists],
-    ['Clips heute', status.clipsHeute],
     ['IPA-Fragen', status.ipaFragen],
-    ['Letzter Bericht', status.letzterBericht],
   ];
 
   return (
@@ -92,37 +88,21 @@ export function HomePage2({ onOpen }: { onOpen: OpenHandler }) {
         </span>
       </div>
 
-      {/* Widget: Wochenbericht (2×2) */}
+      {/* Widget: Outski (2×2) */}
       <div className="m-widget m-widget--half">
         <button
           type="button"
-          className="m-widget__card m-widget__card--report m-ic"
-          onClick={open('agents')}
+          className="m-widget__card m-widget__card--outski m-ic"
+          onClick={open('outski')}
         >
-          <span style={{ fontSize: 14, fontWeight: 600 }}>Wochenbericht</span>
-          <span style={{ display: 'flex', flexDirection: 'column', gap: 6 }} aria-hidden="true">
-            {report.channels.slice(0, 3).map((ch, i) => (
-              <span key={ch.name} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                <span style={{ fontSize: 11, display: 'flex', justifyContent: 'space-between' }}>
-                  <span>{ch.name}</span>
-                  <span style={{ opacity: 0.85 }}>{ch.views}</span>
-                </span>
-                <span style={{ height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.3)' }}>
-                  <span
-                    className="m-mini-bar"
-                    style={{
-                      display: 'block',
-                      width: `${ch.barWidth}%`,
-                      animationDelay: `${i * 0.1}s`,
-                    }}
-                  />
-                </span>
-              </span>
-            ))}
+          <span style={{ fontSize: 15, fontWeight: 700 }}>{projects.outski.title}</span>
+          <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <span style={{ fontSize: 13, lineHeight: 1.3 }}>Berg des Tages</span>
+            <span style={{ fontSize: 13, fontWeight: 600 }}>{projects.outski.play.label} ›</span>
           </span>
         </button>
         <span className="m-lbl" aria-hidden="true">
-          Agents
+          Outski
         </span>
       </div>
 

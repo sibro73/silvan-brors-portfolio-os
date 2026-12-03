@@ -9,15 +9,13 @@ import {
   useState,
 } from 'react';
 
-import { projects } from '../shared/content';
 import { useWallpaper } from '../shared/wallpaper';
-import { Agents } from './apps/Agents';
-import { Clipper } from './apps/Clipper';
 import { Cv } from './apps/Cv';
 import { Ipa } from './apps/Ipa';
 import { Kalender } from './apps/Kalender';
 import { Kontakt } from './apps/Kontakt';
 import { Notes } from './apps/Notes';
+import { Outski } from './apps/Outski';
 import { Rtr } from './apps/Rtr';
 import { Settings } from './apps/Settings';
 import { Shop } from './apps/Shop';
@@ -27,21 +25,17 @@ import { Wetter } from './apps/Wetter';
 import { AppSheet } from './AppSheet';
 import { Dock } from './Dock';
 import { HomeScreen } from './HomeScreen';
-import { ClipperGlyph } from './icons';
 import { type MobileAppId, type MobileAppProps } from './mobileApps';
 
 /** Zeiten aus design/mobile.dc.html. */
 export const CLOSE_MS = 250;
 export const LONG_PRESS_MS = 600;
 export const TOAST_MS = 1900;
-export const NOTIFICATION_SHOW_MS = 6000;
-export const NOTIFICATION_HIDE_MS = 14000;
 
 const APPS: Record<MobileAppId, ComponentType<MobileAppProps>> = {
   rtr: Rtr,
-  clipper: Clipper,
+  outski: Outski,
   ipa: Ipa,
-  agents: Agents,
   wetter: Wetter,
   shop: Shop,
   cv: Cv,
@@ -85,8 +79,6 @@ export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
   const [openedByUser, setOpenedByUser] = useState(false);
   const [origin, setOrigin] = useState('50% 50%');
   const [jiggle, setJiggle] = useState(false);
-  const [notification, setNotification] = useState(false);
-  const [badge, setBadge] = useState(true);
   const [toastText, setToastText] = useState<string | null>(null);
 
   const root = useRef<HTMLDivElement>(null);
@@ -95,9 +87,9 @@ export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
   const pressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // Aktuelle Werte für Timer und Event-Listener
-  const state = useRef({ app, closing, jiggle, badge });
+  const state = useRef({ app, closing, jiggle });
   useLayoutEffect(() => {
-    state.current = { app, closing, jiggle, badge };
+    state.current = { app, closing, jiggle };
   });
 
   const close = useCallback(() => {
@@ -125,10 +117,6 @@ export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
     setApp(id);
     setOpenedByUser(true);
     setClosing(false);
-    if (id === 'clipper') {
-      setNotification(false);
-      setBadge(false);
-    }
   }, []);
 
   /** Home-Button und Wischbalken: wie Browser-Zurück, damit der Verlauf stimmt. */
@@ -162,18 +150,6 @@ export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
     return () => window.removeEventListener('popstate', onPop);
   }, [close]);
 
-  // Mitteilung vom Clipper Bot: nach 6 s einblenden, nach 14 s wieder weg
-  useEffect(() => {
-    const show = setTimeout(() => {
-      if (state.current.app !== 'clipper' && state.current.badge) setNotification(true);
-    }, NOTIFICATION_SHOW_MS);
-    const hide = setTimeout(() => setNotification(false), NOTIFICATION_HIDE_MS);
-    return () => {
-      clearTimeout(show);
-      clearTimeout(hide);
-    };
-  }, []);
-
   useEffect(
     () => () => {
       clearTimeout(closeTimer.current);
@@ -206,7 +182,6 @@ export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
         onOpen={open}
         behind={shown}
         jiggle={jiggle}
-        badge={badge}
         onPressStart={pressStart}
         onPressEnd={pressEnd}
       />
@@ -221,23 +196,6 @@ export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
       {jiggle && (
         <button type="button" className="m-done m-ln" onClick={() => setJiggle(false)}>
           Fertig
-        </button>
-      )}
-
-      {notification && (
-        <button type="button" className="m-nt" onClick={(e) => open('clipper', e.currentTarget)}>
-          <span className="m-nt__icon" aria-hidden="true" style={{ width: 38, height: 38 }}>
-            <span style={{ width: 20, height: 20, display: 'flex' }}>
-              <ClipperGlyph width={2} />
-            </span>
-          </span>
-          <span className="m-nt__body">
-            <span className="m-nt__top">
-              <b>{projects.clipper.botName}</b>
-              <span className="m-nt__when">jetzt</span>
-            </span>
-            <span className="m-nt__text">{projects.clipper.notificationTouch}</span>
-          </span>
         </button>
       )}
 

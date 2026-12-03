@@ -9,27 +9,19 @@
       "href": "#steam"
     }
   },
-  "clipper": {
-    "botName": "Clipper Bot",
-    "botInitials": "CB",
-    "botTag": "Bot",
-    "highlight": {
-      "before": "Highlight erkannt bei ",
-      "streamer": "[Streamer A]",
-      "after": ". Schneide …",
-      "time": "[Zeit]"
-    },
-    "clip": {
-      "label": "[Clip 0:23]",
-      "caption": "Fertig in [Sek.] s, bereit zum Posten"
-    },
-    "reply": {
-      "text": "Gepostet 👍",
-      "time": "[Zeit] ✓✓"
-    },
-    "footer": "Clipper: schaut Livestreams mit, erkennt Highlights und schickt den Clip sofort hierher. Python / FFmpeg / Whisper / Telegram Bot API",
-    "notification": "Neuer Clip ist fertig. Klick zum Ansehen.",
-    "notificationTouch": "Neuer Clip ist fertig. Tippe zum Ansehen."
+  "outski": {
+    "title": "Outski",
+    "url": "https://outski.ch",
+    "description": "Skispiel für den Browser: jeden Tag ein neuer Berg, für alle gleich. Wer ist am schnellsten im Ziel?",
+    "status": "Bald online auf outski.ch",
+    "tags": ["Browser-Spiel", "Ski", "Tagesabfahrt"],
+    "play": {
+      "label": "Hier spielen",
+      "hint": "Läuft direkt im Fenster. Steuerung mit der Tastatur, am Handy per Touch.",
+      "frameTitle": "Outski, das Spiel",
+      "fullscreen": "Vollbild",
+      "newTab": "In neuem Tab öffnen"
+    }
   },
   "wetter": {
     "title": "Wetterstation",
@@ -46,7 +38,7 @@
     "email": {
       "caption": "Echte E-Mail aus der Vorlage des Tools, mit Messwerten eines echten Shops (WordPress, Naturkosmetik, Zürich). Name, Website und Telefonnummer sind ersetzt.",
       "from": "Silvan Brors",
-      "replyTo": "kontakt@brorsdigital.ch",
+      "replyTo": "kontakt@brorsdigital.com",
       "to": "[Shop]",
       "subject": "Kurze Beobachtung zur Website von [Shop]",
       "greeting": "Grüezi",
@@ -72,13 +64,13 @@
         }
       ],
       "analysisText": "Wie Ihr Shop heute lädt, wie er bei Google abschneidet und was nach der Optimierung drin liegt, sehen Sie hier:",
-      "analysisUrl": "https://brorsdigital.ch/analyse/[Website]",
+      "analysisUrl": "https://brorsdigital.com/analyse/[Website]",
       "paragraphs": [
         "Das merken Kundinnen und Kunden direkt, vor allem auf dem Handy, und auch bei Google wird der Shop dadurch schlechter gefunden. Meistens lässt es sich beheben, ohne dass die Website neu gestaltet werden muss. Ich würde das für ca. CHF 290 übernehmen.",
         "Darf ich Ihnen eine kurze, unverbindliche Vorschau schicken, was ich konkret ändern würde?"
       ],
       "closing": "Freundliche Grüsse",
-      "signature": ["Silvan Brors", "Webentwicklung · Zürich", "https://brorsdigital.ch"],
+      "signature": ["Silvan Brors", "Webentwicklung · Zürich", "https://brorsdigital.com"],
       "footer": "Falls Sie keine weiteren Nachrichten von mir möchten, genügt eine kurze Antwort."
     }
   },
@@ -89,9 +81,9 @@
       "text": "Koop-Spiel über Glücksspiel und Betrug (Unity), bald auf Steam."
     },
     {
-      "app": "clipper",
-      "title": "Clipper",
-      "text": "Echtzeit-Bot, der Highlights aus Livestreams schneidet."
+      "app": "outski",
+      "title": "Outski",
+      "text": "Skispiel im Browser, jeden Tag ein neuer Berg. Hier direkt spielbar."
     },
     {
       "app": "ipa",
@@ -99,9 +91,9 @@
       "text": "RAG über meine IPA-Lernnotizen."
     },
     {
-      "app": "agents",
-      "title": "Marketing-Agents",
-      "text": "Multi-Agent-System für den Spiel-Release (in Arbeit)."
+      "app": "shop",
+      "title": "shop-outreach",
+      "text": "Findet lokale Shops, deren Website ein Update braucht."
     }
   ],
   "details": {
@@ -123,27 +115,24 @@
         "alt": "Rigged to Riches: das Casino der Stadt Las Agné bei Nacht, mit Suchscheinwerfern (Bild aus einer Trailer-Aufnahme)"
       }
     },
-    "clipper": {
+    "outski": {
       "summary": [
-        "Der Clipper beobachtet grosse Twitch-Streamer, die GTA VI spielen. Passiert etwas Lustiges, schneidet er sofort einen fertigen Hochformat-Clip und schickt ihn per Telegram aufs Handy, meist innert ein bis zwei Minuten.",
-        "Ich muss den Clip nur noch anschauen und posten. Der Chat oben zeigt, wie das im Telegram aussieht."
+        "Outski ist mein Browser-Spiel. Man fährt auf Ski einen Berg hinunter, springt über Rampen, weicht Felsen und Autos aus und sammelt Münzen.",
+        "Jeden Tag entsteht aus einem Seed ein neuer Berg, für alle gleich. Das Spiel läuft direkt im Browser, am Computer und am Handy, ohne Installation. Bald online auf outski.ch."
       ],
       "points": [
-        "Nimmt die letzten 8 Minuten jedes Streams laufend auf (Ringpuffer mit streamlink und FFmpeg)",
-        "Erkennt Highlights an Chat-Spikes, vielen Lach-Emotes oder Twitch-Clips von mehreren Leuten zum gleichen Moment",
-        "Schneidet 20 Sekunden um den lautesten Punkt: Facecam oben, Gameplay unten, im Format 9:16",
-        "Englische Untertitel mit Whisper, dazu ein Caption-Vorschlag und der Link zum Moment im Stream",
-        "Meldet jeden gesendeten Clip an dieses Portfolio, daher kommt die Zahl «Clips heute»"
+        "Tagesabfahrt: 950 m auf dem Berg des Tages, die schnellste Zeit kommt in die Tagesrangliste",
+        "Endlos-Modus mit einer Rangliste pro Woche",
+        "Gelände, Licht und Wetter des Tages kommen aus dem Seed",
+        "Geist der eigenen Bestzeit und Zwischenzeiten an Checkpoints",
+        "Der Server prüft jede Fahrt auf Plausibilität (Zeit, Distanz, Münzen) und nimmt nur Fahrten der aktuellen Spielversion an"
       ],
-      "tech": ["Python", "FFmpeg", "streamlink", "Whisper", "Twitch API", "Telegram Bot API"],
-      "repo": {
-        "label": "sibro73/stream-clipper-script",
-        "href": "https://github.com/sibro73/stream-clipper-script"
+      "tech": ["Three.js", "JavaScript", "Spring Boot", "Postgres"],
+      "website": {
+        "label": "outski.ch",
+        "href": "https://outski.ch"
       },
-      "image": {
-        "src": "/media/projects/clipper.webp",
-        "alt": "README des Clippers auf GitHub mit der Pipeline von Twitch bis Telegram"
-      }
+      "codeNote": "Der Code ist privat."
     },
     "ipa": {
       "summary": [
@@ -170,24 +159,6 @@
         "alt": "IPA-Assistent auf silvanbrors.ch: Antwort auf «Was ist der Unterschied zwischen Image und Container?» mit Quellen aus den Notizen"
       }
     },
-    "agents": {
-      "summary": [
-        "Für den Release von Rigged to Riches baue ich ein Marketing-System aus mehreren KI-Agents. Das Ziel: möglichst viele Wishlists auf Steam vor dem Release.",
-        "Die Agents schneiden Clips aus dem Spiel, schreiben Captions, posten auf YouTube Shorts und X, suchen Trends und werten jede Woche aus, was funktioniert hat. TikTok poste ich selbst, die Pipeline liefert Clip und Caption fertig aufs Handy."
-      ],
-      "points": [
-        "Jeder Agent hat eine Aufgabe: clip-cutter, caption-writer, publisher, trend-scout, loop-analyst und weitere",
-        "Bevor etwas veröffentlicht wird, gebe ich es per Telegram frei (ok oder skip)",
-        "Jeden Montag entsteht ein Wochenbericht mit Zahlen pro Plattform. Die Kurzfassung landet automatisch hier",
-        "Was funktioniert, fliesst als Learning in die nächste Woche"
-      ],
-      "tech": ["Claude Code (Agents)", "Python", "YouTube Data API", "Telegram Bot API"],
-      "codeNote": "Der Code ist privat.",
-      "image": {
-        "src": "/media/projects/agents.webp",
-        "alt": "Hochformat-Clip aus Rigged to Riches, von den Agents geschnitten, mit dem Hook «Slight parking issue at the entrance»"
-      }
-    },
     "wetter": {
       "summary": [
         "Gruppenprojekt für die BMA: eine eigene Wetterstation, von den Sensoren bis ins Dashboard."
@@ -205,14 +176,14 @@
         "Erkennt über 40 Shop-Systeme, Baukästen und CMS, dazu Agentur-Hinweise im Footer",
         "Prüft Title, Meta-Description, H1, Alt-Texte, robots.txt, Sitemap und strukturierte Daten",
         "Ketten-Filter und Opportunity-Score für die Reihenfolge, Ergebnisse als CSV",
-        "Jede E-Mail entsteht aus der Prüfung des einzelnen Shops, mit einer persönlichen Analyse-Seite auf brorsdigital.ch",
+        "Jede E-Mail entsteht aus der Prüfung des einzelnen Shops, mit einer persönlichen Analyse-Seite auf brorsdigital.com",
         "Kurz vor dem Versand misst es die Website nochmals. Gibt es keinen Befund mehr, geht keine E-Mail raus",
         "Versand an Werktagen über GitHub Actions, höchstens 15 pro Tag. Jede Adresse wird nur einmal angeschrieben, Antworten kommen per Telegram"
       ],
       "tech": ["Python", "Google Places API", "PageSpeed Insights API"],
       "website": {
-        "label": "brorsdigital.ch",
-        "href": "https://brorsdigital.ch"
+        "label": "brorsdigital.com",
+        "href": "https://brorsdigital.com"
       },
       "repo": {
         "label": "sibro73/shop-outreach",

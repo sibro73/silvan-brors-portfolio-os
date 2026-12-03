@@ -75,9 +75,10 @@ Einrichtung und Rollback: [`docs/deploy.md`](docs/deploy.md).
 
 ## Projekte, die man im Desktop findet
 - **Rigged to Riches**: Koop-Heist-Spiel (Unity), bald auf Steam
-- **Clipper**: Echtzeit-Bot, der Highlights aus Livestreams schneidet
+- **Outski**: Skispiel im Browser, jeden Tag ein neuer Berg (bald auf outski.ch), direkt im Fenster spielbar
 - **IPA-Lernassistent**: RAG über meine IPA-Lernnotizen
-- **Marketing-Agents**: Multi-Agent-System für den Spiel-Release (in Arbeit)
+- **shop-outreach**: findet lokale Shops mit veralteter Website ([brorsdigital.com](https://brorsdigital.com))
+- **Wetterstation**: BMA-Gruppenprojekt, von den Sensoren bis ins Dashboard
 
 ## Doku
 - Plan und Stand: [`docs/plan.md`](docs/plan.md)

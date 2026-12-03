@@ -17,9 +17,7 @@ export function Welcome({ openApp }: AppProps) {
 
   const numbers = [
     { label: 'Wishlists', value: status.wishlists },
-    { label: 'Clips heute', value: status.clipsHeute },
     { label: 'IPA-Fragen', value: status.ipaFragen },
-    { label: 'Letzter Bericht', value: status.letzterBericht },
   ];
 
   return (

@@ -22,6 +22,4 @@ Grosse Videos besser extern hosten (z. B. YouTube) und nur den Link eintragen.
 
 ## Bleiben bewusst Platzhalter (kommen live vom Backend)
 
-`[live]`, `[Datum]` (Status), `[KW]`, `[Views]`, `[Was der Agent … vorschlägt]` (Wochenbericht),
-`[Zeit]`, `[Clip 0:23]`, `[Streamer A]`, `[Sek.]` (Clipper-Chat).
-Diese verschwinden, sobald Clipper und Agents Daten schicken. Siehe `docs/api.md`.
+`[live]` (Status). Verschwindet, sobald das Backend echte Zahlen liefert. Siehe `docs/api.md`.

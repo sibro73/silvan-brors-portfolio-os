@@ -1,11 +1,12 @@
-/* Schlichtes Textfenster für kleine Projekte (Wetterstation, shop-outreach). */
+/* Schlichtes Textfenster für Projekte ohne nachgebaute App (Wetterstation, shop-outreach, Outski). */
 .note {
   padding: 24px;
   font-size: 15px;
   line-height: 1.6;
   color: var(--ink);
 }
-.note__email {
+.note__email,
+.note__media {
   padding: 0 24px 8px;
 }
 .note__muted {

@@ -8,9 +8,9 @@ import { RouteLink } from '../../shared/RouteLink';
 /** Projektkarten: Karte → App am Handy. */
 const CARD_APPS: Record<string, MobileAppId> = {
   rtr: 'rtr',
-  clipper: 'clipper',
+  outski: 'outski',
   ipa: 'ipa',
-  agents: 'agents',
+  shop: 'shop',
 };
 
 /** Startseite als App: wie das Willkommensfenster am Desktop. */
@@ -19,9 +19,7 @@ export function Welcome({ open }: MobileAppProps) {
   const w = profile.welcome;
   const numbers: [string, string | number][] = [
     ['Wishlists', status.wishlists],
-    ['Clips heute', status.clipsHeute],
     ['IPA-Fragen', status.ipaFragen],
-    ['Letzter Bericht', status.letzterBericht],
   ];
 
   return (
