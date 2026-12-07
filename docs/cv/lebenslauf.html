@@ -1,7 +1,8 @@
 <!doctype html>
 <!--
   Quelle für frontend/public/media/lebenslauf.pdf und lebenslauf.webp (A4, eine Seite).
-  Öffentliche Version: ohne Telefonnummer. Nur echte Angaben, nichts erfinden.
+  Inhalt aus Lebenslauf.docx (Stand 3.12.2026). Öffentliche Version: ohne Adresse, Telefon,
+  Geburtsdatum und Kontaktdaten der Referenzen. Nur echte Angaben, nichts erfinden.
   PDF erzeugen: siehe docs/cv/README.md
 -->
 <html lang="de-CH">
@@ -25,8 +26,8 @@
       }
       html {
         font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-        font-size: 9.6pt;
-        line-height: 1.34;
+        font-size: 9pt;
+        line-height: 1.3;
         color: var(--ink);
         background: #fff;
       }
@@ -76,7 +77,7 @@
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--accent);
-        margin: 9pt 0 4pt;
+        margin: 7pt 0 3pt;
       }
       p {
         margin: 0 0 6pt;
@@ -109,7 +110,7 @@
       }
       .skills {
         display: grid;
-        grid-template-columns: 30mm 1fr 18mm 1fr;
+        grid-template-columns: 38mm 1fr;
         gap: 3pt 10pt;
       }
       .skills dt {
@@ -144,114 +145,108 @@
         <div><a href="mailto:silvan.brors@icloud.com">silvan.brors@icloud.com</a></div>
         <div><a href="https://silvanbrors.ch">silvanbrors.ch</a></div>
         <div><a href="https://github.com/sibro73">github.com/sibro73</a></div>
-        <div>
-          <a href="https://www.linkedin.com/in/silvan-brors-b91b62287/"
-            >linkedin.com/in/silvan-brors-b91b62287</a
-          >
-        </div>
       </div>
     </header>
 
-    <h2>Profil</h2>
+    <h2>Kurzprofil</h2>
     <p>
-      Applikationsentwickler im 4. Lehrjahr bei ti&amp;m. Am liebsten arbeite ich im Backend mit Java
-      und Spring Boot, dazu kommen Docker, SQL und Linux. Neben der Lehre beschäftige ich mich vor
-      allem mit KI: RAG mit Spring AI und Agents mit Claude Code. Was ich zweimal von Hand mache,
-      automatisiere ich beim dritten Mal.
+      Applikationsentwickler EFZ in Ausbildung bei ti&amp;m, Lehrabschluss im Sommer 2027. Ich
+      automatisiere gerne Abläufe und baue in meiner Freizeit eigene Projekte, von Web-Apps bis zu
+      Spielen. Nach der Lehre suche ich eine Stelle, in der ich technisch weiterlernen und mit Kunden
+      arbeiten kann.
     </p>
 
-    <h2>Berufserfahrung</h2>
-    <div class="entry">
-      <div class="when">08/2023 – heute</div>
-      <div class="what">
-        <strong>ti&amp;m, Zürich</strong> <span class="sub">· Applikationsentwickler in Ausbildung</span>
-        <ul>
-          <li>Kundenprojekt im Backend (Java, Spring Boot), u. a. ein dateibasierter Import mit transaktionaler Verarbeitung (Alles-oder-nichts). Das ist auch das Thema meiner IPA.</li>
-          <li>Mitarbeit in einem Frontend-Projekt mit React.</li>
-          <li>Rund 5 «hack an app»-Workshops (MIT App Inventor) und 2 Zukunftstage für Kinder geleitet.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h2>Ausbildung</h2>
+    <h2>Ausbildung und Berufserfahrung</h2>
     <div class="entry">
       <div class="when">08/2023 – 08/2027</div>
       <div class="what">
-        <strong>Lehre Applikationsentwickler EFZ</strong> <span class="sub">· ti&amp;m, Zürich</span>
-        <p>Vierjährige Lehre, aktuell im 4. Lehrjahr</p>
-        <p>Berufsfachschule BBW · Berufsmaturität BMSW</p>
+        <strong>Lehre Informatiker EFZ Applikationsentwicklung</strong> <span class="sub">· ti&amp;m AG, Zürich</span>
+        <ul>
+          <li>Backend-Entwicklung mit Java und Spring Boot in einem Kundenprojekt, u. a. Import von Benachrichtigungs-Definitionen aus Dateien (Thema der IPA)</li>
+          <li>Frontend-Entwicklung mit React in einem Kundenprojekt</li>
+          <li>Leitung von rund 5 «hack an app»-Workshops und 2 Zukunftstagen für Kinder mit MIT App Inventor</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">08/2023 – 08/2027</div>
+      <div class="what">
+        <strong>Berufsmaturität</strong> <span class="sub">· BMSW</span>
+        <p>Interdisziplinäre Abschlussarbeit (BMA): Bau einer Wetterstation in der Gruppe</p>
       </div>
     </div>
 
-    <h2>Projekte</h2>
+    <h2>Weiterbildung</h2>
     <div class="entry">
-      <div class="when">2026 – 2027</div>
+      <div class="when">01/2026</div>
       <div class="what">
-        <strong>Rigged to Riches</strong> <span class="sub">· eigenes Spiel</span>
-        <p>Koop-Spiel über Glücksspiel und Betrug in der Casino-Stadt Las Agné, mit einem Heist als Finale. Solo oder im Online-Koop mit bis zu 4 Leuten. Release auf Steam nach dem Steam Next Fest im Februar 2027.</p>
-        <div class="tech">Unity · C#</div>
-      </div>
-    </div>
-    <div class="entry">
-      <div class="when">2026</div>
-      <div class="what">
-        <strong>Silvan OS</strong> <span class="sub">· Portfolio, silvanbrors.ch</span>
-        <p>Portfolio als Desktop im Browser und als Home-Bildschirm auf dem Handy: Fenster, Dock und Terminal selbst gebaut, Spring-Boot-Backend, KI-Assistent auf Cloudflare. Automatischer Deploy über GitHub Actions.</p>
-        <div class="tech">React · TypeScript · Spring Boot 4 · Java 21 · Postgres · Docker · GitHub Actions · Cloudflare</div>
-      </div>
-    </div>
-    <div class="entry">
-      <div class="when">2026</div>
-      <div class="what">
-        <strong>IPA-Lernassistent</strong> <span class="sub">· RAG über meine Lernnotizen</span>
-        <p>Beantwortet Fragen aus meinen IPA-Lernunterlagen, mit Quellenangabe. Lokal mit Spring AI, auf der Website als RAG auf Cloudflare.</p>
-        <div class="tech">Spring Boot · Spring AI · Ollama · pgvector · Cloudflare Workers AI · Vectorize</div>
-      </div>
-    </div>
-    <div class="entry">
-      <div class="when">2026</div>
-      <div class="what">
-        <strong>Clipper</strong> <span class="sub">· Echtzeit-Bot für Livestreams</span>
-        <p>Schaut Livestreams mit, erkennt Highlights und schickt einen fertigen Clip im Hochformat mit Untertiteln aufs Handy.</p>
-        <div class="tech">Python · FFmpeg · Whisper · Telegram Bot API</div>
-      </div>
-    </div>
-    <div class="entry">
-      <div class="when">2026</div>
-      <div class="what">
-        <strong>Shop-Outreach</strong> <span class="sub">· Akquise-Tool</span>
-        <p>Ein Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht. Daraus kam die erste Kundenanfrage.</p>
-        <div class="tech">Python · Google Places API · PageSpeed Insights API</div>
-      </div>
-    </div>
-    <div class="entry">
-      <div class="when">2026 · in Arbeit</div>
-      <div class="what">
-        <strong>Marketing-Agents</strong> <span class="sub">· Multi-Agent-System</span>
-        <p>Agents, die den Release von Rigged to Riches begleiten und jede Woche auswerten, was gut läuft.</p>
-        <div class="tech">Claude Code</div>
-      </div>
-    </div>
-    <div class="entry">
-      <div class="when">2026 – 2027</div>
-      <div class="what">
-        <strong>Wetterstation</strong> <span class="sub">· Gruppenprojekt, Berufsmaturitätsarbeit (BMA)</span>
-        <p>Von den Sensoren bis zum Dashboard.</p>
+        <strong>AI in Software Development</strong> <span class="sub">· ti&amp;m AG, Zürich</span>
+        <p>Praxisorientierte Schulung zu KI-Tools in der Softwareentwicklung: Prompting, ChatGPT, Google Gemini, GitHub Copilot, CodeGPT, GPT-Engineer, GPT4All, TensorFlow.</p>
       </div>
     </div>
 
-    <h2>Kenntnisse</h2>
+    <h2>Eigene Projekte</h2>
+    <div class="entry">
+      <div class="when">seit 2026</div>
+      <div class="what">
+        <strong>Outski</strong> <span class="sub">· tägliches Browser-Skispiel · outski.ch</span>
+        <p>Three.js im Frontend, Backend mit Spring Boot (Java 21) und PostgreSQL, Ranglisten und Daily-Modus, automatisches Deployment bei jedem Push.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">seit 2026</div>
+      <div class="what">
+        <strong>Brors Digital</strong> <span class="sub">· Freelance-Webaufträge · brorsdigital.ch</span>
+        <p>Python-Tool, das lokale Shops mit schwacher Website findet (Google Places, PageSpeed, SEO-Checks) und automatisch anschreibt; läuft täglich über GitHub Actions. Erste Kundenaufträge umgesetzt.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">seit 2026</div>
+      <div class="what">
+        <strong>Rigged to Riches</strong> <span class="sub">· PC-Spiel</span>
+        <p>3D-Koop-Spiel in Unity für bis zu 4 Spieler, Veröffentlichung auf Steam geplant.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">seit 11/2026</div>
+      <div class="what">
+        <strong>IPA-Lernassistent</strong>
+        <p>KI-Assistent mit Retrieval-Augmented Generation (RAG) über eigene Lernnotizen, umgesetzt mit Spring Boot.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">2022 – 2024</div>
+      <div class="what">
+        <strong>Boutique de Rue</strong> <span class="sub">· Vintage-Second-Hand-Store</span>
+        <p>Eigener Verkauf von Vintage-Kleidern über Instagram (@boutique_de_rue3, rund 340 Follower). Einkauf, regelmässige «Drops» mit eigenen Foto- und Video-Shootings, Kundenkontakt und Versand.</p>
+      </div>
+    </div>
+
+    <h2>IT-Kenntnisse</h2>
     <dl class="skills">
-      <dt>Backend</dt>
-      <dd>Java, Spring Boot, REST, SQL</dd>
-      <dt>DevOps</dt>
-      <dd>Docker, Linux, Git, CI/CD</dd>
-      <dt>KI</dt>
-      <dd>RAG, Spring AI, Claude Code</dd>
-      <dt>Weitere</dt>
-      <dd>Unity, C#, Python, React, TypeScript</dd>
       <dt>Sprachen</dt>
-      <dd class="wide">Deutsch, Englisch (sehr gut), Französisch (Grundkenntnisse)</dd>
+      <dd>Java, Python, JavaScript, C# (Unity), SQL</dd>
+      <dt>Frameworks</dt>
+      <dd>Spring Boot, React, Vite, Three.js</dd>
+      <dt>Datenbanken</dt>
+      <dd>PostgreSQL, SQLite, Supabase</dd>
+      <dt>Betriebssysteme, Skripting</dt>
+      <dd>Windows (täglicher Einsatz im Arbeitsalltag), Linux, Shell-Skripte</dd>
+      <dt>Tools und Betrieb</dt>
+      <dd>Git, GitHub Actions, GitLab, Docker (Grundlagen), Cloudflare, Render</dd>
+      <dt>Methoden</dt>
+      <dd>IPERKA, Unit-Tests (JUnit, pytest), KI-gestützte Entwicklung mit Claude Code</dd>
     </dl>
+
+    <h2>Sprachen und Interessen</h2>
+    <dl class="skills">
+      <dt>Sprachen</dt>
+      <dd>Deutsch (Muttersprache), Englisch (sehr gut), Französisch (Grundkenntnisse)</dd>
+      <dt>Interessen</dt>
+      <dd>Spieleentwicklung, Automatisierung, Outdoor und Wildcampen, Fischen</dd>
+    </dl>
+
+    <h2>Referenzen</h2>
+    <p>Auf Anfrage.</p>
   </body>
 </html>
