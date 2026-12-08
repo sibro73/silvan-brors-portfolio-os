@@ -292,15 +292,15 @@ describe('MobileOS', () => {
     expect(sheet('Lebenslauf.pdf')).toBeInTheDocument();
   });
 
-  it('project apps show the real project image', () => {
+  it('project apps show real gameplay images', () => {
     render(<MobileOS startApp={null} />);
     tap(screen.getByRole('button', { name: 'Rigged' }));
     const info = within(sheet('Rigged to Riches')!).getByRole('region', {
       name: 'Über das Projekt',
     });
-    expect(within(info).getByRole('img', { name: /Casino der Stadt Las Agné/ })).toHaveAttribute(
+    expect(within(info).getByRole('img', { name: /Spielhalle mit Automaten/ })).toHaveAttribute(
       'src',
-      '/media/projects/rtr.webp',
+      '/media/projects/rtr/gameplay-halle.webp',
     );
   });
 });

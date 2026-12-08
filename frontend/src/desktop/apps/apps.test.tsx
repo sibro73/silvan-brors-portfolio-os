@@ -69,11 +69,11 @@ describe('apps', () => {
     );
     expect(screen.getByText('Trailer folgt')).toBeInTheDocument();
     const gallery = screen.getByRole('region', { name: 'Bilder aus dem Projekt' });
-    expect(within(gallery).getAllByRole('img')).toHaveLength(5);
-    expect(gallery).toHaveTextContent('1 / 5');
+    expect(within(gallery).getAllByRole('img')).toHaveLength(6);
+    expect(gallery).toHaveTextContent('1 / 6');
     expect(within(gallery).getByRole('button', { name: 'Vorheriges Bild' })).toBeDisabled();
     await userEvent.click(within(gallery).getByRole('button', { name: 'Nächstes Bild' }));
-    expect(gallery).toHaveTextContent('2 / 5');
+    expect(gallery).toHaveTextContent('2 / 6');
     expect(screen.getByRole('region', { name: 'Über das Projekt' })).not.toHaveTextContent(
       'Brücke',
     );

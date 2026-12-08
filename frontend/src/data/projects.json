@@ -117,24 +117,28 @@
       },
       "gallery": [
         {
-          "src": "/media/projects/rtr.webp",
-          "alt": "Rigged to Riches: das Casino der Stadt Las Agné bei Nacht, mit Suchscheinwerfern (Bild aus einer Trailer-Aufnahme)"
+          "src": "/media/projects/rtr/gameplay-halle.webp",
+          "alt": "Spielhalle mit Automaten und Gästen, aus Sicht der eigenen Figur (Gameplay)"
         },
         {
-          "src": "/media/projects/rtr/casino-blanc.webp",
-          "alt": "Das Casino Blanc bei Nacht, von der Strasse aus gesehen"
+          "src": "/media/projects/rtr/gameplay-poker.webp",
+          "alt": "Hinterzimmer mit dem Pokertisch, dahinter wartet El Joker (Gameplay)"
         },
         {
-          "src": "/media/projects/rtr/stadt.webp",
-          "alt": "Las Agné von oben bei Nacht, in der Mitte das Casino Blanc"
+          "src": "/media/projects/rtr/gameplay-scooter.webp",
+          "alt": "Fahrt auf dem Trottinett durch die Stadt bei Tag (Gameplay)"
         },
         {
-          "src": "/media/projects/rtr/gang-taxi.webp",
-          "alt": "Die Gang feiert vor dem Casino, links ein Taxi"
+          "src": "/media/projects/rtr/gameplay-eingang.webp",
+          "alt": "Eingang des Casino Blanc am Abend, Gäste vor der Tür (Gameplay)"
         },
         {
-          "src": "/media/projects/rtr/header.webp",
-          "alt": "Rigged to Riches: Logo über dem Casino-Eingang, davor die Gang"
+          "src": "/media/projects/rtr/gameplay-regen.webp",
+          "alt": "Das Casino Blanc in einer Regennacht (Gameplay)"
+        },
+        {
+          "src": "/media/projects/rtr/gameplay-stadt.webp",
+          "alt": "Las Agné am Meer von oben, mit Riesenrad und Leuchtturm (Gameplay)"
         }
       ]
     },
