@@ -11,17 +11,35 @@ export function Rtr({ toast }: MobileAppProps) {
   return (
     <div className="m-stack m-stack--16">
       <div
-        className="m-placeholder"
         style={{
+          position: 'relative',
           aspectRatio: '16 / 9',
           borderRadius: 16,
-          background: 'rgba(255,255,255,0.08)',
-          border: '1px dashed rgba(255,255,255,0.3)',
-          padding: 16,
-          color: 'rgba(255,255,255,0.75)',
+          overflow: 'hidden',
+          background: '#0B0E13',
         }}
       >
-        {rtr.trailer}
+        <img
+          src={rtr.poster.src}
+          alt={rtr.poster.alt}
+          decoding="async"
+          width={1232}
+          height={706}
+          style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+        <span
+          style={{
+            position: 'absolute',
+            right: 10,
+            bottom: 8,
+            padding: '2px 8px',
+            borderRadius: 999,
+            background: 'rgba(0,0,0,0.6)',
+            fontSize: 12,
+          }}
+        >
+          {rtr.poster.note}
+        </span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <h2 className="m-h2" style={{ fontSize: 28, letterSpacing: '-0.5px' }}>

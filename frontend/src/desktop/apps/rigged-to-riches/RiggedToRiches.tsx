@@ -10,12 +10,15 @@ export function RiggedToRiches() {
   return (
     <div className="rtr">
       <div className="rtr__trailer">
-        <span className="rtr__trailer-label mono">{rtr.trailer}</span>
-        <span aria-hidden="true" className="rtr__play">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
-            <path d="M7 4l14 8-14 8z" />
-          </svg>
-        </span>
+        <img
+          className="rtr__poster"
+          src={rtr.poster.src}
+          alt={rtr.poster.alt}
+          decoding="async"
+          width={1232}
+          height={706}
+        />
+        <span className="rtr__trailer-label">{rtr.poster.note}</span>
       </div>
       <div className="rtr__info">
         <h2 className="rtr__title">{rtr.title}</h2>

@@ -1,7 +1,11 @@
 {
   "rtr": {
     "title": "Rigged to Riches",
-    "trailer": "[Trailer, läuft automatisch ohne Ton]",
+    "poster": {
+      "src": "/media/projects/rtr/trailer-poster.webp",
+      "alt": "Rigged to Riches: Logo vor dem Casino Blanc bei Nacht, davor die Gang mit Geldscheinen (Steam-Bild)",
+      "note": "Trailer folgt"
+    },
     "description": "Koop-Spiel über Glücksspiel und Betrug in der Casino-Stadt Las Agné, mit einem Heist als Finale. Solo oder im Online-Koop mit bis zu 4 Leuten. Gebaut mit Unity und C#, Release nach dem Steam Next Fest im Februar 2027.",
     "tags": ["Koop", "Casino", "First-Person"],
     "cta": {
@@ -36,18 +40,24 @@
     "description": "Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht.",
     "tags": ["Python", "Google Places", "PageSpeed"],
     "email": {
-      "caption": "Echte Vorschau-Mail aus der Vorlage des Tools, so wie sie auf dem iPhone ankommt. Der Messwert stammt von einem echten Shop (WordPress, Naturkosmetik, Zürich), Name und Links sind ersetzt. Gibt es ein Bild der neuen Website, steht es über dem ersten Button.",
+      "caption": "Echte Vorschau-Mail aus der Vorlage des Tools, so wie sie auf dem iPhone ankommt. Der Messwert stammt von einem echten Shop (WordPress, Naturkosmetik, Zürich), Name und Links sind ersetzt. Die Buttons öffnen eine Beispiel-Vorschau (erfundener Musterladen) und den PageSpeed-Check auf brorsdigital.ch.",
       "from": "Silvan Brors",
       "fromInitials": "SB",
       "to": "[Shop]",
       "subject": "Eine Website-Vorschau für [Shop]",
       "greeting": "Grüezi",
       "intro": "Ich bin auf [Shop] gestossen und habe Ihnen eine neue Website gebaut, als unverbindliche Vorschau: mit Ihren eigenen Texten und Bildern, neu gestaltet, schnell und fürs Handy gemacht.",
-      "previewButton": "Vorschau: neue Website ansehen",
+      "previewButton": {
+        "label": "Vorschau: neue Website ansehen",
+        "href": "https://brorsdigital.ch/beispiel/"
+      },
       "previewNote": "Die Vorschau ist fürs Handy gestaltet und sieht dort am besten aus. Sie ist nicht öffentlich und wird nach 14 Tagen wieder gelöscht.",
       "price": "Eine neue Website wie diese gibt es bei mir ab CHF 890. Wenn sie Ihnen gefällt, melden Sie sich einfach, ich passe sie gerne an Ihre Wünsche an.",
       "finding": "Übrigens: Bei Ihrer heutigen Website ist mir «PageSpeed mobil: 35 / 100» aufgefallen. Was das bedeutet, zeigt Ihre persönliche Auswertung:",
-      "analysisButton": "Auswertung: heutige Website ansehen",
+      "analysisButton": {
+        "label": "Auswertung: heutige Website ansehen",
+        "href": "https://brorsdigital.ch/analyse/brorsdigital.ch"
+      },
       "question": "Darf ich die Vorschau für Sie weiter ausarbeiten? Eine kurze Antwort auf diese Mail genügt.",
       "closing": "Freundliche Grüsse",
       "signature": {
@@ -90,7 +100,7 @@
   "details": {
     "rtr": {
       "summary": [
-        "Rigged to Riches ist mein eigenes Spiel. Frisch aus dem Gefängnis und pleite unter einer Brücke spielt man, betrügt und flieht vor der Polizei, bis einem das illegale Casino der Stadt gehört.",
+        "Rigged to Riches ist mein eigenes Spiel. Man startet ganz unten in der Casino-Stadt Las Agné, spielt, betrügt und flieht vor der Polizei, bis einem das illegale Casino der Stadt gehört.",
         "Es ist ein Koop-Spiel über Glücksspiel und Betrug, mit einem Heist als Finale. Gespielt wird in der düsteren Stadt Las Agné, solo oder online mit bis zu 4 Leuten. Der Release auf Steam ist nach dem Steam Next Fest im Februar 2027 geplant."
       ],
       "points": [
@@ -104,7 +114,29 @@
       "image": {
         "src": "/media/projects/rtr.webp",
         "alt": "Rigged to Riches: das Casino der Stadt Las Agné bei Nacht, mit Suchscheinwerfern (Bild aus einer Trailer-Aufnahme)"
-      }
+      },
+      "gallery": [
+        {
+          "src": "/media/projects/rtr.webp",
+          "alt": "Rigged to Riches: das Casino der Stadt Las Agné bei Nacht, mit Suchscheinwerfern (Bild aus einer Trailer-Aufnahme)"
+        },
+        {
+          "src": "/media/projects/rtr/casino-blanc.webp",
+          "alt": "Das Casino Blanc bei Nacht, von der Strasse aus gesehen"
+        },
+        {
+          "src": "/media/projects/rtr/stadt.webp",
+          "alt": "Las Agné von oben bei Nacht, in der Mitte das Casino Blanc"
+        },
+        {
+          "src": "/media/projects/rtr/gang-taxi.webp",
+          "alt": "Die Gang feiert vor dem Casino, links ein Taxi"
+        },
+        {
+          "src": "/media/projects/rtr/header.webp",
+          "alt": "Rigged to Riches: Logo über dem Casino-Eingang, davor die Gang"
+        }
+      ]
     },
     "outski": {
       "summary": [

@@ -61,6 +61,24 @@ describe('apps', () => {
     );
   });
 
+  it('Rigged to Riches shows the Steam image instead of the trailer and a gallery', async () => {
+    render(<RiggedToRiches />);
+    expect(screen.getByRole('img', { name: /Logo vor dem Casino Blanc/ })).toHaveAttribute(
+      'src',
+      '/media/projects/rtr/trailer-poster.webp',
+    );
+    expect(screen.getByText('Trailer folgt')).toBeInTheDocument();
+    const gallery = screen.getByRole('region', { name: 'Bilder aus dem Projekt' });
+    expect(within(gallery).getAllByRole('img')).toHaveLength(5);
+    expect(gallery).toHaveTextContent('1 / 5');
+    expect(within(gallery).getByRole('button', { name: 'Vorheriges Bild' })).toBeDisabled();
+    await userEvent.click(within(gallery).getByRole('button', { name: 'Nächstes Bild' }));
+    expect(gallery).toHaveTextContent('2 / 5');
+    expect(screen.getByRole('region', { name: 'Über das Projekt' })).not.toHaveTextContent(
+      'Brücke',
+    );
+  });
+
   it('IPA-Assistent answers an example question with its source', async () => {
     render(<IpaAssistent />);
     expect(screen.queryByText(/Quelle:/)).toBeNull();
@@ -113,10 +131,14 @@ describe('apps', () => {
     const { container } = render(<ShopOutreach />);
     const mail = screen.getByRole('figure', { name: 'Eine Website-Vorschau für [Shop]' });
     expect(container.querySelector('.omail__phone')).not.toBeNull();
-    expect(mail).toHaveTextContent('Vorschau: neue Website ansehen →');
+    const preview = within(mail).getByRole('link', { name: 'Vorschau: neue Website ansehen →' });
+    expect(preview).toHaveAttribute('href', 'https://brorsdigital.ch/beispiel/');
+    expect(preview).toHaveAttribute('target', '_blank');
+    const check = within(mail).getByRole('link', { name: 'Auswertung: heutige Website ansehen →' });
+    expect(check).toHaveAttribute('href', 'https://brorsdigital.ch/analyse/brorsdigital.ch');
+    expect(check).toHaveAttribute('target', '_blank');
     expect(mail).toHaveTextContent('ab CHF 890');
     expect(mail).toHaveTextContent('«PageSpeed mobil: 35 / 100»');
-    expect(mail).toHaveTextContent('Auswertung: heutige Website ansehen →');
     expect(within(mail).getByRole('img', { name: 'bd.' })).toBeInTheDocument();
     expect(mail).toHaveTextContent('brorsdigital.ch');
   });
