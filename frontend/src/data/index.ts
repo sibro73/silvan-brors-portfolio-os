@@ -97,14 +97,14 @@ export interface OutreachEmail {
   subject: string;
   greeting: string;
   intro: string;
-  /** Hauptbutton (dunkel) zur neuen Website. */
-  previewButton: string;
+  /** Hauptbutton (dunkel): öffnet die Beispiel-Vorschau in einem neuen Tab. */
+  previewButton: Link;
   previewNote: string;
   price: string;
   /** Kleiner Nachsatz zum Befund der heutigen Website. */
   finding: string;
-  /** Umrandeter Button zur Auswertung. */
-  analysisButton: string;
+  /** Umrandeter Button: öffnet den PageSpeed-Check auf brorsdigital.ch in einem neuen Tab. */
+  analysisButton: Link;
   question: string;
   closing: string;
   signature: {

@@ -1,0 +1,20 @@
+/* Zwei Spalten: das iPhone passt ganz ins Fenster, der Text scrollt daneben. */
+.shop {
+  display: grid;
+  grid-template-columns: 372px minmax(0, 1fr);
+  align-items: start;
+}
+.shop__phone {
+  position: sticky;
+  top: 0;
+  padding: 16px 0 16px 16px;
+}
+@media (max-width: 960px) {
+  .shop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shop__phone {
+    position: static;
+    padding: 16px 16px 0;
+  }
+}

@@ -21,7 +21,7 @@
 }
 .omail__phone .omail__screen {
   border-radius: 0 0 38px 38px;
-  max-height: 600px;
+  max-height: 500px;
   overflow-y: auto;
 }
 .omail__status {
@@ -198,4 +198,20 @@
 }
 .omail__phone .omail__btn--outline {
   font-size: 13px;
+}
+a.omail__btn {
+  min-height: 44px;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+a.omail__btn:hover {
+  filter: brightness(1.15);
+}
+a.omail__btn--outline:hover {
+  filter: none;
+  background: #f2f4f7;
+}
+a.omail__btn:focus-visible {
+  outline: 3px solid #0a84ff;
+  outline-offset: 2px;
 }

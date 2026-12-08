@@ -5,7 +5,7 @@ import type { OutreachEmail as Email } from '../data';
 /**
  * Vorschau-Mail von shop-outreach, so wie sie in iOS Mail ankommt. `framed`: im iPhone-Rahmen
  * (Desktop). Ohne Rahmen direkt als iOS-Ansicht (Handy). Immer hell wie eine echte Mail.
- * Die Buttons sind nur Abbild der Mail und führen nirgends hin.
+ * Die Buttons öffnen wie in der echten Mail die Website, hier eine Beispiel-Vorschau und den Check.
  */
 export function OutreachEmail({ email: e, framed = false }: { email: Email; framed?: boolean }) {
   const mail = (
@@ -28,11 +28,25 @@ export function OutreachEmail({ email: e, framed = false }: { email: Email; fram
       <div className="omail__body">
         <p>{e.greeting}</p>
         <p>{e.intro}</p>
-        <span className="omail__btn">{e.previewButton} →</span>
+        <a
+          className="omail__btn"
+          href={e.previewButton.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {e.previewButton.label} →
+        </a>
         <p className="omail__small">{e.previewNote}</p>
         <p>{e.price}</p>
         <p className="omail__finding">{e.finding}</p>
-        <span className="omail__btn omail__btn--outline">{e.analysisButton} →</span>
+        <a
+          className="omail__btn omail__btn--outline"
+          href={e.analysisButton.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {e.analysisButton.label} →
+        </a>
         <p>{e.question}</p>
         <p>{e.closing}</p>
         <div className="omail__sig">

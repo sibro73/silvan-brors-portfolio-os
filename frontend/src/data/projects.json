@@ -40,18 +40,24 @@
     "description": "Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht.",
     "tags": ["Python", "Google Places", "PageSpeed"],
     "email": {
-      "caption": "Echte Vorschau-Mail aus der Vorlage des Tools, so wie sie auf dem iPhone ankommt. Der Messwert stammt von einem echten Shop (WordPress, Naturkosmetik, Zürich), Name und Links sind ersetzt. Gibt es ein Bild der neuen Website, steht es über dem ersten Button.",
+      "caption": "Echte Vorschau-Mail aus der Vorlage des Tools, so wie sie auf dem iPhone ankommt. Der Messwert stammt von einem echten Shop (WordPress, Naturkosmetik, Zürich), Name und Links sind ersetzt. Die Buttons öffnen eine Beispiel-Vorschau (erfundener Musterladen) und den PageSpeed-Check auf brorsdigital.ch.",
       "from": "Silvan Brors",
       "fromInitials": "SB",
       "to": "[Shop]",
       "subject": "Eine Website-Vorschau für [Shop]",
       "greeting": "Grüezi",
       "intro": "Ich bin auf [Shop] gestossen und habe Ihnen eine neue Website gebaut, als unverbindliche Vorschau: mit Ihren eigenen Texten und Bildern, neu gestaltet, schnell und fürs Handy gemacht.",
-      "previewButton": "Vorschau: neue Website ansehen",
+      "previewButton": {
+        "label": "Vorschau: neue Website ansehen",
+        "href": "https://brorsdigital.ch/beispiel/"
+      },
       "previewNote": "Die Vorschau ist fürs Handy gestaltet und sieht dort am besten aus. Sie ist nicht öffentlich und wird nach 14 Tagen wieder gelöscht.",
       "price": "Eine neue Website wie diese gibt es bei mir ab CHF 890. Wenn sie Ihnen gefällt, melden Sie sich einfach, ich passe sie gerne an Ihre Wünsche an.",
       "finding": "Übrigens: Bei Ihrer heutigen Website ist mir «PageSpeed mobil: 35 / 100» aufgefallen. Was das bedeutet, zeigt Ihre persönliche Auswertung:",
-      "analysisButton": "Auswertung: heutige Website ansehen",
+      "analysisButton": {
+        "label": "Auswertung: heutige Website ansehen",
+        "href": "https://brorsdigital.ch/analyse/brorsdigital.ch"
+      },
       "question": "Darf ich die Vorschau für Sie weiter ausarbeiten? Eine kurze Antwort auf diese Mail genügt.",
       "closing": "Freundliche Grüsse",
       "signature": {

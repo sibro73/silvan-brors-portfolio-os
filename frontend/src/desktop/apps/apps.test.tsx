@@ -131,10 +131,14 @@ describe('apps', () => {
     const { container } = render(<ShopOutreach />);
     const mail = screen.getByRole('figure', { name: 'Eine Website-Vorschau für [Shop]' });
     expect(container.querySelector('.omail__phone')).not.toBeNull();
-    expect(mail).toHaveTextContent('Vorschau: neue Website ansehen →');
+    const preview = within(mail).getByRole('link', { name: 'Vorschau: neue Website ansehen →' });
+    expect(preview).toHaveAttribute('href', 'https://brorsdigital.ch/beispiel/');
+    expect(preview).toHaveAttribute('target', '_blank');
+    const check = within(mail).getByRole('link', { name: 'Auswertung: heutige Website ansehen →' });
+    expect(check).toHaveAttribute('href', 'https://brorsdigital.ch/analyse/brorsdigital.ch');
+    expect(check).toHaveAttribute('target', '_blank');
     expect(mail).toHaveTextContent('ab CHF 890');
     expect(mail).toHaveTextContent('«PageSpeed mobil: 35 / 100»');
-    expect(mail).toHaveTextContent('Auswertung: heutige Website ansehen →');
     expect(within(mail).getByRole('img', { name: 'bd.' })).toBeInTheDocument();
     expect(mail).toHaveTextContent('brorsdigital.ch');
   });
