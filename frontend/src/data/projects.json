@@ -1,7 +1,11 @@
 {
   "rtr": {
     "title": "Rigged to Riches",
-    "trailer": "[Trailer, läuft automatisch ohne Ton]",
+    "poster": {
+      "src": "/media/projects/rtr/trailer-poster.webp",
+      "alt": "Rigged to Riches: Logo vor dem Casino Blanc bei Nacht, davor die Gang mit Geldscheinen (Steam-Bild)",
+      "note": "Trailer folgt"
+    },
     "description": "Koop-Spiel über Glücksspiel und Betrug in der Casino-Stadt Las Agné, mit einem Heist als Finale. Solo oder im Online-Koop mit bis zu 4 Leuten. Gebaut mit Unity und C#, Release nach dem Steam Next Fest im Februar 2027.",
     "tags": ["Koop", "Casino", "First-Person"],
     "cta": {
@@ -90,7 +94,7 @@
   "details": {
     "rtr": {
       "summary": [
-        "Rigged to Riches ist mein eigenes Spiel. Frisch aus dem Gefängnis und pleite unter einer Brücke spielt man, betrügt und flieht vor der Polizei, bis einem das illegale Casino der Stadt gehört.",
+        "Rigged to Riches ist mein eigenes Spiel. Man startet ganz unten in der Casino-Stadt Las Agné, spielt, betrügt und flieht vor der Polizei, bis einem das illegale Casino der Stadt gehört.",
         "Es ist ein Koop-Spiel über Glücksspiel und Betrug, mit einem Heist als Finale. Gespielt wird in der düsteren Stadt Las Agné, solo oder online mit bis zu 4 Leuten. Der Release auf Steam ist nach dem Steam Next Fest im Februar 2027 geplant."
       ],
       "points": [
@@ -104,7 +108,29 @@
       "image": {
         "src": "/media/projects/rtr.webp",
         "alt": "Rigged to Riches: das Casino der Stadt Las Agné bei Nacht, mit Suchscheinwerfern (Bild aus einer Trailer-Aufnahme)"
-      }
+      },
+      "gallery": [
+        {
+          "src": "/media/projects/rtr.webp",
+          "alt": "Rigged to Riches: das Casino der Stadt Las Agné bei Nacht, mit Suchscheinwerfern (Bild aus einer Trailer-Aufnahme)"
+        },
+        {
+          "src": "/media/projects/rtr/casino-blanc.webp",
+          "alt": "Das Casino Blanc bei Nacht, von der Strasse aus gesehen"
+        },
+        {
+          "src": "/media/projects/rtr/stadt.webp",
+          "alt": "Las Agné von oben bei Nacht, in der Mitte das Casino Blanc"
+        },
+        {
+          "src": "/media/projects/rtr/gang-taxi.webp",
+          "alt": "Die Gang feiert vor dem Casino, links ein Taxi"
+        },
+        {
+          "src": "/media/projects/rtr/header.webp",
+          "alt": "Rigged to Riches: Logo über dem Casino-Eingang, davor die Gang"
+        }
+      ]
     },
     "outski": {
       "summary": [

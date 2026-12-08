@@ -49,7 +49,8 @@ export interface Profile {
 export interface Projects {
   rtr: {
     title: string;
-    trailer: string;
+    /** Steht vorübergehend dort, wo später der Trailer läuft. */
+    poster: { src: string; alt: string; note: string };
     description: string;
     tags: string[];
     cta: Link;
@@ -125,6 +126,8 @@ export interface ProjectDetails {
   tech: string[];
   /** Echtes Bild des Projekts (16:9), in allen Ansichten. */
   image?: { src: string; alt: string };
+  /** Mehrere echte Bilder zum Durchblättern. Ersetzt `image` in den Projekt-Apps (klassisch: `image`). */
+  gallery?: { src: string; alt: string }[];
   /** Live-Website zum Projekt. */
   website?: Link;
   /** Öffentliches Repo. Fehlt es, steht `codeNote` da. */

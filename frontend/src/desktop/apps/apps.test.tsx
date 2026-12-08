@@ -61,6 +61,24 @@ describe('apps', () => {
     );
   });
 
+  it('Rigged to Riches shows the Steam image instead of the trailer and a gallery', async () => {
+    render(<RiggedToRiches />);
+    expect(screen.getByRole('img', { name: /Logo vor dem Casino Blanc/ })).toHaveAttribute(
+      'src',
+      '/media/projects/rtr/trailer-poster.webp',
+    );
+    expect(screen.getByText('Trailer folgt')).toBeInTheDocument();
+    const gallery = screen.getByRole('region', { name: 'Bilder aus dem Projekt' });
+    expect(within(gallery).getAllByRole('img')).toHaveLength(5);
+    expect(gallery).toHaveTextContent('1 / 5');
+    expect(within(gallery).getByRole('button', { name: 'Vorheriges Bild' })).toBeDisabled();
+    await userEvent.click(within(gallery).getByRole('button', { name: 'Nächstes Bild' }));
+    expect(gallery).toHaveTextContent('2 / 5');
+    expect(screen.getByRole('region', { name: 'Über das Projekt' })).not.toHaveTextContent(
+      'Brücke',
+    );
+  });
+
   it('IPA-Assistent answers an example question with its source', async () => {
     render(<IpaAssistent />);
     expect(screen.queryByText(/Quelle:/)).toBeNull();
