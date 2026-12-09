@@ -3,6 +3,7 @@ import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { useStatus } from '../../api/statusContext';
 import { TERMINAL_CHIPS } from '../../shared/content';
 import {
+  commandLine,
   introLines,
   type Line,
   pushHistory,
@@ -14,7 +15,8 @@ import { MOBILE_OPEN_ALIASES, type MobileAppProps } from '../mobileApps';
 
 const COLORS: Record<Tone, string> = {
   default: '#E6E6E6',
-  green: '#7EE787',
+  command: '#7EE787',
+  accent: '#E3B341',
   red: '#FF7B72',
   muted: '#9A9A9A',
 };
@@ -22,7 +24,7 @@ const MAX_LINES = 30;
 /** Kurze Pause, damit man «öffne …» noch liest. */
 export const OPEN_DELAY_MS = 350;
 
-/** Beim Öffnen: whoami, skills --top und motto stehen schon da. */
+/** Beim Öffnen: whoami und skills --top stehen schon da. */
 const WELCOME: Line[] = introLines('~ %');
 
 export function Terminal({ open, goHome }: MobileAppProps) {
@@ -59,7 +61,7 @@ export function Terminal({ open, goHome }: MobileAppProps) {
       clearTimeout(openTimer.current);
       openTimer.current = setTimeout(() => open(id), OPEN_DELAY_MS);
     }
-    const echo: Line = { text: `~ % ${raw.trim()}`, tone: 'default' };
+    const echo = commandLine('~ %', raw);
     setLines((prev) => [...prev, echo, ...output].slice(-MAX_LINES));
   }
 
@@ -118,7 +120,7 @@ export function Terminal({ open, goHome }: MobileAppProps) {
               border: 0,
               outline: 'none',
               background: 'transparent',
-              color: '#FFFFFF',
+              color: COLORS.command,
               fontFamily: 'inherit',
               // mindestens 16px, sonst zoomt iOS beim Tippen hinein
               fontSize: 16,

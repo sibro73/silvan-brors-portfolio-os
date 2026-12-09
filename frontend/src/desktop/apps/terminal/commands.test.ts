@@ -35,7 +35,7 @@ describe('runCommand', () => {
     expect(out[0]).toBe('Befehle:');
     expect(out).toContain('  open <name>     App öffnen, z. B. open outski');
     expect(out).toContain('  curl /api/status  Live-Daten aus meinem Spring-Backend');
-    expect(runCommand('help').lines[0].tone).toBe('green');
+    expect(runCommand('help').lines[0].tone).toBe('accent');
   });
 
   it('skills --top prints the short list', () => {

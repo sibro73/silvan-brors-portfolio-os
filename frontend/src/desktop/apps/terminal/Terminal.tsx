@@ -4,13 +4,13 @@ import { type KeyboardEvent, useEffect, useEffectEvent, useId, useRef, useState 
 
 import { useStatus } from '../../../api/statusContext';
 import type { AppProps, TerminalRequest } from '../../appTypes';
-import { introLines } from '../../../shared/terminal';
+import { commandLine, introLines } from '../../../shared/terminal';
 import { type Line, OUTPUT_LIMIT, PROMPT, pushHistory, runCommand, stepHistory } from './commands';
 
 /** Verzögerung, damit «öffne …» kurz sichtbar ist, bevor das Fenster aufgeht. */
 export const OPEN_DELAY_MS = 150;
 
-/** Beim Öffnen: whoami, skills --top und motto stehen schon da. */
+/** Beim Öffnen: whoami und skills --top stehen schon da. */
 const initialLines = (): Line[] => introLines(PROMPT);
 
 export function Terminal({ openApp, closeSelf, terminalRequest }: AppProps) {
@@ -56,7 +56,7 @@ export function Terminal({ openApp, closeSelf, terminalRequest }: AppProps) {
       closeSelf();
       return;
     }
-    const echo: Line = { text: `${PROMPT} ${raw.trim()}`, tone: 'default' };
+    const echo = commandLine(PROMPT, raw);
     setLines((prev) => [...prev, echo, ...output].slice(-OUTPUT_LIMIT));
     if (effect?.type === 'open') {
       const id = effect.id;

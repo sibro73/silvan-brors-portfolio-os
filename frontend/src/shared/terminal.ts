@@ -7,7 +7,8 @@ import { profile, type Status, status } from '../data';
 export const HISTORY_LIMIT = 20;
 export const OUTPUT_LIMIT = 40;
 
-export type Tone = 'default' | 'green' | 'red' | 'muted';
+/** `command`: Zeile mit Prompt und Befehl. `accent`: hervorgehobene Ausgabe. Ausgabe sonst `default`/`muted`. */
+export type Tone = 'default' | 'command' | 'accent' | 'red' | 'muted';
 
 export interface Line {
   text: string;
@@ -44,10 +45,10 @@ const print = (...lines: Line[]): CommandResult => ({ lines });
 export function formatStatus(s: Status): Line[] {
   const num = (v: string | number) => String(v);
   return [
-    out(`{ "wishlists": ${num(s.wishlists)}, "clipsHeute": ${num(s.clipsHeute)},`, 'green'),
+    out(`{ "wishlists": ${num(s.wishlists)}, "clipsHeute": ${num(s.clipsHeute)},`, 'accent'),
     out(
       `  "ipaFragen": ${num(s.ipaFragen)}, "letzterBericht": ${JSON.stringify(s.letzterBericht)} }`,
-      'green',
+      'accent',
     ),
   ];
 }
@@ -67,7 +68,7 @@ export const COMMANDS: Record<string, Command> = {
   help: {
     run: () =>
       print(
-        out('Befehle:', 'green'),
+        out('Befehle:', 'accent'),
         out('  whoami          wer ich bin'),
         out('  skills          womit ich arbeite (--top: kurz)'),
         out('  motto           warum ich automatisiere'),
@@ -89,7 +90,7 @@ export const COMMANDS: Record<string, Command> = {
         : print(...profile.skills.map((s) => out(`${s.area.padEnd(10)}${s.items}`))),
   },
   motto: {
-    run: () => print(...profile.motto.map((m) => out(m, 'green'))),
+    run: () => print(...profile.motto.map((m) => out(m, 'accent'))),
   },
   ls: {
     run: (args) =>
@@ -126,13 +127,18 @@ export const COMMANDS: Record<string, Command> = {
   },
 };
 
+/** Echo einer eingegebenen Zeile: Prompt und Befehl in der Befehlsfarbe, getrennt von der Ausgabe. */
+export function commandLine(prompt: string, raw: string): Line {
+  return { text: `${prompt} ${raw.trim()}`, tone: 'command' };
+}
+
 /** Befehle, die beim Öffnen des Terminals schon «getippt» sind (Desktop und Handy). */
-export const INTRO_COMMANDS = ['whoami', 'skills --top', 'motto'];
+export const INTRO_COMMANDS = ['whoami', 'skills --top'];
 
 /** Startinhalt des Terminals: jede Zeile aus INTRO_COMMANDS mit Prompt, darunter ihre Ausgabe. */
 export function introLines(prompt: string): Line[] {
   return INTRO_COMMANDS.flatMap((cmd) => [
-    out(`${prompt} ${cmd}`),
+    commandLine(prompt, cmd),
     ...runCommand(cmd, DEFAULT_CONTEXT).lines,
   ]);
 }

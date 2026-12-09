@@ -18,18 +18,26 @@ describe('Terminal', () => {
     vi.useRealTimers();
   });
 
-  it('starts with whoami, skills --top and motto already typed', () => {
+  it('starts with whoami and skills --top already typed, without motto', () => {
     const { log } = setup();
     expect(log).toHaveTextContent(
       'silvan@macbook ~ % whoami' +
         'silvan brors' +
         'applikationsentwickler efz @ ti&m, zürich' +
         'silvan@macbook ~ % skills --top' +
-        'java · spring boot · docker · sql · rag' +
-        'silvan@macbook ~ % motto' +
-        'was ich zweimal von hand mache,' +
-        'automatisiere ich beim dritten mal.',
+        'java · spring boot · docker · sql · rag',
     );
+    expect(log).not.toHaveTextContent('motto');
+  });
+
+  it('shows commands in a different colour than their output', async () => {
+    const { input, log } = setup();
+    await userEvent.type(input, 'whoami{Enter}');
+    const lines = [...log.querySelectorAll('.term__line')];
+    const echo = lines.filter((l) => l.textContent === 'silvan@macbook ~ % whoami');
+    const output = lines.filter((l) => l.textContent === 'silvan brors');
+    expect(echo.at(-1)).toHaveClass('term__line--command');
+    expect(output.at(-1)).toHaveClass('term__line--default');
   });
 
   it('echoes the command and prints the output', async () => {
