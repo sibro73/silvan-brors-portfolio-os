@@ -38,11 +38,12 @@ describe('runCommand', () => {
     expect(runCommand('help').lines[0].tone).toBe('green');
   });
 
+  it('skills --top prints the short list', () => {
+    expect(texts('skills --top')).toEqual(['java · spring boot · docker · sql · rag']);
+  });
+
   it('whoami', () => {
-    expect(texts('whoami')).toEqual([
-      'silvan brors',
-      'applikationsentwickler efz in ausbildung @ ti&m, zürich',
-    ]);
+    expect(texts('whoami')).toEqual(['silvan brors', 'applikationsentwickler efz @ ti&m, zürich']);
   });
 
   it('skills aligns the columns', () => {

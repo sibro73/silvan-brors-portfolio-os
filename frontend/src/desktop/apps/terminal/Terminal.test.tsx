@@ -18,10 +18,18 @@ describe('Terminal', () => {
     vi.useRealTimers();
   });
 
-  it('greets with last login and a hint', () => {
+  it('starts with whoami, skills --top and motto already typed', () => {
     const { log } = setup();
-    expect(log).toHaveTextContent(/^Last login: .+ on ttys000/);
-    expect(log).toHaveTextContent('Tippe «help», um alle Befehle zu sehen.');
+    expect(log).toHaveTextContent(
+      'silvan@macbook ~ % whoami' +
+        'silvan brors' +
+        'applikationsentwickler efz @ ti&m, zürich' +
+        'silvan@macbook ~ % skills --top' +
+        'java · spring boot · docker · sql · rag' +
+        'silvan@macbook ~ % motto' +
+        'was ich zweimal von hand mache,' +
+        'automatisiere ich beim dritten mal.',
+    );
   });
 
   it('echoes the command and prints the output', async () => {

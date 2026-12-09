@@ -2,7 +2,14 @@ import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { useStatus } from '../../api/statusContext';
 import { TERMINAL_CHIPS } from '../../shared/content';
-import { type Line, pushHistory, runCommand, stepHistory, type Tone } from '../../shared/terminal';
+import {
+  introLines,
+  type Line,
+  pushHistory,
+  runCommand,
+  stepHistory,
+  type Tone,
+} from '../../shared/terminal';
 import { MOBILE_OPEN_ALIASES, type MobileAppProps } from '../mobileApps';
 
 const COLORS: Record<Tone, string> = {
@@ -15,10 +22,8 @@ const MAX_LINES = 30;
 /** Kurze Pause, damit man «öffne …» noch liest. */
 export const OPEN_DELAY_MS = 350;
 
-const WELCOME: Line[] = [
-  { text: 'silvan os · mobile', tone: 'muted' },
-  { text: 'Tippe «help» oder einen Befehl unten.', tone: 'default' },
-];
+/** Beim Öffnen: whoami, skills --top und motto stehen schon da. */
+const WELCOME: Line[] = introLines('~ %');
 
 export function Terminal({ open, goHome }: MobileAppProps) {
   const { status, source } = useStatus();

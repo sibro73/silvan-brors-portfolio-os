@@ -45,6 +45,7 @@
   },
   "tip": "Tipp: Öffne den Ordner «Projekte» oder klick unten im Dock auf eine App. Fenster lassen sich verschieben.",
   "tipMobile": "Tipp: Die Apps auf dem Home-Bildschirm sind meine Projekte.",
+  "skillsTop": "java · spring boot · docker · sql · rag",
   "skills": [
     {
       "area": "backend",

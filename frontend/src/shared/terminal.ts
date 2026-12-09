@@ -69,7 +69,7 @@ export const COMMANDS: Record<string, Command> = {
       print(
         out('Befehle:', 'green'),
         out('  whoami          wer ich bin'),
-        out('  skills          womit ich arbeite'),
+        out('  skills          womit ich arbeite (--top: kurz)'),
         out('  motto           warum ich automatisiere'),
         out('  ls              Dateien auf dem Schreibtisch'),
         out('  projekte        alle Projekte'),
@@ -80,13 +80,13 @@ export const COMMANDS: Record<string, Command> = {
   },
   whoami: {
     run: () =>
-      print(
-        out('silvan brors'),
-        out('applikationsentwickler efz in ausbildung @ ti&m, zürich', 'muted'),
-      ),
+      print(out('silvan brors'), out('applikationsentwickler efz @ ti&m, zürich', 'muted')),
   },
   skills: {
-    run: () => print(...profile.skills.map((s) => out(`${s.area.padEnd(10)}${s.items}`))),
+    run: (args) =>
+      args[0] === '--top'
+        ? print(out(profile.skillsTop))
+        : print(...profile.skills.map((s) => out(`${s.area.padEnd(10)}${s.items}`))),
   },
   motto: {
     run: () => print(...profile.motto.map((m) => out(m, 'green'))),
@@ -125,6 +125,17 @@ export const COMMANDS: Record<string, Command> = {
     run: () => ({ lines: [], effect: { type: 'exit' } }),
   },
 };
+
+/** Befehle, die beim Öffnen des Terminals schon «getippt» sind (Desktop und Handy). */
+export const INTRO_COMMANDS = ['whoami', 'skills --top', 'motto'];
+
+/** Startinhalt des Terminals: jede Zeile aus INTRO_COMMANDS mit Prompt, darunter ihre Ausgabe. */
+export function introLines(prompt: string): Line[] {
+  return INTRO_COMMANDS.flatMap((cmd) => [
+    out(`${prompt} ${cmd}`),
+    ...runCommand(cmd, DEFAULT_CONTEXT).lines,
+  ]);
+}
 
 /** Führt eine Eingabezeile aus. Gibt nur die Ausgabe zurück (ohne Echo der Eingabe). */
 export function runCommand<Id extends string = string>(

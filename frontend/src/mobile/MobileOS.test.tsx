@@ -175,8 +175,9 @@ describe('MobileOS', () => {
       fireEvent.change(input, { target: { value: 'whoami' } });
       fireEvent.keyDown(input, { key: 'Enter' });
     });
-    expect(screen.getByText('~ % whoami')).toBeInTheDocument();
-    expect(screen.getByText('silvan brors')).toBeInTheDocument();
+    // whoami steht schon beim Öffnen da, nach der Eingabe ein zweites Mal
+    expect(screen.getAllByText('~ % whoami')).toHaveLength(2);
+    expect(screen.getAllByText('silvan brors')).toHaveLength(2);
 
     tap(screen.getByRole('button', { name: 'open outski' }));
     expect(screen.getByText('öffne outski …')).toBeInTheDocument();
