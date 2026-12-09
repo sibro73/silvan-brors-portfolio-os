@@ -24,8 +24,8 @@ describe('views', () => {
     render(<App />);
     expect(await homeScreen()).toBeInTheDocument();
     expect(screen.queryByTestId('active-app')).toBeNull();
-    // Handy: beim Start nur das Willkommen-Fenster, kein Terminal
-    expect(screen.getByRole('region', { name: 'Willkommen' })).toBeInTheDocument();
+    // Handy: Start direkt auf dem Home-Bildschirm, keine App offen
+    expect(screen.queryByRole('region', { name: 'Willkommen' })).toBeNull();
     expect(screen.queryByRole('region', { name: 'silvan — zsh — 80×24' })).toBeNull();
   });
 

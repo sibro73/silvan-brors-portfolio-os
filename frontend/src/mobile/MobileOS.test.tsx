@@ -48,10 +48,19 @@ const LAUNCHERS: Record<keyof typeof MOBILE_APPS, () => HTMLElement> = {
 };
 
 describe('MobileOS', () => {
-  it('starts with only the welcome app open; back leads to the home screen', async () => {
+  it('starts directly on the home screen, page 1, without an open app', () => {
     const before = window.history.length;
     render(<MobileOS />);
-    expect(START_APP).toBe('welcome');
+    expect(START_APP).toBeNull();
+    expect(home()).not.toHaveClass('m-home--behind');
+    expect(screen.queryByRole('region', { name: 'Willkommen' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Seite 1' })).toHaveAttribute('aria-current', 'true');
+    expect(window.history.length).toBe(before);
+  });
+
+  it('a start app can still be passed in; back leads to the home screen', async () => {
+    const before = window.history.length;
+    render(<MobileOS startApp="welcome" />);
     expect(sheet('Willkommen')).toHaveClass('m-sheet--in');
     expect(screen.queryByRole('region', { name: 'Terminal' })).toBeNull();
     // kein Fokusrahmen beim Laden

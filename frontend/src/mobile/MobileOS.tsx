@@ -50,8 +50,8 @@ const APPS: Record<MobileAppId, ComponentType<MobileAppProps>> = {
 /** Merkt sich im Verlauf, dass eine App offen ist: Browser-Zurück schliesst sie. */
 const HISTORY_KEY = 'silvanosApp';
 
-/** App, die beim Laden offen ist. Zurück oder Home führt auf den Home-Bildschirm. */
-export const START_APP: MobileAppId = 'welcome';
+/** App, die beim Laden offen ist. `null`: die Seite startet direkt auf dem Home-Bildschirm (iOS-Ansicht). */
+export const START_APP: MobileAppId | null = null;
 
 /** Mitte eines Elements relativ zum Bildschirm, als transform-origin. */
 function originOf(el: HTMLElement | undefined, root: HTMLElement | null): string {
@@ -72,7 +72,7 @@ interface MobileOSProps {
 
 export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
   const [wall] = useWallpaper();
-  // Beim Start ist nur das Willkommen-Fenster offen (wie am Desktop, ohne Terminal).
+  // Beim Start ist keine App offen: man sieht sofort den Home-Bildschirm.
   const [app, setApp] = useState<MobileAppId | null>(startApp);
   const [closing, setClosing] = useState(false);
   // Erst Apps, die jemand selbst öffnet, bekommen den Fokus (nicht die Start-App).
