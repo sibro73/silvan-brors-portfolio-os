@@ -30,6 +30,8 @@ export interface Profile {
   tipMobile: string;
   /** Stichworte im Profil-Widget der Handy-Ansicht. */
   tags: string[];
+  /** Kurzfassung für `skills --top` im Terminal. */
+  skillsTop: string;
   skills: { area: string; items: string }[];
   motto: string[];
   contact: { email: string; subject: string; text: string; links: Link[] };

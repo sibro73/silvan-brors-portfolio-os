@@ -109,10 +109,11 @@ describe('menu actions in the running desktop', () => {
 
   it('Ablage → Neues Terminal-Fenster starts a fresh session', async () => {
     render(<DesktopView />);
-    await user.type(screen.getByLabelText('Befehl eingeben'), 'whoami{Enter}');
-    expect(terminalLog()).toHaveTextContent('silvan brors');
+    await user.type(screen.getByLabelText('Befehl eingeben'), 'projekte{Enter}');
+    expect(terminalLog()).toHaveTextContent('rigged-to-riches');
     await choose('Ablage', 'Neues Terminal-Fenster');
-    expect(terminalLog()).not.toHaveTextContent('silvan brors');
+    expect(terminalLog()).not.toHaveTextContent('rigged-to-riches');
+    expect(terminalLog()).toHaveTextContent('silvan brors');
     expect(screen.getByTestId('active-app')).toHaveTextContent('Terminal');
   });
 

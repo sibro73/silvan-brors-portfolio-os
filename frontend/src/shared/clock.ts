@@ -19,19 +19,3 @@ export function formatClock(date: Date): string {
     return '';
   }
 }
-
-/** Zeitstempel für «Last login: …» im Terminal. */
-export function formatLastLogin(date: Date): string {
-  try {
-    return date.toLocaleString('de-CH', {
-      timeZone: TIME_ZONE,
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  } catch {
-    return '';
-  }
-}

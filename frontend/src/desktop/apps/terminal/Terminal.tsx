@@ -4,16 +4,14 @@ import { type KeyboardEvent, useEffect, useEffectEvent, useId, useRef, useState 
 
 import { useStatus } from '../../../api/statusContext';
 import type { AppProps, TerminalRequest } from '../../appTypes';
-import { formatLastLogin } from '../../../shared/clock';
+import { introLines } from '../../../shared/terminal';
 import { type Line, OUTPUT_LIMIT, PROMPT, pushHistory, runCommand, stepHistory } from './commands';
 
 /** Verzögerung, damit «öffne …» kurz sichtbar ist, bevor das Fenster aufgeht. */
 export const OPEN_DELAY_MS = 150;
 
-const initialLines = (): Line[] => [
-  { text: `Last login: ${formatLastLogin(new Date())} on ttys000`, tone: 'muted' },
-  { text: 'Tippe «help», um alle Befehle zu sehen.', tone: 'default' },
-];
+/** Beim Öffnen: whoami, skills --top und motto stehen schon da. */
+const initialLines = (): Line[] => introLines(PROMPT);
 
 export function Terminal({ openApp, closeSelf, terminalRequest }: AppProps) {
   const inputId = useId();
