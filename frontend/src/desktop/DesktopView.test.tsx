@@ -88,4 +88,26 @@ describe('desktop view', () => {
     const win = screen.getByRole('region', { name: 'Outski' });
     expect(within(win).getByTitle('Outski, das Spiel')).toHaveAttribute('src', 'https://outski.ch');
   });
+
+  it('opens the app from the address in front, e.g. /outski', () => {
+    window.history.replaceState(null, '', '/outski');
+    render(<DesktopView />);
+    const outski = screen.getByRole('region', { name: 'Outski' });
+    const terminal = screen.getByRole('region', { name: 'silvan — zsh — 80×24' });
+    expect(Number(outski.style.zIndex)).toBeGreaterThan(Number(terminal.style.zIndex));
+    expect(screen.getByTestId('active-app')).toHaveTextContent('Outski');
+    expect(window.location.pathname).toBe('/outski');
+    expect(document.title).toBe('Outski – Silvan Brors');
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('the address follows the app in front', async () => {
+    window.history.replaceState(null, '', '/');
+    render(<DesktopView />);
+    expect(window.location.pathname).toBe('/');
+    const dock = screen.getByRole('navigation', { name: 'Dock' });
+    await user().click(within(dock).getByRole('button', { name: 'Mail öffnen' }));
+    expect(window.location.pathname).toBe('/kontakt');
+    window.history.replaceState(null, '', '/');
+  });
 });

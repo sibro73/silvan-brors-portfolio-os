@@ -60,6 +60,7 @@ src/
 │   └── apps/                ein Inhalt pro App (Rtr, Outski, Ipa, Terminal, …)
 ├── shared/                  von beiden Ansichten genutzt
 │   ├── content.ts           gemeinsame Inhalte (aus data/), Stack, Terminal-Chips
+│   ├── deepLinks.ts         eigene Adressen pro App (/outski, /lebenslauf, …) für Desktop und Handy
 │   ├── terminal.ts          Terminal-Befehle als reine Funktion
 │   ├── wallpaper.ts         Hintergrund, localStorage-Key `silvanos-wall`
 │   ├── calendar.ts          Kalender-Logik (Europe/Zurich)
@@ -86,6 +87,8 @@ Regeln:
   `mobile/apps/` + Eintrag in `mobile/mobileApps.ts` und `MobileOS.tsx` (Handy).
 - Texte nur in `data/*.json` pflegen. Beide Ansichten lesen über `shared/content.ts`.
 - Neuer Terminal-Befehl = ein Eintrag in `shared/terminal.ts` (gilt für Desktop und Handy).
+- Eigene Adresse für eine App (z. B. `/outski`) = ein Eintrag in `shared/deepLinks.ts` und in
+  `public/sitemap.xml`. Die Adresszeile zeigt immer die App, die vorne ist.
 - Neuer Menüeintrag = Aktion in `desktop/actions.ts` + Eintrag in `desktop/menu.config.ts`.
   Menü, Tastenkürzel und Buttons rufen nur Aktionen auf, keine eigene Logik.
 - Kein UI-Framework für Fenster (kein react-rnd o. ä.). Drag selbst mit Pointer-Events.
