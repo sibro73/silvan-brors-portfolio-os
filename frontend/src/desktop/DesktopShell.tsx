@@ -1,6 +1,6 @@
 import './Desktop.css';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { APP_BY_ID, APPS, type AppId, defaultPosition } from './apps.registry';
 import { createActions } from './actions';
@@ -16,18 +16,24 @@ import { Toast } from './Toast';
 import { useFullscreen } from './useFullscreen';
 import { Window } from './Window';
 import { activeWindow, type Area, createInitialState, useWindowStore } from './windowStore';
+import { desktopAppFromPath, pathForDesktopApp, replacePath } from '../shared/deepLinks';
 import { CLASSIC_PATH, navigate } from '../shared/route';
 
 const showClassic = () => navigate(CLASSIC_PATH);
 
-/** Startanordnung aus `initialWindows`, immer frisch (nichts gespeichert). */
-const initState = () =>
-  createInitialState(
-    layoutInitialWindows({
-      width: window.innerWidth,
-      height: window.innerHeight - MENU_BAR_HEIGHT,
-    }),
-  );
+/**
+ * Startanordnung aus `initialWindows`, immer frisch (nichts gespeichert).
+ * Kommt man über eine eigene Adresse (z. B. /outski), liegt diese App zuoberst.
+ */
+const initState = () => {
+  const area = { width: window.innerWidth, height: window.innerHeight - MENU_BAR_HEIGHT };
+  const rects: Parameters<typeof createInitialState>[0] = layoutInitialWindows(area);
+  const linked = desktopAppFromPath(window.location.pathname);
+  if (linked && !rects.some((r) => r.id === linked)) {
+    rects.push({ id: linked, ...defaultPosition(linked, area) });
+  }
+  return createInitialState(rects);
+};
 
 interface DesktopShellProps {
   preferences: Preferences;
@@ -115,6 +121,11 @@ export function DesktopShell({ preferences, setPreferences, onRestart }: Desktop
 
   useShortcuts(actions);
 
+  // Adresszeile zeigt die App, die vorne ist (teilbarer Link), sonst die Startseite.
+  useEffect(() => {
+    replacePath(pathForDesktopApp(active));
+  }, [active]);
+
   const terminalRequest = useMemo<TerminalRequest | undefined>(
     () =>
       terminal.command && terminal.nonce !== terminal.handled
@@ -167,6 +178,7 @@ export function DesktopShell({ preferences, setPreferences, onRestart }: Desktop
                 key={isTerminal ? `session-${terminal.session}` : undefined}
                 openApp={openApp}
                 closeSelf={() => windows.close(app.id)}
+                active={active === app.id}
                 terminalRequest={isTerminal ? terminalRequest : undefined}
               />
             </Window>

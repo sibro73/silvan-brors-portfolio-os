@@ -13,7 +13,7 @@ export const OPEN_DELAY_MS = 150;
 /** Beim Öffnen: whoami und skills --top stehen schon da. */
 const initialLines = (): Line[] => introLines(PROMPT);
 
-export function Terminal({ openApp, closeSelf, terminalRequest }: AppProps) {
+export function Terminal({ openApp, closeSelf, terminalRequest, active }: AppProps) {
   const inputId = useId();
   const { status, source } = useStatus();
   const [lines, setLines] = useState<Line[]>(initialLines);
@@ -29,9 +29,11 @@ export function Terminal({ openApp, closeSelf, terminalRequest }: AppProps) {
     return () => pending.forEach(clearTimeout);
   }, []);
 
-  // Beim Öffnen (auch beim Start) gleich tippen können.
+  // Beim Öffnen (auch beim Start) gleich tippen können, ausser eine andere App liegt vorne
+  // (z. B. Start über /outski): dann bekommt diese den Fokus.
+  const activeOnMount = useRef(active);
   useEffect(() => {
-    inputRef.current?.focus({ preventScroll: true });
+    if (activeOnMount.current !== false) inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   // Immer die letzte Zeile zeigen.

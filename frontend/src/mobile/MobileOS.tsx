@@ -9,6 +9,14 @@ import {
   useState,
 } from 'react';
 
+import {
+  mobileAppFromPath,
+  pathForMobileApp,
+  pushPath,
+  replacePath,
+  syncTitle,
+} from '../shared/deepLinks';
+import { HOME_PATH } from '../shared/route';
 import { useWallpaper } from '../shared/wallpaper';
 import { Cv } from './apps/Cv';
 import { Ipa } from './apps/Ipa';
@@ -66,11 +74,13 @@ function originOf(el: HTMLElement | undefined, root: HTMLElement | null): string
 
 /** Handy-Ansicht: Home-Bildschirm mit Widgets, App-Raster und Dock. Apps öffnen bildschirmfüllend. */
 interface MobileOSProps {
-  /** App, die beim Laden offen ist (`null` = Home-Bildschirm). */
+  /** App, die beim Laden offen ist (`null` = Home-Bildschirm). Standard: aus der Adresse (z. B. /outski). */
   startApp?: MobileAppId | null;
 }
 
-export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
+export default function MobileOS({
+  startApp = mobileAppFromPath(window.location.pathname) ?? START_APP,
+}: MobileOSProps = {}) {
   const [wall] = useWallpaper();
   // Beim Start ist keine App offen: man sieht sofort den Home-Bildschirm.
   const [app, setApp] = useState<MobileAppId | null>(startApp);
@@ -98,6 +108,7 @@ export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
     clearTimeout(closeTimer.current);
     // Erst nach der Zoom-Animation aushängen
     closeTimer.current = setTimeout(() => {
+      replacePath(HOME_PATH);
       setApp(null);
       setClosing(false);
     }, CLOSE_MS);
@@ -110,8 +121,9 @@ export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
     const entry = { [HISTORY_KEY]: id };
     if (state.current.app && historyPushed.current) {
       window.history.replaceState(entry, '');
+      replacePath(pathForMobileApp(id));
     } else {
-      window.history.pushState(entry, '');
+      pushPath(pathForMobileApp(id), entry);
       historyPushed.current = true;
     }
     setApp(id);
@@ -135,15 +147,19 @@ export default function MobileOS({ startApp = START_APP }: MobileOSProps = {}) {
       HISTORY_KEY
     ];
     if (current !== undefined) window.history.replaceState(null, '');
-    // Start-App: ein Eintrag im Verlauf, damit Zurück sie schliesst (nur einmal, auch im StrictMode)
+    // Start-App: darunter liegt die Startseite, damit Zurück die App schliesst (nur einmal, auch im StrictMode)
     if (state.current.app && !historyPushed.current) {
-      window.history.pushState({ [HISTORY_KEY]: state.current.app }, '');
+      replacePath(HOME_PATH);
+      pushPath(pathForMobileApp(state.current.app), { [HISTORY_KEY]: state.current.app });
       historyPushed.current = true;
+    } else if (!state.current.app) {
+      replacePath(HOME_PATH); // unbekannte Adresse → Startseite
     }
 
     // Zurück (Geste, Browser-Knopf oder unser Home-Button) schliesst immer nur die offene App.
     const onPop = () => {
       historyPushed.current = false;
+      syncTitle();
       close();
     };
     window.addEventListener('popstate', onPop);

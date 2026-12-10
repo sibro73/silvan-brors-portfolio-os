@@ -13,6 +13,8 @@ export interface TerminalRequest {
 export interface AppProps {
   openApp: (id: AppId) => void;
   closeSelf: () => void;
+  /** Fenster ist vorne. */
+  active?: boolean;
   /** Nur für das Terminal. */
   terminalRequest?: TerminalRequest;
 }

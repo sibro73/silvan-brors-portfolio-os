@@ -112,14 +112,34 @@ describe('MobileOS', () => {
     const push = vi.spyOn(window.history, 'pushState');
     render(<MobileOS startApp={null} />);
     tap(screen.getByRole('button', { name: 'Shops' }));
-    expect(push).toHaveBeenCalledWith({ silvanosApp: 'shop' }, '');
+    expect(push).toHaveBeenCalledWith({ silvanosApp: 'shop' }, '', '/shop-outreach');
+    expect(window.location.pathname).toBe('/shop-outreach');
+    expect(document.title).toBe('shop-outreach – Silvan Brors');
 
     act(() => {
+      window.history.replaceState(null, '', '/');
       window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
     });
     expect(sheet('shop-outreach')).toHaveClass('m-sheet--out');
     advance(CLOSE_MS);
     expect(sheet('shop-outreach')).toBeNull();
+    expect(window.location.pathname).toBe('/');
+  });
+
+  it('opens the app from the address, e.g. /outski, with the home screen below it', () => {
+    window.history.replaceState(null, '', '/outski');
+    render(<MobileOS />);
+    expect(sheet('Outski')).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/outski');
+    expect(window.history.state).toEqual({ silvanosApp: 'outski' });
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('an unknown address shows the home screen at /', () => {
+    window.history.replaceState(null, '', '/gibts-nicht');
+    render(<MobileOS />);
+    expect(sheet('Outski')).toBeNull();
+    expect(window.location.pathname).toBe('/');
   });
 
   it('long press starts the jiggle mode, taps do nothing until «Fertig»', () => {
@@ -298,7 +318,7 @@ describe('MobileOS', () => {
     tap(within(viewer).getByRole('button', { name: 'Vergrössern' }));
     expect(viewer).toHaveTextContent('150 %');
     tap(within(viewer).getByRole('button', { name: 'Schliessen' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(sheet('Outski')).toBeNull();
     expect(sheet('Lebenslauf.pdf')).toBeInTheDocument();
   });
 
