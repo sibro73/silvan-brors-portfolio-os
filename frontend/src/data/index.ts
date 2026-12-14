@@ -89,7 +89,7 @@ export interface Projects {
   details: Record<ProjectId, ProjectDetails>;
 }
 
-/** Vorschau-Mail von shop-outreach: echte Vorlage (preview_mail.html), echter Messwert, anonymisiert. */
+/** Vorschau-Mail von brorsdigital: echte Vorlage (preview_mail.html), echter Messwert, anonymisiert. */
 export interface OutreachEmail {
   caption: string;
   from: string;

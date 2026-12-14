@@ -3,7 +3,7 @@ import './outreach-email.css';
 import type { OutreachEmail as Email } from '../data';
 
 /**
- * Vorschau-Mail von shop-outreach, so wie sie in iOS Mail ankommt. `framed`: im iPhone-Rahmen
+ * Vorschau-Mail von brorsdigital, so wie sie in iOS Mail ankommt. `framed`: im iPhone-Rahmen
  * (Desktop). Ohne Rahmen direkt als iOS-Ansicht (Handy). Immer hell wie eine echte Mail.
  * Die Buttons öffnen wie in der echten Mail die Website, hier eine Beispiel-Vorschau und den Check.
  */

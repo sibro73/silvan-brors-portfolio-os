@@ -112,17 +112,17 @@ describe('MobileOS', () => {
     const push = vi.spyOn(window.history, 'pushState');
     render(<MobileOS startApp={null} />);
     tap(screen.getByRole('button', { name: 'Shops' }));
-    expect(push).toHaveBeenCalledWith({ silvanosApp: 'shop' }, '', '/shop-outreach');
-    expect(window.location.pathname).toBe('/shop-outreach');
-    expect(document.title).toBe('shop-outreach – Silvan Brors');
+    expect(push).toHaveBeenCalledWith({ silvanosApp: 'shop' }, '', '/brorsdigital');
+    expect(window.location.pathname).toBe('/brorsdigital');
+    expect(document.title).toBe('brorsdigital – Silvan Brors');
 
     act(() => {
       window.history.replaceState(null, '', '/');
       window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
     });
-    expect(sheet('shop-outreach')).toHaveClass('m-sheet--out');
+    expect(sheet('brorsdigital')).toHaveClass('m-sheet--out');
     advance(CLOSE_MS);
-    expect(sheet('shop-outreach')).toBeNull();
+    expect(sheet('brorsdigital')).toBeNull();
     expect(window.location.pathname).toBe('/');
   });
 
@@ -277,7 +277,7 @@ describe('MobileOS', () => {
   it('project apps explain the project and link public code', () => {
     render(<MobileOS startApp={null} />);
     tap(screen.getByRole('button', { name: 'Shops' }));
-    const info = within(sheet('shop-outreach')!).getByRole('region', { name: 'Über das Projekt' });
+    const info = within(sheet('brorsdigital')!).getByRole('region', { name: 'Über das Projekt' });
     expect(within(info).getByRole('link', { name: /GitHub/ })).toHaveAttribute(
       'href',
       'https://github.com/sibro73/shop-outreach',

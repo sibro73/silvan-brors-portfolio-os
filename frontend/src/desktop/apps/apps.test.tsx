@@ -35,7 +35,7 @@ describe('apps', () => {
       'Rigged to Riches',
       'Outski',
       'IPA-Assistent',
-      'shop-outreach',
+      'brorsdigital',
       'Wetterstation (BMA)',
     ]);
     await userEvent.click(screen.getByRole('button', { name: 'Outski' }));
@@ -127,7 +127,7 @@ describe('apps', () => {
     }
   });
 
-  it('shop-outreach shows the current preview email in an iPhone frame', () => {
+  it('brorsdigital shows the current preview email in an iPhone frame', () => {
     const { container } = render(<ShopOutreach />);
     const mail = screen.getByRole('figure', { name: 'Eine Website-Vorschau für [Shop]' });
     expect(container.querySelector('.omail__phone')).not.toBeNull();
@@ -143,7 +143,7 @@ describe('apps', () => {
     expect(mail).toHaveTextContent('brorsdigital.ch');
   });
 
-  it('shop-outreach links to its website', () => {
+  it('brorsdigital links to its website', () => {
     render(<ShopOutreach />);
     const info = screen.getByRole('region', { name: 'Über das Projekt' });
     expect(within(info).getByRole('link', { name: /Website/ })).toHaveAttribute(
