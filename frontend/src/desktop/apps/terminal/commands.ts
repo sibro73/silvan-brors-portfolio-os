@@ -27,6 +27,7 @@ export const OPEN_ALIASES: Record<string, AppId> = {
   outski: 'outski',
   ipa: 'ipa',
   shop: 'shop',
+  brorsdigital: 'shop',
   'shop-outreach': 'shop',
   wetter: 'wetter',
   kontakt: 'kontakt',

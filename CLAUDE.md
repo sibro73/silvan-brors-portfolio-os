@@ -51,7 +51,7 @@ src/
 │       ├── ipa-assistent/       Chat mit RAG-Backend
 │       ├── mail/                Kontakt
 │       ├── lebenslauf/          PDF-Vorschau
-│       ├── wetter/, shop-outreach/   kleine Projekte aus dem Ordner «Projekte»
+│       ├── wetter/, shop-outreach/   kleine Projekte (shop-outreach = «brorsdigital») aus dem Ordner «Projekte»
 │       └── about-os/, shortcuts/     «Über Silvan OS», «Tastenkürzel»
 ├── mobile/                  Handy-Ansicht (unter 860 px) nach design/mobile.dc.html
 │   ├── MobileOS.tsx         Home-Bildschirm, Dock, App öffnen/schliessen, Browser-Zurück

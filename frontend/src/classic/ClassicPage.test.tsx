@@ -41,7 +41,7 @@ describe('ClassicPage', () => {
     expect(screen.getByRole('button', { name: 'Alle' })).toHaveAttribute('aria-pressed', 'false');
 
     await userEvent.click(screen.getByRole('button', { name: 'Automatisierung' }));
-    expect(projectNames()).toEqual(['shop-outreach']);
+    expect(projectNames()).toEqual(['brorsdigital']);
   });
 
   it('shows real data, keeps unknown placeholders', () => {
@@ -51,7 +51,7 @@ describe('ClassicPage', () => {
       '/media/lebenslauf.pdf',
     );
     expect(screen.getByRole('link', { name: 'silvan.brors@icloud.com' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'shop-outreach auf GitHub' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'brorsdigital auf GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/sibro73/shop-outreach',
     );

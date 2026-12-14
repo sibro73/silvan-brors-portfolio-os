@@ -36,11 +36,11 @@ export const DEEP_LINKS: DeepLink[] = [
     title: 'IPA-Assistent',
   },
   {
-    slug: 'shop-outreach',
-    aliases: ['shop'],
+    slug: 'brorsdigital',
+    aliases: ['shop', 'shop-outreach'],
     desktop: 'shop',
     mobile: 'shop',
-    title: 'shop-outreach',
+    title: 'brorsdigital',
   },
   {
     slug: 'wetterstation',

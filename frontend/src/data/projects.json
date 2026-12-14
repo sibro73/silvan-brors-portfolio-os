@@ -36,7 +36,7 @@
     "temperature": "[°C]"
   },
   "shop": {
-    "title": "shop-outreach",
+    "title": "brorsdigital",
     "description": "Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht.",
     "tags": ["Python", "Google Places", "PageSpeed"],
     "email": {
@@ -93,7 +93,7 @@
     },
     {
       "app": "shop",
-      "title": "shop-outreach",
+      "title": "brorsdigital",
       "text": "Findet lokale Shops, deren Website ein Update braucht."
     }
   ],

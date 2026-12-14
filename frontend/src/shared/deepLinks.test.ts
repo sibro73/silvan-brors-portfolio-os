@@ -24,7 +24,8 @@ describe('deep links', () => {
   });
 
   it('gives each app one canonical path, home for apps without one', () => {
-    expect(pathForDesktopApp('shop')).toBe('/shop-outreach');
+    expect(pathForDesktopApp('shop')).toBe('/brorsdigital');
+    expect(linkForPath('/shop-outreach')?.desktop).toBe('shop');
     expect(pathForDesktopApp('terminal')).toBe('/');
     expect(pathForDesktopApp(null)).toBe('/');
     expect(pathForMobileApp('cv')).toBe('/lebenslauf');

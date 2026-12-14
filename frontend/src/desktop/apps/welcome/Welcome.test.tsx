@@ -34,13 +34,13 @@ describe('Welcome', () => {
       'Rigged to Riches',
       'Outski',
       'IPA-Lernassistent',
-      'shop-outreach',
+      'brorsdigital',
     ]);
     for (const [label, id] of [
       ['Rigged to Riches öffnen', 'rtr'],
       ['Outski öffnen', 'outski'],
       ['IPA-Lernassistent öffnen', 'ipa'],
-      ['shop-outreach öffnen', 'shop'],
+      ['brorsdigital öffnen', 'shop'],
     ]) {
       await userEvent.click(screen.getByRole('button', { name: label }));
       expect(openApp).toHaveBeenLastCalledWith(id);
