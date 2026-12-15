@@ -127,11 +127,11 @@
     {
       "detailsId": "shop",
       "name": "brorsdigital",
-      "kind": "Automatisierung, Tool",
+      "kind": "Einzelfirma, Stempelkarte und Websites",
       "filters": ["auto"],
       "color": "#A3286A",
-      "text": "Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht.",
-      "tags": ["Python", "Google Places", "PageSpeed"],
+      "text": "Meine Einzelfirma Brors Digital. Neu: die digitale Stempelkarte im Apple Wallet und Google Wallet für Cafés und Läden. Dazu messe ich Websites mit PageSpeed und mache sie schnell. Passende Shops findet mein eigenes Python-Tool mit Google Places und PageSpeed.",
+      "tags": ["Stempelkarte", "Wallet", "Python", "PageSpeed"],
       "website": {
         "label": "brorsdigital.ch",
         "href": "https://brorsdigital.ch"

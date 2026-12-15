@@ -143,6 +143,47 @@ describe('apps', () => {
     expect(mail).toHaveTextContent('brorsdigital.ch');
   });
 
+  it('brorsdigital shows the stamp card first, with the flow animation and website links', () => {
+    render(<ShopOutreach />);
+    const stamp = screen.getByRole('region', {
+      name: 'Die Stempelkarte, die nicht verloren geht',
+    });
+    expect(within(stamp).getByRole('img', { name: /Ablauf: Der Gast scannt/ })).toBeInTheDocument();
+    expect(
+      within(stamp)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toContain('4Prämie abholen');
+    expect(
+      within(stamp).getByRole('link', { name: 'Zur Stempelkarte auf brorsdigital.ch ↗' }),
+    ).toHaveAttribute('href', 'https://brorsdigital.ch/stempelkarte/');
+    expect(within(stamp).getByRole('link', { name: 'Demo ansehen ↗' })).toHaveAttribute(
+      'href',
+      'https://brorsdigital.ch/stempelkarte/demo/',
+    );
+    expect(stamp).toHaveTextContent('CHF 49 pro Monat');
+
+    const web = screen.getByRole('region', {
+      name: 'Websites mit PageSpeed messen und schnell machen',
+    });
+    expect(stamp.compareDocumentPosition(web) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(web).toHaveTextContent('Optimierung ab CHF 290');
+    expect(
+      within(web).getByRole('link', { name: 'Zu den Websites auf brorsdigital.ch ↗' }),
+    ).toHaveAttribute('href', 'https://brorsdigital.ch/websites');
+    expect(within(web).getByRole('figure', { name: /Eine Website-Vorschau/ })).toBeInTheDocument();
+  });
+
+  it('the stamp card flow shows the final frame without animation support and replays on demand', async () => {
+    render(<ShopOutreach />);
+    const figure = screen.getByRole('img', { name: /Ablauf: Der Gast scannt/ }).closest('figure')!;
+    expect(figure).not.toHaveClass('play');
+    await userEvent.click(screen.getByRole('button', { name: 'Ablauf abspielen' }));
+    expect(
+      screen.getByRole('img', { name: /Ablauf: Der Gast scannt/ }).closest('figure'),
+    ).toHaveClass('flow', 'play');
+  });
+
   it('brorsdigital links to its website', () => {
     render(<ShopOutreach />);
     const info = screen.getByRole('region', { name: 'Über das Projekt' });

@@ -81,7 +81,7 @@ Einrichtung und Rollback: [`docs/deploy.md`](docs/deploy.md).
 - **Rigged to Riches**: Koop-Heist-Spiel (Unity), bald auf Steam
 - **Outski**: Skispiel im Browser, jeden Tag ein neuer Berg ([outski.ch](https://outski.ch)), direkt im Fenster spielbar
 - **IPA-Lernassistent**: RAG über meine IPA-Lernnotizen
-- **brorsdigital** (Repo `shop-outreach`): findet lokale Shops mit veralteter Website ([brorsdigital.ch](https://brorsdigital.ch))
+- **brorsdigital**: meine Einzelfirma. Digitale Stempelkarte im Wallet (mit der Ablauf-Animation von der Website) und schnelle Websites mit PageSpeed; das Python-Tool dazu liegt im Repo `shop-outreach` ([brorsdigital.ch](https://brorsdigital.ch))
 - **Wetterstation**: BMA-Gruppenprojekt, von den Sensoren bis ins Dashboard
 
 ## Doku

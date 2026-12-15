@@ -1,0 +1,66 @@
+/* Angebote von Brors Digital (Stempelkarte, Websites). Farben aus dem Fenster (--ink, --muted), Handy mit Ersatzwerten. */
+.bdo {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink, #1d1d1f);
+}
+.bdo p {
+  margin: 0 0 10px;
+}
+.bdo__kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+.bdo__title {
+  margin: 0 0 8px;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.bdo__list {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.bdo__list li {
+  margin-bottom: 4px;
+}
+.bdo__price {
+  font-weight: 600;
+}
+.bdo__status {
+  font-size: 13px;
+  color: var(--muted, #6e6e73);
+}
+.bdo__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.bdo .bdo__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.bdo .bdo__btn--line {
+  background: transparent;
+  color: #2563eb;
+}
+.bdo__btn:hover {
+  filter: brightness(1.08);
+}
+.bdo__btn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
