@@ -1,3 +1,29 @@
+/* brorsdigital: Einleitung, Stempelkarte (Text + Animation), darunter Websites mit iPhone und Projektinfos. */
+.bd__intro {
+  padding-bottom: 8px;
+}
+.bd__intro a {
+  color: var(--link);
+}
+.bd__stamp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 8px 24px 24px;
+}
+.bd__web {
+  border-top: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+}
+.bd__web-text {
+  padding: 24px 24px 0;
+}
+@media (max-width: 960px) {
+  .bd__stamp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Zwei Spalten: das iPhone passt ganz ins Fenster, der Text scrollt daneben. */
 .shop {
   display: grid;

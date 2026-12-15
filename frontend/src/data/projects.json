@@ -37,8 +37,47 @@
   },
   "shop": {
     "title": "brorsdigital",
-    "description": "Python-Tool, das mit Google Places und PageSpeed lokale Shops findet, deren Website ein Update braucht.",
-    "tags": ["Python", "Google Places", "PageSpeed"],
+    "description": "Meine Einzelfirma Brors Digital: einfache digitale Werkzeuge für Cafés, Läden und Online-Shops in Zürich. Neu ist die digitale Stempelkarte. Dazu messe ich Websites mit PageSpeed und mache sie schnell.",
+    "tags": ["Stempelkarte", "Apple Wallet", "Google Wallet", "PageSpeed", "Python"],
+    "website": {
+      "label": "brorsdigital.ch",
+      "href": "https://brorsdigital.ch"
+    },
+    "stamp": {
+      "kicker": "Neu: Digitale Stempelkarte",
+      "title": "Die Stempelkarte, die nicht verloren geht",
+      "text": "Gäste haben die Stempelkarte im Apple Wallet oder Google Wallet. Ohne App, ohne Papier. Das Team scannt die Karte an der Kasse, und die Gäste bekommen bei jedem Stempel eine Mitteilung aufs Handy. Für Cafés, Bäckereien, Take-aways und Coiffeure in Zürich.",
+      "features": [
+        "Apple Wallet und Google Wallet, auf iPhone und Android",
+        "Mitteilung bei jedem Stempel, für Aktionen und wenn der Gast in der Nähe ist",
+        "Einmal nach dem 3. Besuch die Bitte um eine Google-Bewertung, für alle Gäste gleich und ohne Belohnung",
+        "Monatsreport per Mail: Karten, Stempel und eingelöste Prämien"
+      ],
+      "price": "Gratis-Test für 3 Läden: keine Einrichtungsgebühr, 1 Monat gratis. Danach CHF 49 pro Monat.",
+      "status": "Stand Dezember 2026: Website und klickbare Demo sind online. Die echte Karte im Wallet baue ich, sobald 3 Läden beim Gratis-Test mitmachen.",
+      "links": [
+        {
+          "label": "Zur Stempelkarte auf brorsdigital.ch",
+          "href": "https://brorsdigital.ch/stempelkarte/"
+        },
+        {
+          "label": "Demo ansehen",
+          "href": "https://brorsdigital.ch/stempelkarte/demo/"
+        }
+      ]
+    },
+    "web": {
+      "kicker": "Schnelle Websites",
+      "title": "Websites mit PageSpeed messen und schnell machen",
+      "text": "Ich messe Online-Shops und Websites gratis mit Google PageSpeed und mache sie zum Fixpreis schneller. Oder ich baue eine neue Website, schnell und fürs Handy gemacht. Passende Shops findet mein eigenes Python-Tool, das ihnen dann eine Vorschau-Mail wie diese schickt.",
+      "price": "Optimierung ab CHF 290, neue Website ab CHF 890.",
+      "links": [
+        {
+          "label": "Zu den Websites auf brorsdigital.ch",
+          "href": "https://brorsdigital.ch/websites"
+        }
+      ]
+    },
     "email": {
       "caption": "Echte Vorschau-Mail aus der Vorlage des Tools, so wie sie auf dem iPhone ankommt. Der Messwert stammt von einem echten Shop (WordPress, Naturkosmetik, Zürich), Name und Links sind ersetzt. Die Buttons öffnen eine Beispiel-Vorschau (erfundener Musterladen) und den PageSpeed-Check auf brorsdigital.ch.",
       "from": "Silvan Brors",
@@ -94,7 +133,7 @@
     {
       "app": "shop",
       "title": "brorsdigital",
-      "text": "Findet lokale Shops, deren Website ein Update braucht."
+      "text": "Neu: digitale Stempelkarte im Wallet. Dazu schnelle Websites mit PageSpeed."
     }
   ],
   "details": {

@@ -82,11 +82,29 @@ export interface Projects {
     subtitle: string;
     temperature: string;
   };
-  shop: { title: string; description: string; tags: string[]; email: OutreachEmail };
+  /** brorsdigital: oben die Stempelkarte (mit Ablauf-Animation), darunter Websites und PageSpeed. */
+  shop: {
+    title: string;
+    description: string;
+    tags: string[];
+    website: Link;
+    stamp: BrorsOffer & { features: string[]; status: string };
+    web: BrorsOffer;
+    email: OutreachEmail;
+  };
   /** Projektkarten im Willkommensfenster. `app` = AppId aus apps.registry.ts. */
   cards: { app: string; title: string; text: string }[];
   /** «Über das Projekt» in jedem Projekt-Fenster, Desktop und Handy. */
   details: Record<ProjectId, ProjectDetails>;
+}
+
+/** Ein Angebot von Brors Digital im brorsdigital-Fenster. Links öffnen brorsdigital.ch in einem neuen Tab. */
+export interface BrorsOffer {
+  kicker: string;
+  title: string;
+  text: string;
+  price: string;
+  links: Link[];
 }
 
 /** Vorschau-Mail von brorsdigital: echte Vorlage (preview_mail.html), echter Messwert, anonymisiert. */

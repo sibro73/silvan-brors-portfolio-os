@@ -1,0 +1,679 @@
+/* Ablauf-Animation «Digitale Stempelkarte», übernommen von brorsdigital.ch
+   (shop-outreach/web/public/stempelkarte/flow.css). Ändert sie sich dort, hier nachführen.
+   Grundzustand = Schlussbild; .play startet die Zeitachse (9 s, einmal). Bleibt hell, auch in dunklen Fenstern. */
+.flow {
+  --f-navy: #0f172a;
+  --f-blue: #2563eb;
+  --f-line: #e2e8f0;
+  --f-ink2: #475569;
+  --f-text: inherit;
+  --f-title: inherit;
+  margin: 0;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+}
+.flow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--f-line);
+  border-radius: 20px;
+}
+.flow-svg text {
+  font-family: var(--f-text);
+}
+.f-floor {
+  stroke: var(--f-line);
+  stroke-width: 2;
+}
+.f-staff {
+  fill: #64748b;
+}
+.f-counter {
+  fill: var(--f-navy);
+}
+.f-counter-top {
+  fill: #1e293b;
+}
+.f-qr > rect:first-child {
+  fill: #fff;
+  stroke: var(--f-navy);
+  stroke-width: 2.5;
+}
+.f-qr-m {
+  fill: var(--f-navy);
+}
+.f-qr text {
+  font-size: 7px;
+  font-weight: 600;
+  fill: var(--f-navy);
+  letter-spacing: 0.1em;
+}
+.f-guest {
+  fill: var(--f-blue);
+}
+.f-phone {
+  transform: translate(326px, 136px) scale(1.3);
+}
+.f-phone-body {
+  fill: var(--f-navy);
+}
+.f-screen {
+  fill: #fff;
+}
+.f-hand {
+  fill: var(--f-blue);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.f-finder {
+  fill: none;
+  stroke: var(--f-blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.f-scanline {
+  fill: var(--f-blue);
+  opacity: 0;
+}
+.f-card > rect {
+  fill: var(--f-blue);
+}
+.f-dot {
+  fill: #fff;
+}
+.f-dot4,
+.f-dot5 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.f-ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+.f-scanner {
+  fill: var(--f-blue);
+  opacity: 0;
+}
+.f-hand-staff {
+  fill: #64748b;
+}
+.f-beam {
+  fill: var(--f-blue);
+  opacity: 0;
+}
+.f-rings circle {
+  fill: none;
+  stroke: var(--f-blue);
+  stroke-width: 2.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.f-cup {
+  color: var(--f-blue);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.f-steam {
+  opacity: 0.8;
+}
+.f-note-shadow {
+  fill: rgba(15, 23, 42, 0.08);
+}
+.f-note-box {
+  fill: #fff;
+  stroke: var(--f-line);
+  stroke-width: 1.5;
+}
+.f-note-ic {
+  fill: var(--f-blue);
+}
+.f-note-cup {
+  color: #fff;
+}
+.f-note-t {
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--f-navy);
+}
+.f-note-s {
+  font-size: 11px;
+  fill: var(--f-ink2);
+}
+.f-note1 {
+  opacity: 0;
+}
+.f-confetti > * {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.f-confetti > :nth-child(odd) {
+  fill: var(--f-blue);
+}
+.f-confetti > :nth-child(4n + 2) {
+  fill: var(--f-navy);
+}
+.f-confetti > :nth-child(4n) {
+  fill: #93b4f8;
+}
+.f-confetti > :nth-child(1) {
+  --x: -46px;
+  --y: -34px;
+}
+.f-confetti > :nth-child(2) {
+  --x: -22px;
+  --y: -58px;
+}
+.f-confetti > :nth-child(3) {
+  --x: 8px;
+  --y: -64px;
+}
+.f-confetti > :nth-child(4) {
+  --x: 36px;
+  --y: -50px;
+}
+.f-confetti > :nth-child(5) {
+  --x: 54px;
+  --y: -20px;
+}
+.f-confetti > :nth-child(6) {
+  --x: -58px;
+  --y: -6px;
+}
+.f-confetti > :nth-child(7) {
+  --x: 50px;
+  --y: 14px;
+}
+.f-confetti > :nth-child(8) {
+  --x: -40px;
+  --y: 22px;
+}
+
+.flow-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--f-navy);
+}
+.flow-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.flow-steps span {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--f-navy);
+  color: #fff;
+  font-size: 12.5px;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-title);
+}
+.flow-replay {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--f-blue);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.flow-replay:focus-visible {
+  outline: 3px solid var(--f-blue);
+  outline-offset: 3px;
+}
+
+/* Zeitachse – nur mit .play (reveal.js); 9 s, einmal */
+.flow.play * {
+  animation-duration: 9s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+}
+/* .wait: im ersten Bild anhalten, bis die Grafik sichtbar ist (kein Aufblitzen des Schlussbilds) */
+.flow.wait * {
+  animation-play-state: paused;
+}
+.flow.play .f-phone {
+  animation-name: f-phone;
+}
+@keyframes f-phone {
+  0%,
+  4% {
+    transform: translate(326px, 136px) scale(1.3);
+  }
+  13%,
+  20% {
+    transform: translate(192px, 82px) scale(1.3);
+  }
+  28%,
+  52% {
+    transform: translate(180px, 30px) scale(1.3);
+  }
+  62%,
+  100% {
+    transform: translate(326px, 136px) scale(1.3);
+  }
+}
+.flow.play .f-finder {
+  animation-name: f-finder;
+}
+@keyframes f-finder {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  13%,
+  18% {
+    opacity: 1;
+  }
+  19%,
+  100% {
+    opacity: 0;
+  }
+}
+.flow.play .f-scanline {
+  animation-name: f-scanline;
+  animation-timing-function: linear;
+}
+@keyframes f-scanline {
+  0%,
+  13% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  14% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(30px);
+  }
+  19%,
+  100% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+.flow.play .f-card {
+  animation-name: f-card;
+}
+@keyframes f-card {
+  0%,
+  18% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  21%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.flow.play .f-card {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.flow.play .f-scanner {
+  animation-name: f-scanner;
+}
+@keyframes f-scanner {
+  0%,
+  27% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  31%,
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+  54%,
+  100% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+.flow.play .f-beam {
+  animation-name: f-beam;
+  animation-timing-function: steps(1, end);
+}
+@keyframes f-beam {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  36% {
+    opacity: 0.3;
+  }
+  39% {
+    opacity: 0.1;
+  }
+  40% {
+    opacity: 0.3;
+  }
+  45%,
+  100% {
+    opacity: 0;
+  }
+}
+.flow.play .f-ring1,
+.flow.play .f-ring2 {
+  animation-name: f-ring;
+  animation-timing-function: ease-out;
+}
+.flow.play .f-ring2 {
+  animation-delay: 0.25s;
+}
+@keyframes f-ring {
+  0%,
+  38% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  39% {
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+.flow.play .f-dot4 {
+  animation-name: f-pop4;
+  animation-timing-function: ease-out;
+}
+@keyframes f-pop4 {
+  0%,
+  48% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  51% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+  55%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.flow.play .f-note1 {
+  animation-name: f-note1;
+}
+@keyframes f-note1 {
+  0%,
+  52% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  56%,
+  69% {
+    opacity: 1;
+    transform: none;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.flow.play .f-note2 {
+  animation-name: f-note2;
+}
+@keyframes f-note2 {
+  0%,
+  72% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  76%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.flow.play .f-dot5 {
+  animation-name: f-pop5;
+  animation-timing-function: ease-out;
+}
+@keyframes f-pop5 {
+  0%,
+  72% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(2);
+  }
+  79%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.flow.play .f-confetti > * {
+  animation-name: f-confetti;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes f-confetti {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translate(352px, 136px) scale(0.3);
+  }
+  76% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+    transform: translate(calc(352px + var(--x)), calc(136px + var(--y))) scale(1) rotate(90deg);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(352px + var(--x)), calc(146px + var(--y))) scale(1) rotate(140deg);
+  }
+}
+.flow.play .f-cup {
+  animation-name: f-cup;
+  animation-timing-function: ease-out;
+}
+@keyframes f-cup {
+  0%,
+  76% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  81% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  85%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Schrittliste: aktiver Schritt voll, die anderen blass; am Schluss wieder alle voll */
+.flow.play .flow-steps li {
+  animation-timing-function: ease;
+}
+.flow.play .flow-steps li:nth-child(1) {
+  animation-name: f-s1;
+}
+.flow.play .flow-steps li:nth-child(2) {
+  animation-name: f-s2;
+}
+.flow.play .flow-steps li:nth-child(3) {
+  animation-name: f-s3;
+}
+.flow.play .flow-steps li:nth-child(4) {
+  animation-name: f-s4;
+}
+@keyframes f-s1 {
+  0% {
+    opacity: 0.3;
+  }
+  4%,
+  27% {
+    opacity: 1;
+  }
+  29%,
+  95% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes f-s2 {
+  0%,
+  27% {
+    opacity: 0.3;
+  }
+  29%,
+  48% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes f-s3 {
+  0%,
+  48% {
+    opacity: 0.3;
+  }
+  50%,
+  70% {
+    opacity: 1;
+  }
+  72%,
+  95% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes f-s4 {
+  0%,
+  70% {
+    opacity: 0.3;
+  }
+  72%,
+  100% {
+    opacity: 1;
+  }
+}
+.flow.play .flow-steps li span {
+  animation-name: f-num;
+}
+.flow.play .flow-steps li:nth-child(1) span {
+  animation-name: f-n1;
+}
+.flow.play .flow-steps li:nth-child(2) span {
+  animation-name: f-n2;
+}
+.flow.play .flow-steps li:nth-child(3) span {
+  animation-name: f-n3;
+}
+.flow.play .flow-steps li:nth-child(4) span {
+  animation-name: f-n4;
+}
+@keyframes f-n1 {
+  4%,
+  27% {
+    background: var(--f-blue);
+  }
+  0%,
+  29%,
+  100% {
+    background: var(--f-navy);
+  }
+}
+@keyframes f-n2 {
+  29%,
+  48% {
+    background: var(--f-blue);
+  }
+  0%,
+  27%,
+  50%,
+  100% {
+    background: var(--f-navy);
+  }
+}
+@keyframes f-n3 {
+  50%,
+  70% {
+    background: var(--f-blue);
+  }
+  0%,
+  48%,
+  72%,
+  100% {
+    background: var(--f-navy);
+  }
+}
+@keyframes f-n4 {
+  72%,
+  96% {
+    background: var(--f-blue);
+  }
+  0%,
+  70%,
+  100% {
+    background: var(--f-navy);
+  }
+}
+@media (max-width: 560px) {
+  .flow-steps {
+    font-size: 12.5px;
+  }
+}
+
+/* Portfolio: Grafik und Schrittliste auf einer hellen Karte, damit sie auch im dunklen Fenster lesbar sind. */
+.stampflow {
+  padding: 12px 12px 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+}
+.stampflow .flow {
+  max-width: none;
+}
+.stampflow .flow-svg {
+  border: none;
+  border-radius: 12px;
+}
+.stampflow .flow-replay {
+  min-height: 44px;
+}
