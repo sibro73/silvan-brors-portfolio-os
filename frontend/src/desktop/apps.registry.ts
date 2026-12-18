@@ -7,6 +7,7 @@ import { Welcome } from './apps/welcome/Welcome';
 import { Finder } from './apps/finder/Finder';
 import { RiggedToRiches } from './apps/rigged-to-riches/RiggedToRiches';
 import { Outski } from './apps/outski/Outski';
+import { MegaMartIdle } from './apps/mega-mart-idle/MegaMartIdle';
 import { IpaAssistent } from './apps/ipa-assistent/IpaAssistent';
 import { Mail } from './apps/mail/Mail';
 import { Lebenslauf } from './apps/lebenslauf/Lebenslauf';
@@ -16,6 +17,7 @@ import { ShopOutreach } from './apps/shop-outreach/ShopOutreach';
 import { Glyph as FinderGlyph } from './apps/finder/Glyph';
 import { Glyph as IpaGlyph } from './apps/ipa-assistent/Glyph';
 import { Glyph as MailGlyph } from './apps/mail/Glyph';
+import { Glyph as MegaMartGlyph } from './apps/mega-mart-idle/Glyph';
 import { Glyph as OutskiGlyph } from './apps/outski/Glyph';
 import { Glyph as RtrGlyph } from './apps/rigged-to-riches/Glyph';
 import { Glyph as ShopGlyph } from './apps/shop-outreach/Glyph';
@@ -32,6 +34,7 @@ export type AppId =
   | 'terminal'
   | 'rtr'
   | 'outski'
+  | 'megamart'
   | 'ipa'
   | 'kontakt'
   | 'cv'
@@ -157,6 +160,20 @@ export const APPS: AppDefinition[] = [
     finder: 'Outski',
   },
   {
+    id: 'megamart',
+    themable: true,
+    component: MegaMartIdle,
+    title: 'Mega Mart Idle',
+    menuName: 'Mega Mart Idle',
+    x: 170,
+    y: 20,
+    width: 1000,
+    height: 'auto',
+    icon: { background: '#E0A21B', Glyph: MegaMartGlyph },
+    dock: 'Mega Mart Idle',
+    finder: 'Mega Mart Idle',
+  },
+  {
     id: 'ipa',
     component: IpaAssistent,
     title: 'IPA-Assistent',
@@ -259,12 +276,13 @@ export const DOCK_ORDER: AppId[] = [
   'terminal',
   'rtr',
   'outski',
+  'megamart',
   'ipa',
   'kontakt',
 ];
 
 /** Reihenfolge im Ordner «Projekte». */
-export const FINDER_ORDER: AppId[] = ['rtr', 'outski', 'ipa', 'shop', 'wetter'];
+export const FINDER_ORDER: AppId[] = ['rtr', 'outski', 'megamart', 'ipa', 'shop', 'wetter'];
 
 /** Höhe der Spalte mit den Schreibtisch-Icons (4 Icons). Darunter ist der rechte Rand frei. */
 export const ICON_COLUMN_HEIGHT = 400;

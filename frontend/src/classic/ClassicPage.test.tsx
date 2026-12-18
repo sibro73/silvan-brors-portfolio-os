@@ -32,7 +32,7 @@ describe('ClassicPage', () => {
 
   it('filters projects with pressed chips', async () => {
     render(<ClassicPage />);
-    expect(projectNames()).toHaveLength(6);
+    expect(projectNames()).toHaveLength(7);
     expect(screen.getByRole('button', { name: 'Alle' })).toHaveAttribute('aria-pressed', 'true');
 
     await userEvent.click(screen.getByRole('button', { name: 'AI' }));

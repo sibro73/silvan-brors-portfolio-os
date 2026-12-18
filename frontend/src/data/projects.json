@@ -27,6 +27,20 @@
       "newTab": "In neuem Tab öffnen"
     }
   },
+  "megamart": {
+    "title": "Mega Mart Idle",
+    "url": "/spiele/mega-mart-idle/",
+    "description": "Pixel-Art-Idle-Spiel im Browser: Rette Opa Walters Supermarkt in 30 Tagen vor der Billigkette PriceKing.",
+    "tags": ["Browser-Spiel", "Idle", "Pixel-Art"],
+    "play": {
+      "label": "Jetzt spielen",
+      "loading": "Mega Mart Idle lädt …",
+      "hint": "Spielen mit der Maus, am Handy per Touch. Das Spiel ist auf Englisch.",
+      "frameTitle": "Mega Mart Idle, das Spiel",
+      "fullscreen": "Vollbild",
+      "newTab": "In neuem Tab öffnen"
+    }
+  },
   "wetter": {
     "title": "Wetterstation",
     "description": "Gruppenprojekt für die BMA: von den Sensoren bis ins Dashboard.",
@@ -126,6 +140,11 @@
       "text": "Skispiel im Browser, jeden Tag ein neuer Berg. Hier direkt spielbar."
     },
     {
+      "app": "megamart",
+      "title": "Mega Mart Idle",
+      "text": "Pixel-Art-Idle-Spiel: einen Supermarkt in 30 Tagen retten. Hier direkt spielbar."
+    },
+    {
       "app": "ipa",
       "title": "IPA-Lernassistent",
       "text": "RAG über meine IPA-Lernnotizen."
@@ -134,6 +153,11 @@
       "app": "shop",
       "title": "brorsdigital",
       "text": "Neu: digitale Stempelkarte im Wallet. Dazu schnelle Websites mit PageSpeed."
+    },
+    {
+      "app": "wetter",
+      "title": "Wetterstation",
+      "text": "BMA-Gruppenprojekt: von den Sensoren bis ins Dashboard."
     }
   ],
   "details": {
@@ -199,6 +223,51 @@
         "href": "https://outski.ch"
       },
       "codeNote": "Der Code ist privat."
+    },
+    "megamart": {
+      "summary": [
+        "Mega Mart Idle ist ein Idle-Spiel in Pixel-Art. Opa Walters Supermarkt war einst der Stolz der Stadt, bis gegenüber die Billigkette PriceKing aufgemacht hat. Man bekommt die Schlüssel und 30 Tage Zeit, den Laden zu retten und ein Lager zu eröffnen, bevor Victor Sharp das Grundstück kauft.",
+        "Das ganze Spiel steckt in einer einzigen HTML-Datei, ohne Build und ohne Server. Es läuft direkt im Browser und speichert den Spielstand automatisch."
+      ],
+      "points": [
+        "Einzelne Regalplätze, Kassen, eine Metzgerei und eine Bäckerei kaufen",
+        "Personal mit eigenen Macken einstellen (müde, faul, am Telefon) und verbessern",
+        "Tagesablauf mit Rush-Hour, Dieben, Unordnung, kaputten Kassen und Preiskämpfen",
+        "Sterne-Bewertung, die die Preise beeinflusst",
+        "Zum Schluss ein Lager mit Lastwagen, Gabelstaplern, Förderbändern und Robotern",
+        "50 Ziele in 5 Kapiteln und 12 Zwischensequenzen"
+      ],
+      "tech": ["HTML", "JavaScript", "Canvas"],
+      "image": {
+        "src": "/media/projects/mega-mart-idle/laden.webp",
+        "alt": "Mega Mart Idle: der Laden während der Rush-Hour (Screenshot)"
+      },
+      "gallery": [
+        {
+          "src": "/media/projects/mega-mart-idle/laden.webp",
+          "alt": "Der Laden während der Rush-Hour: Regale, Kassen, Kundschaft und die Ziele von Kapitel 2 (Screenshot)"
+        },
+        {
+          "src": "/media/projects/mega-mart-idle/lager.webp",
+          "alt": "Später im Spiel: voller Laden mit Bäckerei und dem Lager oben (Screenshot)"
+        },
+        {
+          "src": "/media/projects/mega-mart-idle/cutscene.webp",
+          "alt": "Zwischensequenz: Victor Sharp vor Mega Mart und PriceKing im Regen (Screenshot)"
+        },
+        {
+          "src": "/media/projects/mega-mart-idle/tagesende.webp",
+          "alt": "Tagesende mit Umsatz, Löhnen und Gewinn des Tages (Screenshot)"
+        }
+      ],
+      "website": {
+        "label": "itch.io",
+        "href": "https://sibro73.itch.io/mega-mart-idle"
+      },
+      "repo": {
+        "label": "sibro73/mega-mart-idle",
+        "href": "https://github.com/sibro73/mega-mart-idle"
+      }
     },
     "ipa": {
       "summary": [

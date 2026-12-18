@@ -2,14 +2,28 @@ import './game-preview.css';
 
 import { useRef, useState } from 'react';
 
+import type { BrowserGame } from '../data';
 import { projects } from './content';
 
+interface GamePreviewProps {
+  /** Welches Spiel (Standard: Outski). */
+  game?: BrowserGame;
+  /** Höhere Spielfläche (Handy). */
+  tall?: boolean;
+  /** Dunkler Hintergrund beim Laden (Pixel-Art-Spiele). */
+  dark?: boolean;
+}
+
 /**
- * Outski zum Spielen, direkt im Fenster (Desktop) oder in der App (Handy).
- * Lädt sofort beim Öffnen und bekommt den Fokus, damit man gleich mit der Tastatur losfahren kann.
+ * Ein Browser-Spiel zum Spielen, direkt im Fenster (Desktop) oder in der App (Handy).
+ * Lädt sofort beim Öffnen und bekommt den Fokus, damit man gleich mit der Tastatur loslegen kann.
  */
-export function GamePreview({ tall = false }: { tall?: boolean }) {
-  const o = projects.outski;
+export function GamePreview({
+  game = projects.outski,
+  tall = false,
+  dark = false,
+}: GamePreviewProps) {
+  const o = game;
   const [loaded, setLoaded] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
 
@@ -21,7 +35,11 @@ export function GamePreview({ tall = false }: { tall?: boolean }) {
 
   return (
     <div className="game">
-      <div className={tall ? 'game__stage game__stage--tall' : 'game__stage'}>
+      <div
+        className={['game__stage', tall && 'game__stage--tall', dark && 'game__stage--dark']
+          .filter(Boolean)
+          .join(' ')}
+      >
         {!loaded && (
           <span className="game__loading" role="status">
             {o.play.loading}
@@ -46,7 +64,7 @@ export function GamePreview({ tall = false }: { tall?: boolean }) {
         <button type="button" className="game__link" onClick={fullscreen}>
           {o.play.fullscreen}
         </button>
-        <a className="game__link" href={o.url} target="_blank" rel="noopener noreferrer">
+        <a className="game__link" href={o.page ?? o.url} target="_blank" rel="noopener noreferrer">
           {o.play.newTab} ↗
         </a>
       </div>

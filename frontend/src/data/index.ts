@@ -57,22 +57,9 @@ export interface Projects {
     tags: string[];
     cta: Link;
   };
-  outski: {
-    title: string;
-    /** Live-Adresse des Spiels, wird im Fenster eingebettet. */
-    url: string;
-    description: string;
-    tags: string[];
-    play: {
-      /** Widget am Handy. */
-      label: string;
-      loading: string;
-      hint: string;
-      frameTitle: string;
-      fullscreen: string;
-      newTab: string;
-    };
-  };
+  outski: BrowserGame;
+  /** Mega Mart Idle: liegt als Kopie unter public/spiele/mega-mart-idle/, wird wie Outski eingebettet. */
+  megamart: BrowserGame;
   wetter: {
     title: string;
     description: string;
@@ -96,6 +83,26 @@ export interface Projects {
   cards: { app: string; title: string; text: string }[];
   /** «Über das Projekt» in jedem Projekt-Fenster, Desktop und Handy. */
   details: Record<ProjectId, ProjectDetails>;
+}
+
+/** Browser-Spiel, das im Fenster (Desktop) bzw. in der App (Handy) läuft. */
+export interface BrowserGame {
+  title: string;
+  /** Live-Adresse des Spiels, wird im Fenster eingebettet. */
+  url: string;
+  /** Seite zum Spiel für «In neuem Tab öffnen». Fehlt sie, gilt `url`. */
+  page?: string;
+  description: string;
+  tags: string[];
+  play: {
+    /** Widget am Handy. */
+    label: string;
+    loading: string;
+    hint: string;
+    frameTitle: string;
+    fullscreen: string;
+    newTab: string;
+  };
 }
 
 /** Ein Angebot von Brors Digital im brorsdigital-Fenster. Links öffnen brorsdigital.ch in einem neuen Tab. */
@@ -136,7 +143,7 @@ export interface OutreachEmail {
   footer: string;
 }
 
-export type ProjectId = 'rtr' | 'outski' | 'ipa' | 'wetter' | 'shop';
+export type ProjectId = 'rtr' | 'outski' | 'megamart' | 'ipa' | 'wetter' | 'shop';
 
 export interface ProjectDetails {
   /** Absätze: was das Projekt ist und warum. */

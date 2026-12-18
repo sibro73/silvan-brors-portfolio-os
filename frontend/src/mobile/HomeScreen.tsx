@@ -6,6 +6,7 @@ import { profile, projects } from '../shared/content';
 import {
   CvGlyph,
   IpaGlyph,
+  MegaMartGlyph,
   OutskiGlyph,
   RtrGlyph,
   SettingsGlyph,
@@ -181,6 +182,13 @@ export function HomeScreen({ onOpen, behind, jiggle, onPressStart, onPressEnd }:
             onOpen={open('outski')}
           >
             <OutskiGlyph />
+          </AppIcon>
+          <AppIcon
+            label="Mega Mart"
+            background={gradient('#F2C14E', '#B26A00')}
+            onOpen={open('megamart')}
+          >
+            <MegaMartGlyph />
           </AppIcon>
           <AppIcon label="IPA" background={gradient('#8466F0', '#4A2FB0')} onOpen={open('ipa')}>
             <IpaGlyph />

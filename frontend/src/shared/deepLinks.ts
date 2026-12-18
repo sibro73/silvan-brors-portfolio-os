@@ -29,6 +29,13 @@ export const DEEP_LINKS: DeepLink[] = [
   },
   { slug: 'outski', aliases: [], desktop: 'outski', mobile: 'outski', title: 'Outski' },
   {
+    slug: 'mega-mart-idle',
+    aliases: ['megamart', 'mega-mart'],
+    desktop: 'megamart',
+    mobile: 'megamart',
+    title: 'Mega Mart Idle',
+  },
+  {
     slug: 'ipa-assistent',
     aliases: ['ipa'],
     desktop: 'ipa',

@@ -34,6 +34,7 @@ describe('apps', () => {
     expect(labels).toEqual([
       'Rigged to Riches',
       'Outski',
+      'Mega Mart Idle',
       'IPA-Assistent',
       'brorsdigital',
       'Wetterstation (BMA)',

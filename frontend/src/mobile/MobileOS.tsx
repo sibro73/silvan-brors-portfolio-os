@@ -22,6 +22,7 @@ import { Cv } from './apps/Cv';
 import { Ipa } from './apps/Ipa';
 import { Kalender } from './apps/Kalender';
 import { Kontakt } from './apps/Kontakt';
+import { MegaMart } from './apps/MegaMart';
 import { Notes } from './apps/Notes';
 import { Outski } from './apps/Outski';
 import { Rtr } from './apps/Rtr';
@@ -43,6 +44,7 @@ export const TOAST_MS = 1900;
 const APPS: Record<MobileAppId, ComponentType<MobileAppProps>> = {
   rtr: Rtr,
   outski: Outski,
+  megamart: MegaMart,
   ipa: Ipa,
   wetter: Wetter,
   shop: Shop,

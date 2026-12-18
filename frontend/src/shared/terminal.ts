@@ -57,6 +57,7 @@ const projekte = (): CommandResult =>
   print(
     out('rigged-to-riches   spiel, unity, steam'),
     out('outski             skispiel im browser, hier spielbar'),
+    out('mega-mart-idle     supermarkt-idle-spiel, pixel-art, hier spielbar'),
     out('ipa                rag-lernassistent'),
     out('brorsdigital       digitale stempelkarte, schnelle websites'),
     out('wetter             bma-wetterstation'),

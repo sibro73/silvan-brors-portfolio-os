@@ -40,6 +40,14 @@ export const OutskiGlyph = () => (
   </Svg>
 );
 
+export const MegaMartGlyph = () => (
+  <Svg width={2}>
+    <path d="M2 3h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L21 7H6" />
+    <circle cx="9.5" cy="20" r="1.5" />
+    <circle cx="17" cy="20" r="1.5" />
+  </Svg>
+);
+
 export const IpaGlyph = () => (
   <Svg>
     <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" />
