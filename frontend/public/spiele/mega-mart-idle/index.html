@@ -1257,7 +1257,6 @@ function load(){
   if(!d.goalsDone)S.goalsDone=OLD_GOALS.slice(0,d.goal||0).filter(t=>GOALS.some(g=>g.t===t));S.goalsDone=S.goalsDone.map(t=>{const i=DE_GOALS.indexOf(t);return i>=0?GOALS[i].t:t;});lastRate=d.rate||0;
   for(const c of cells)if(d.stock&&d.stock[c.id]!==undefined)c.stock=d.stock[c.id];
   derive();
-  if(!S.night&&d.t)offline((Date.now()-d.t)/1000,lastRate);
  }catch(e){}
 }
 function newGame(){
@@ -1270,7 +1269,7 @@ function newGame(){
  derive();noSave=false;save();renderUI();toast('New game started','gold');setTimeout(()=>playScene('intro',introTut),400);
 }
 let hiddenAt=0;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();lastRate=rate();save();}else if(hiddenAt){const s=(Date.now()-hiddenAt)/1000;hiddenAt=0;if(s>20&&!S.night)offline(s,lastRate);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();lastRate=rate();save();}else if(hiddenAt){hiddenAt=0;}});
 addEventListener('pagehide',save);
 const rb=document.getElementById('reset');let armed=0;
 rb.addEventListener('click',()=>{if(Date.now()-armed<3000){armed=0;rb.textContent='Reset progress';newGame();}else{armed=Date.now();rb.textContent='Really? Tap again';setTimeout(()=>{if(armed)rb.textContent='Reset progress';},3000);}});
