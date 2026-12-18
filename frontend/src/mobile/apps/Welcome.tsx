@@ -9,8 +9,10 @@ import { RouteLink } from '../../shared/RouteLink';
 const CARD_APPS: Record<string, MobileAppId> = {
   rtr: 'rtr',
   outski: 'outski',
+  megamart: 'megamart',
   ipa: 'ipa',
   shop: 'shop',
+  wetter: 'wetter',
 };
 
 /** Startseite als App: wie das Willkommensfenster am Desktop. */

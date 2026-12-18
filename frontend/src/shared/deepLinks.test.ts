@@ -29,6 +29,8 @@ describe('deep links', () => {
     expect(pathForDesktopApp('terminal')).toBe('/');
     expect(pathForDesktopApp(null)).toBe('/');
     expect(pathForMobileApp('cv')).toBe('/lebenslauf');
+    expect(pathForDesktopApp('megamart')).toBe('/mega-mart-idle');
+    expect(mobileAppFromPath('/megamart')).toBe('megamart');
     expect(pathForMobileApp('welcome')).toBe('/');
   });
 

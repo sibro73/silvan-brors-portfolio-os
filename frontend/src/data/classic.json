@@ -91,6 +91,20 @@
       }
     },
     {
+      "detailsId": "megamart",
+      "name": "Mega Mart Idle",
+      "kind": "Spiel, Browser",
+      "filters": ["spiel", "web"],
+      "color": "#B26A00",
+      "status": "Online",
+      "text": "Pixel-Art-Idle-Spiel im Browser: Opa Walters Supermarkt in 30 Tagen gegen die Billigkette PriceKing retten. Alles in einer HTML-Datei.",
+      "tags": ["HTML", "JavaScript", "Canvas"],
+      "repo": {
+        "label": "GitHub",
+        "href": "https://github.com/sibro73/mega-mart-idle"
+      }
+    },
+    {
       "detailsId": "ipa",
       "name": "IPA-Lernassistent",
       "kind": "AI",

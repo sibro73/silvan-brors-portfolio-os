@@ -35,6 +35,7 @@ async function goHome() {
 const LAUNCHERS: Record<keyof typeof MOBILE_APPS, () => HTMLElement> = {
   rtr: () => screen.getByRole('button', { name: 'Rigged' }),
   outski: () => screen.getByRole('button', { name: 'Outski' }),
+  megamart: () => screen.getByRole('button', { name: 'Mega Mart' }),
   ipa: () => screen.getByRole('button', { name: 'IPA' }),
   wetter: () => screen.getByRole('button', { name: /Wetterstation/ }),
   shop: () => screen.getByRole('button', { name: 'Shops' }),

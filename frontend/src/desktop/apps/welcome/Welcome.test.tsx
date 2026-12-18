@@ -27,20 +27,24 @@ describe('Welcome', () => {
     ).toBeInTheDocument();
   });
 
-  it('has four project cards that open their apps', async () => {
+  it('has six project cards that open their apps', async () => {
     const { openApp } = setup();
     const cards = within(screen.getByRole('group', { name: 'Projekte' })).getAllByRole('listitem');
     expect(cards.map((c) => within(c).getByRole('heading').textContent)).toEqual([
       'Rigged to Riches',
       'Outski',
+      'Mega Mart Idle',
       'IPA-Lernassistent',
       'brorsdigital',
+      'Wetterstation',
     ]);
     for (const [label, id] of [
       ['Rigged to Riches öffnen', 'rtr'],
       ['Outski öffnen', 'outski'],
+      ['Mega Mart Idle öffnen', 'megamart'],
       ['IPA-Lernassistent öffnen', 'ipa'],
       ['brorsdigital öffnen', 'shop'],
+      ['Wetterstation öffnen', 'wetter'],
     ]) {
       await userEvent.click(screen.getByRole('button', { name: label }));
       expect(openApp).toHaveBeenLastCalledWith(id);

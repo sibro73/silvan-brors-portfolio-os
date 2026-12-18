@@ -67,7 +67,7 @@ describe('runCommand', () => {
   });
 
   it('projekte and ls projekte list the projects', () => {
-    expect(texts('projekte')).toHaveLength(6);
+    expect(texts('projekte')).toHaveLength(7);
     expect(texts('ls projekte')).toEqual(texts('projekte'));
     expect(texts('ls Projekte/')).toEqual(texts('projekte'));
   });
@@ -80,7 +80,7 @@ describe('runCommand', () => {
     expect(runCommand('open Mail').effect).toEqual({ type: 'open', id: 'kontakt' });
     expect(runCommand('open cv').effect).toEqual({ type: 'open', id: 'cv' });
     expect(runCommand('open rigged-to-riches').effect).toEqual({ type: 'open', id: 'rtr' });
-    expect(Object.keys(OPEN_ALIASES)).toHaveLength(15);
+    expect(Object.keys(OPEN_ALIASES)).toHaveLength(18);
     expect(runCommand('open willkommen').effect).toEqual({ type: 'open', id: 'welcome' });
   });
 

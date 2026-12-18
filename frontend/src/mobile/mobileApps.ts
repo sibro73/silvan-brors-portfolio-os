@@ -2,6 +2,7 @@
 export type MobileAppId =
   | 'rtr'
   | 'outski'
+  | 'megamart'
   | 'ipa'
   | 'wetter'
   | 'shop'
@@ -28,6 +29,7 @@ export const MOBILE_APPS: Record<MobileAppId, MobileAppStyle> = {
     tint: '#F2C14E',
   },
   outski: { title: 'Outski', bg: '#F2F7FC', fg: '#1D1D1F', tint: '#0B5FA5' },
+  megamart: { title: 'Mega Mart Idle', bg: '#E4EAF4', fg: '#1D1D1F', tint: '#9A5B00' },
   ipa: { title: 'IPA-Assistent', bg: '#FFFFFF', fg: '#1D1D1F', tint: '#5B3CC4' },
   wetter: {
     title: 'Wetter',
@@ -50,6 +52,9 @@ export const MOBILE_OPEN_ALIASES: Record<string, MobileAppId> = {
   rtr: 'rtr',
   'rigged-to-riches': 'rtr',
   outski: 'outski',
+  megamart: 'megamart',
+  'mega-mart': 'megamart',
+  'mega-mart-idle': 'megamart',
   ipa: 'ipa',
   kontakt: 'kontakt',
   mail: 'kontakt',
