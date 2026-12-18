@@ -260,6 +260,10 @@
           "alt": "Tagesende mit Umsatz, Löhnen und Gewinn des Tages (Screenshot)"
         }
       ],
+      "website": {
+        "label": "itch.io",
+        "href": "https://sibro73.itch.io/mega-mart-idle"
+      },
       "repo": {
         "label": "sibro73/mega-mart-idle",
         "href": "https://github.com/sibro73/mega-mart-idle"
